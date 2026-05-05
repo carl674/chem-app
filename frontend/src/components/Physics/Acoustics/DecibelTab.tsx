@@ -27,14 +27,6 @@ export default function DecibelTab() {
   const computedDb = intensity ? 10 * Math.log10(parseFloat(intensity) / I0) : 0;
   const computedI = I0 * Math.pow(10, dbVal / 10);
 
-  function barColor(db: number) {
-    if (db <= 40) return '#22cc66';
-    if (db <= 70) return '#aacc00';
-    if (db <= 90) return '#ee8800';
-    if (db <= 120) return '#ee3300';
-    return '#990000';
-  }
-
   return (
     <div>
       {/* Calculator */}

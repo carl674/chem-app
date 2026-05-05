@@ -3,12 +3,9 @@ import { useLang } from '../../../i18n/LanguageContext';
 import LawsTab from './LawsTab';
 import PVDiagramTab from './PVDiagramTab';
 import HeatEnginesTab from './HeatEnginesTab';
-import HeatCapacityTab from './HeatCapacityTab';
-import IdealGasTab from './IdealGasTab';
-import EntropyTab from './EntropyTab';
 import './PhysicsThermodynamics.css';
 
-type Tab = 'laws' | 'pvDiagram' | 'heatEngines' | 'heatCapacity' | 'idealGas' | 'entropy';
+type Tab = 'laws' | 'pvDiagram' | 'heatEngines';
 
 export default function PhysicsThermodynamicsPage() {
   const { lang } = useLang();
@@ -21,8 +18,8 @@ export default function PhysicsThermodynamicsPage() {
       </h2>
       <p className="phys-thermo-subtitle">
         {lang === 'de'
-          ? 'Hauptsaetze, PV-Diagramme, Waermekraftmaschinen, Waermekapazitaet, ideales Gas & Entropie'
-          : 'Laws of thermodynamics, PV diagrams, heat engines, heat capacity, ideal gas & entropy'}
+          ? 'Hauptsaetze, PV-Diagramme & Waermekraftmaschinen'
+          : 'Laws of thermodynamics, PV diagrams & heat engines'}
       </p>
 
       <div className="phys-thermo-tabs">
@@ -35,23 +32,11 @@ export default function PhysicsThermodynamicsPage() {
         <button className={tab === 'heatEngines' ? 'active' : ''} onClick={() => setTab('heatEngines')}>
           {lang === 'de' ? 'Waermekraftmaschinen' : 'Heat Engines'}
         </button>
-        <button className={tab === 'heatCapacity' ? 'active' : ''} onClick={() => setTab('heatCapacity')}>
-          {lang === 'de' ? 'Waermekapazitaet' : 'Heat Capacity'}
-        </button>
-        <button className={tab === 'idealGas' ? 'active' : ''} onClick={() => setTab('idealGas')}>
-          {lang === 'de' ? 'Ideales Gas' : 'Ideal Gas'}
-        </button>
-        <button className={tab === 'entropy' ? 'active' : ''} onClick={() => setTab('entropy')}>
-          {lang === 'de' ? 'Entropie' : 'Entropy'}
-        </button>
       </div>
 
       {tab === 'laws' && <LawsTab />}
       {tab === 'pvDiagram' && <PVDiagramTab />}
       {tab === 'heatEngines' && <HeatEnginesTab />}
-      {tab === 'heatCapacity' && <HeatCapacityTab />}
-      {tab === 'idealGas' && <IdealGasTab />}
-      {tab === 'entropy' && <EntropyTab />}
     </div>
   );
 }

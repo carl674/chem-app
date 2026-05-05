@@ -32,7 +32,7 @@ export default function EnergyTab() {
   const KE = 0.5 * v * v;
   const total = 0.5 * k * A * A;
 
-  const W = 540, H = 180;
+  const H = 180;
   const barW = 50, barGap = 30, barMaxH = H - 40;
   const barY = H - 15;
 

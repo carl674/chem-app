@@ -22,7 +22,6 @@ export default function SolenoidTab() {
   // SVG dimensions
   const svgW = 500, svgH = 260;
   const coilX1 = 100, coilX2 = 400, coilCY = 130, coilRY = 55;
-  const turnSpacing = (coilX2 - coilX1) / Math.max(N, 1);
 
   return (
     <div>

@@ -15,7 +15,6 @@ export default function MirrorDiagramsTab() {
 
   // compute image for curved mirrors
   const doVal = objDist; // object distance (positive, left of mirror)
-  const di = mirror === 'plane' ? -doVal : 1 / (1 / f - 1 / doVal) * (mirror === 'convex' ? -1 : 1);
   const computedDi = mirror === 'plane' ? doVal : (mirror === 'concave'
     ? (doVal !== f ? 1 / (1 / f - 1 / doVal) : Infinity)
     : -1 / (1 / f + 1 / doVal));
