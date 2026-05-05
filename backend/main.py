@@ -3,7 +3,7 @@
 # Weitergabe an Dritte strengstens untersagt / Redistribution strictly prohibited
 # =============================================================================
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
@@ -31,9 +31,8 @@ if os.path.isdir(FRONTEND_DIR):
     # Catch-all: serve index.html for any non-API route (SPA routing)
     @app.get("/{full_path:path}")
     async def serve_spa(full_path: str):
-        # Don't intercept API routes
         if full_path.startswith("api/"):
-            return
+            raise HTTPException(status_code=404, detail="API endpoint not found")
         file_path = os.path.join(FRONTEND_DIR, full_path)
         if os.path.isfile(file_path):
             return FileResponse(file_path)
