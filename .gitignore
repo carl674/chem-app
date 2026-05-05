@@ -1,0 +1,29 @@
+# Node / Frontend
+node_modules/
+dist/
+.env
+.env.local
+*.log
+
+# Python / Backend
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
+
+# Build artefacts
+*.tsbuildinfo
+graphify-out/
+
+# Claude Code (lokale Settings ignorieren, Rest committen)
+.claude/settings.local.json
+
+# Frontend build output
+frontend/dist/

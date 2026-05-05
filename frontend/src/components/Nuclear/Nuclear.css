@@ -1,0 +1,554 @@
+/* ===== Nuclear Chemistry Page ===== */
+.nuc-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.nuc-tabs {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid #1c1c38;
+  padding-bottom: 10px;
+}
+
+.nuc-tabs button {
+  background: #101024;
+  border: 1px solid #1c1c38;
+  color: #888;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+
+.nuc-tabs button:hover { color: #ccc; border-color: #333; }
+.nuc-tabs button.active { color: #00d4ff; border-color: #00d4ff; background: #0a0a20; }
+
+.nuc-loading {
+  color: #889;
+  font-size: 0.9rem;
+  padding: 20px;
+  text-align: center;
+}
+
+.nuc-error {
+  background: #2a0a0a;
+  border: 1px solid #4a1a1a;
+  border-radius: 6px;
+  color: #f44336;
+  padding: 10px 16px;
+  font-size: 0.85rem;
+}
+
+/* ===== Common Inputs ===== */
+.nuc-inputs {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.nuc-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nuc-input-group label {
+  font-size: 0.72rem;
+  color: #667;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.nuc-input-group input,
+.nuc-input-group select {
+  background: #080814;
+  border: 1px solid #222244;
+  border-radius: 6px;
+  color: #e0e0e0;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+  outline: none;
+  width: 140px;
+  font-family: monospace;
+}
+
+.nuc-input-group select {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.nuc-input-group input:focus,
+.nuc-input-group select:focus {
+  border-color: #00d4ff;
+}
+
+.nuc-btn {
+  background: #00d4ff;
+  color: #060610;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 24px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.15s;
+  align-self: flex-end;
+}
+
+.nuc-btn:hover {
+  background: #33e0ff;
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.3);
+}
+
+/* ===== Equation Display ===== */
+.nuc-equation {
+  background: #101024;
+  border: 1px solid #1c1c38;
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-family: monospace;
+  font-size: 0.95rem;
+  color: #bbb;
+}
+
+.nuc-eq-label {
+  color: #667;
+  font-family: sans-serif;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.nuc-eq-formula strong {
+  color: #00d4ff;
+  font-size: 1.05rem;
+}
+
+/* ===== Results Grid ===== */
+.nuc-results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.nuc-result-card {
+  background: #101024;
+  border: 1px solid #1c1c38;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.nuc-result-label {
+  font-size: 0.72rem;
+  color: #667;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-bottom: 6px;
+}
+
+.nuc-result-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ccc;
+  font-family: monospace;
+}
+
+.nuc-val-primary { color: #00d4ff; }
+.nuc-val-mono { font-size: 1rem; }
+
+/* ===== Chart Container ===== */
+.nuc-chart-container {
+  background: #0a0a18;
+  border: 1px solid #1c1c38;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.nuc-chart-container h3 {
+  color: #00d4ff;
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+
+.nuc-decay-svg,
+.nuc-be-svg {
+  width: 100%;
+  max-width: 650px;
+  height: auto;
+}
+
+.nuc-chart-legend {
+  display: flex;
+  gap: 16px;
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: #889;
+}
+
+.nuc-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nuc-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* ===== Isotope Database ===== */
+.nuc-isotope-db {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nuc-iso-search {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.nuc-iso-search input {
+  flex: 1;
+  max-width: 400px;
+  background: #080814;
+  border: 1px solid #222244;
+  border-radius: 6px;
+  color: #e0e0e0;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.nuc-iso-search input:focus { border-color: #00d4ff; }
+.nuc-iso-search input::placeholder { color: #556; }
+
+.nuc-iso-count {
+  font-size: 0.8rem;
+  color: #667;
+}
+
+.nuc-iso-table-wrap {
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid #1c1c38;
+}
+
+.nuc-iso-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.nuc-iso-table th {
+  background: #101024;
+  color: #889;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.5px;
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid #1c1c38;
+  white-space: nowrap;
+}
+
+.nuc-iso-table td {
+  padding: 8px 14px;
+  border-bottom: 1px solid #111128;
+  color: #ccc;
+}
+
+.nuc-iso-row { cursor: pointer; transition: background 0.1s; }
+.nuc-iso-row:hover td { background: #0d0d22; }
+.nuc-iso-row.selected td { background: #0a1a30; }
+
+/* Decay mode color coding on left border */
+.nuc-iso-row.nuc-dm-alpha { border-left: 3px solid #ff8844; }
+.nuc-iso-row.nuc-dm-beta { border-left: 3px solid #4488ff; }
+.nuc-iso-row.nuc-dm-gamma { border-left: 3px solid #44cc66; }
+.nuc-iso-row.nuc-dm-ec { border-left: 3px solid #cc88ff; }
+.nuc-iso-row.nuc-dm-stable { border-left: 3px solid #667; }
+.nuc-iso-row.nuc-dm-other { border-left: 3px solid #888; }
+
+.nuc-iso-symbol {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #00d4ff;
+  margin-right: 8px;
+  font-family: monospace;
+}
+
+.nuc-iso-fullname { color: #999; font-size: 0.8rem; }
+.nuc-iso-hl { font-family: monospace; font-size: 0.85rem; white-space: nowrap; }
+.nuc-iso-daughter { font-family: monospace; color: #aaa; }
+.nuc-iso-uses { font-size: 0.8rem; color: #889; max-width: 300px; }
+
+/* Decay mode badges */
+.nuc-dm-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.nuc-dm-badge.nuc-dm-alpha { background: #2a1a0a; color: #ff8844; }
+.nuc-dm-badge.nuc-dm-beta { background: #0a1a2a; color: #4488ff; }
+.nuc-dm-badge.nuc-dm-gamma { background: #0a2a0a; color: #44cc66; }
+.nuc-dm-badge.nuc-dm-ec { background: #1a0a2a; color: #cc88ff; }
+.nuc-dm-badge.nuc-dm-stable { background: #1a1a1a; color: #667; }
+.nuc-dm-badge.nuc-dm-other { background: #1a1a1a; color: #888; }
+
+/* Isotope detail card */
+.nuc-iso-detail {
+  background: #101024;
+  border: 1px solid #1c1c38;
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.nuc-iso-detail h3 {
+  color: #00d4ff;
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+}
+
+.nuc-iso-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+.nuc-detail-label {
+  font-size: 0.72rem;
+  color: #667;
+  text-transform: uppercase;
+  margin-right: 6px;
+  font-weight: 700;
+}
+
+.nuc-iso-detail-uses {
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: #aaa;
+}
+
+.nuc-iso-detail-uses p { margin: 4px 0 0; }
+
+/* ===== Decay Chain Viewer ===== */
+.nuc-chain-viewer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.nuc-chain-select {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.nuc-chain-select label {
+  font-size: 0.8rem;
+  color: #889;
+  font-weight: 600;
+}
+
+.nuc-chain-select select {
+  background: #080814;
+  border: 1px solid #222244;
+  border-radius: 6px;
+  color: #e0e0e0;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  outline: none;
+  cursor: pointer;
+}
+
+.nuc-chain-select select:focus { border-color: #00d4ff; }
+
+.nuc-chain-flow-wrap {
+  overflow-x: auto;
+  background: #0a0a18;
+  border: 1px solid #1c1c38;
+  border-radius: 10px;
+  padding: 24px 16px;
+}
+
+.nuc-chain-flow {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  min-width: max-content;
+}
+
+.nuc-chain-segment {
+  display: flex;
+  align-items: center;
+}
+
+.nuc-chain-box {
+  background: #101024;
+  border: 1px solid #2a2a4a;
+  border-radius: 8px;
+  padding: 10px 14px;
+  text-align: center;
+  min-width: 70px;
+  transition: border-color 0.15s;
+}
+
+.nuc-chain-box:hover {
+  border-color: #00d4ff;
+}
+
+.nuc-chain-stable {
+  border-color: #4caf50;
+  background: #0a1a0a;
+}
+
+.nuc-chain-mass {
+  font-size: 0.65rem;
+  color: #889;
+  font-weight: 600;
+}
+
+.nuc-chain-symbol {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #e0e0e0;
+  line-height: 1.2;
+}
+
+.nuc-chain-z {
+  font-size: 0.65rem;
+  color: #667;
+}
+
+.nuc-chain-hl {
+  font-size: 0.6rem;
+  color: #889;
+  margin-top: 2px;
+  font-family: monospace;
+  white-space: nowrap;
+}
+
+.nuc-chain-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 70px;
+  flex-shrink: 0;
+}
+
+.nuc-chain-arrow-svg {
+  width: 70px;
+  height: 24px;
+}
+
+.nuc-chain-arrow-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-top: -2px;
+}
+
+.nuc-chain-legend {
+  display: flex;
+  gap: 16px;
+  font-size: 0.8rem;
+  color: #889;
+}
+
+/* ===== Binding Energy ===== */
+.nuc-be-calc {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.nuc-be-results {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.nuc-be-terms {
+  background: #101024;
+  border: 1px solid #1c1c38;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.nuc-be-terms h4 {
+  color: #889;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+.nuc-terms-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nuc-term-item {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: #080814;
+  border-radius: 6px;
+  padding: 6px 12px;
+}
+
+.nuc-term-name {
+  font-size: 0.8rem;
+  color: #889;
+}
+
+.nuc-term-val {
+  font-family: monospace;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.nuc-term-val.pos { color: #4caf50; }
+.nuc-term-val.neg { color: #f44336; }
+
+/* ===== Mobile ===== */
+@media (max-width: 700px) {
+  .nuc-tabs {
+    flex-wrap: wrap;
+  }
+
+  .nuc-inputs {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nuc-input-group input,
+  .nuc-input-group select {
+    width: 100%;
+  }
+
+  .nuc-results-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .nuc-iso-uses {
+    display: none;
+  }
+}

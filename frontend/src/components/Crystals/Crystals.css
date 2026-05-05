@@ -1,0 +1,236 @@
+/* ===== Crystal Structures Page ===== */
+.crys-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.crys-page > h2 {
+  color: #00d4ff;
+  font-size: 1.5rem;
+  margin-bottom: 0;
+}
+
+/* ===== Structure Grid ===== */
+.crys-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.crys-card {
+  background: #101024;
+  border: 1px solid #1c1c38;
+  border-radius: 10px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.crys-card:hover {
+  border-color: #333;
+  background: #12122a;
+}
+
+.crys-card.active {
+  border-color: #00d4ff;
+  background: #0a1a30;
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.15);
+}
+
+.crys-card-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #e0e0e0;
+  margin-bottom: 6px;
+}
+
+.crys-card-examples {
+  font-size: 0.78rem;
+  color: #889;
+  margin-bottom: 8px;
+}
+
+.crys-card-stats {
+  display: flex;
+  gap: 12px;
+  font-size: 0.72rem;
+  color: #667;
+}
+
+.crys-card-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.crys-card-stat-label {
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  font-size: 0.65rem;
+}
+
+.crys-card-stat-value {
+  color: #00d4ff;
+  font-weight: 700;
+  font-family: monospace;
+  font-size: 0.85rem;
+}
+
+/* ===== Detail Panel ===== */
+.crys-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* ===== 3D Viewer ===== */
+.crys-viewer-wrap {
+  background: #0a0a18;
+  border: 1px solid #1c1c38;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 380px;
+}
+
+.crys-viewer-wrap h3 {
+  color: #00d4ff;
+  font-size: 1rem;
+  margin-bottom: 12px;
+  align-self: flex-start;
+}
+
+.crys-viewer-svg {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.crys-viewer-hint {
+  font-size: 0.75rem;
+  color: #556;
+  margin-top: 8px;
+}
+
+/* ===== Properties Panel ===== */
+.crys-props {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.crys-props-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #e0e0e0;
+}
+
+.crys-props-desc {
+  font-size: 0.85rem;
+  color: #aaa;
+  line-height: 1.5;
+}
+
+.crys-props-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.crys-prop-card {
+  background: #101024;
+  border: 1px solid #1c1c38;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.crys-prop-label {
+  font-size: 0.7rem;
+  color: #667;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  margin-bottom: 4px;
+}
+
+.crys-prop-value {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #00d4ff;
+  font-family: monospace;
+}
+
+.crys-examples-section {
+  background: #101024;
+  border: 1px solid #1c1c38;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.crys-examples-section .crys-prop-label {
+  margin-bottom: 8px;
+}
+
+.crys-examples-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.crys-example-tag {
+  background: #080814;
+  border: 1px solid #222244;
+  border-radius: 4px;
+  padding: 3px 10px;
+  font-size: 0.82rem;
+  color: #ccc;
+  font-weight: 600;
+}
+
+/* ===== Legend ===== */
+.crys-legend {
+  display: flex;
+  gap: 16px;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: #889;
+}
+
+.crys-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.crys-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 800px) {
+  .crys-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .crys-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+
+  .crys-props-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  .crys-props-grid {
+    grid-template-columns: 1fr;
+  }
+}

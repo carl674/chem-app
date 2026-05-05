@@ -1,0 +1,100 @@
+/* ═══ Magnetism Page ═══════════════════════════════════════════════════ */
+.magnetism-page { max-width: 1100px; margin: 0 auto; padding: 20px; }
+.magnetism-title {
+  font-size: 1.5rem; font-weight: 800;
+  background: linear-gradient(135deg, #ff4488, #aa44ff);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; margin: 0 0 4px;
+}
+.magnetism-subtitle { color: #888; font-size: 0.9rem; margin: 0 0 16px; }
+
+/* ─── Tabs ─── */
+.magnetism-tabs { display: flex; gap: 4px; margin-bottom: 20px; flex-wrap: wrap; }
+.magnetism-tabs button {
+  background: #101024; border: 1px solid #1c1c38; color: #888;
+  padding: 8px 16px; border-radius: 6px; font-size: 0.82rem;
+  font-weight: 600; cursor: pointer; transition: all 0.12s; font-family: inherit;
+}
+.magnetism-tabs button:hover { color: #ccc; border-color: #333; }
+.magnetism-tabs button.active { color: #ff4488; border-color: #ff4488; background: #0a0a20; }
+
+/* ═══ Cards ═══════════════════════════════════════════════════════════ */
+.magnetism-card {
+  background: linear-gradient(135deg, rgba(18,18,42,0.95), rgba(14,14,34,0.95));
+  border: 1px solid #1e1e3a; border-radius: 12px; padding: 16px;
+  margin-bottom: 12px; backdrop-filter: blur(12px);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.magnetism-card:hover { border-color: #ff448833; }
+.magnetism-card h3 { color: #e0e0e0; font-size: 1rem; margin: 0 0 10px; font-weight: 700; }
+.magnetism-card p { color: #bbb; font-size: 0.88rem; line-height: 1.6; margin: 0 0 10px; }
+
+/* ═══ Formula Badge ══════════════════════════════════════════════════ */
+.magnetism-formula {
+  display: inline-block; background: #0a0a1a; border: 1px solid #1e1e3a;
+  border-radius: 6px; padding: 4px 12px; font-size: 0.85rem; color: #ff4488;
+  font-family: monospace; margin-bottom: 10px;
+}
+
+/* ═══ SVG Container ══════════════════════════════════════════════════ */
+.magnetism-svg-container {
+  background: #080814; border-radius: 8px; border: 1px solid #1a1a30;
+  padding: 8px; overflow-x: auto; margin-top: 8px;
+}
+.magnetism-svg { width: 100%; max-width: 500px; height: auto; display: block; }
+
+/* ═══ Calculator ═════════════════════════════════════════════════════ */
+.magnetism-calc-row {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+}
+.magnetism-calc-row label { color: #aaa; font-size: 0.85rem; min-width: 120px; }
+.magnetism-calc-row input {
+  width: 80px; background: #080814; border: 1px solid #222244;
+  border-radius: 4px; color: #e0e0e0; padding: 4px 6px; font-size: 0.85rem;
+  font-family: inherit;
+}
+.magnetism-calc-row input:focus { outline: none; border-color: #ff4488; }
+.magnetism-calc-row span { color: #888; font-size: 0.82rem; }
+
+.magnetism-result {
+  background: #0a0a1a; border: 1px solid #1e1e3a; border-radius: 8px;
+  padding: 10px 14px; margin-top: 8px;
+}
+.magnetism-result strong { color: #ff4488; font-family: monospace; font-size: 0.95rem; }
+.magnetism-result span { color: #aaa; font-size: 0.85rem; }
+
+/* ═══ Slider ═════════════════════════════════════════════════════════ */
+.magnetism-slider-row {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap;
+}
+.magnetism-slider-row label { color: #aaa; font-size: 0.85rem; min-width: 140px; }
+.magnetism-slider-row input[type="range"] {
+  flex: 1; min-width: 120px; accent-color: #ff4488;
+}
+.magnetism-slider-row .magnetism-slider-val {
+  color: #ff4488; font-family: monospace; font-size: 0.85rem; min-width: 60px;
+}
+
+/* ═══ Animation Controls ═════════════════════════════════════════════ */
+.magnetism-play-btn {
+  background: #ff4488; color: #fff; border: none; border-radius: 6px;
+  padding: 8px 20px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+  font-family: inherit; transition: background 0.15s;
+}
+.magnetism-play-btn:hover { background: #dd3377; }
+
+/* ═══ Section Label ══════════════════════════════════════════════════ */
+.magnetism-section-label {
+  color: #ff4488; font-size: 0.8rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;
+}
+
+/* ═══ Responsive ═════════════════════════════════════════════════════ */
+@media (max-width: 600px) {
+  .magnetism-page { padding: 12px; }
+  .magnetism-tabs { gap: 2px; }
+  .magnetism-tabs button { padding: 6px 10px; font-size: 0.75rem; }
+  .magnetism-calc-row label { min-width: 90px; font-size: 0.8rem; }
+  .magnetism-calc-row input { width: 60px; }
+  .magnetism-slider-row label { min-width: 100px; }
+}

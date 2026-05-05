@@ -1,0 +1,119 @@
+/* === Fluids Page === */
+
+.fluids-page { max-width: 1200px; margin: 0 auto; padding: 32px 20px 48px; }
+
+.fluids-title {
+  font-size: 2rem; font-weight: 800;
+  background: linear-gradient(135deg, #00b4d8, #0077b6);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; margin: 0 0 4px;
+}
+.fluids-subtitle { color: #888; font-size: 0.95rem; margin: 0 0 24px; }
+
+/* --- Tabs --- */
+.fluids-tabs { display: flex; gap: 4px; margin-bottom: 24px; border-bottom: 1px solid #1e1e3a; flex-wrap: wrap; }
+.fluids-tab {
+  background: none; border: none; color: #888; padding: 10px 18px;
+  font-size: 0.88rem; font-weight: 600; cursor: pointer;
+  border-bottom: 2px solid transparent; transition: all 0.2s; font-family: inherit;
+}
+.fluids-tab:hover { color: #ccc; }
+.fluids-tab.active { color: #00b4d8; border-bottom-color: #00b4d8; }
+
+/* --- Shared card --- */
+.fluids-card {
+  background: linear-gradient(135deg, rgba(18,18,42,0.95), rgba(14,14,34,0.95));
+  border: 1px solid #1e1e3a; border-radius: 14px; padding: 24px;
+  backdrop-filter: blur(12px); transition: border-color 0.25s, box-shadow 0.25s;
+}
+.fluids-card:hover { border-color: #00b4d833; box-shadow: 0 4px 24px rgba(0,180,216,0.06); }
+.fluids-card h4 { margin: 0 0 8px; font-size: 1.05rem; font-weight: 700; color: #e0e0e0; }
+
+.fluids-formula {
+  display: inline-block; background: #0a0a1a; border: 1px solid #1e1e3a;
+  border-radius: 6px; padding: 6px 14px; font-size: 0.85rem; color: #00b4d8; margin-bottom: 12px;
+}
+
+.fluids-section { display: flex; flex-direction: column; gap: 20px; }
+
+/* --- Inputs & Fields --- */
+.fluids-fields { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.fluids-fields label { display: flex; flex-direction: column; font-size: 0.8rem; color: #999; gap: 3px; }
+.fluids-fields input, .fluids-fields select {
+  background: #0a0a1a; border: 1px solid #2a2a4a; border-radius: 6px;
+  color: #e0e0e0; padding: 7px 10px; font-size: 0.85rem; font-family: inherit;
+}
+.fluids-fields input:focus, .fluids-fields select:focus { outline: none; border-color: #00b4d8; }
+
+.fluids-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+.fluids-row label { flex: 1; min-width: 130px; }
+
+.fluids-results { border-top: 1px solid #1e1e3a; padding-top: 10px; margin-top: 8px; }
+.fluids-result { font-size: 0.88rem; color: #ccc; margin-bottom: 4px; }
+.fluids-result strong { color: #00b4d8; }
+
+/* --- Presets --- */
+.fluids-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.fluids-preset-btn {
+  background: #0a0a1a; border: 1px solid #2a2a4a; border-radius: 6px;
+  color: #aaa; padding: 4px 10px; font-size: 0.72rem; cursor: pointer; transition: all 0.15s;
+  font-family: inherit;
+}
+.fluids-preset-btn:hover { border-color: #00b4d8; color: #00b4d8; }
+.fluids-preset-btn.active { border-color: #00b4d8; color: #00b4d8; background: #00b4d810; }
+
+/* --- SVG wraps --- */
+.fluids-svg-wrap {
+  background: #080814; border: 1px solid #1a1a30; border-radius: 10px;
+  padding: 12px; margin: 8px 0; overflow-x: auto;
+}
+.fluids-svg-wrap svg { width: 100%; max-width: 560px; height: auto; display: block; margin: 0 auto; }
+
+/* --- Explanation box --- */
+.fluids-explain {
+  background: #0d0d22; border: 1px solid #1e1e3a; border-radius: 10px;
+  padding: 16px; margin-top: 12px; font-size: 0.85rem; color: #bbb; line-height: 1.6;
+}
+.fluids-explain strong { color: #00b4d8; }
+.fluids-explain-title { font-weight: 700; color: #e0e0e0; margin-bottom: 6px; }
+
+/* --- Unit converter row --- */
+.fluids-unit-row { display: flex; gap: 8px; flex-wrap: wrap; font-size: 0.8rem; color: #aaa; margin-top: 6px; }
+.fluids-unit-row span { background: #0a0a1a; border: 1px solid #1e1e3a; border-radius: 5px; padding: 3px 8px; }
+.fluids-unit-row strong { color: #00b4d8; }
+
+/* --- Buoyancy status --- */
+.fluids-status {
+  padding: 8px 16px; border-radius: 8px; font-size: 0.9rem; font-weight: 600;
+  text-align: center; margin: 8px 0;
+}
+.fluids-status.floats { background: #00b4d815; color: #00b4d8; border: 1px solid #00b4d844; }
+.fluids-status.sinks { background: #ff664415; color: #ff6644; border: 1px solid #ff664444; }
+.fluids-status.neutral { background: #ffd93d15; color: #ffd93d; border: 1px solid #ffd93d44; }
+
+/* --- Application cards --- */
+.fluids-apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+.fluids-app-card {
+  background: #0d0d22; border: 1px solid #1e1e3a; border-radius: 10px;
+  padding: 14px; font-size: 0.82rem; color: #bbb; line-height: 1.5;
+}
+.fluids-app-card h5 { margin: 0 0 4px; color: #e0e0e0; font-size: 0.9rem; }
+
+/* --- Flow type indicator --- */
+.fluids-flow-type {
+  padding: 8px 16px; border-radius: 8px; font-size: 0.9rem; font-weight: 600;
+  text-align: center; margin: 8px 0;
+}
+.fluids-flow-type.laminar { background: #00b4d815; color: #00b4d8; border: 1px solid #00b4d844; }
+.fluids-flow-type.turbulent { background: #ff664415; color: #ff6644; border: 1px solid #ff664444; }
+.fluids-flow-type.transitional { background: #ffd93d15; color: #ffd93d; border: 1px solid #ffd93d44; }
+
+/* --- Grid layout --- */
+.fluids-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+
+/* === Responsive === */
+@media (max-width: 600px) {
+  .fluids-grid { grid-template-columns: 1fr; }
+  .fluids-row { flex-direction: column; }
+  .fluids-apps { grid-template-columns: 1fr; }
+}

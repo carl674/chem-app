@@ -1,0 +1,140 @@
+/* ============================================================
+   Physics Formula Sheet - Dark theme, teal/cyan accent
+   ============================================================ */
+
+.pf-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 3rem;
+}
+
+.pf-title {
+  color: #44ccbb;
+  font-size: 1.6rem;
+  margin: 0 0 0.2rem;
+}
+
+.pf-subtitle {
+  color: #9ab;
+  font-size: 1rem;
+  margin: 0 0 1.2rem;
+}
+
+/* Search */
+.pf-search {
+  width: 100%;
+  max-width: 460px;
+  background: #0d1320;
+  border: 1px solid #2a3545;
+  border-radius: 8px;
+  color: #e0e0e0;
+  padding: 0.6rem 1rem;
+  font-size: 0.95rem;
+  outline: none;
+  margin-bottom: 1.5rem;
+}
+
+.pf-search:focus {
+  border-color: #44ccbb;
+}
+
+.pf-search::placeholder {
+  color: #556;
+}
+
+/* Section */
+.pf-section {
+  margin-bottom: 2rem;
+}
+
+.pf-section-title {
+  color: #44ccbb;
+  font-size: 1.2rem;
+  margin: 0 0 0.8rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #2a3545;
+}
+
+/* Formula cards grid */
+.pf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+/* Card */
+.pf-card {
+  background: #1a2030;
+  border: 1px solid #2a3545;
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.pf-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(68, 204, 187, 0.08);
+}
+
+.pf-card-name {
+  color: #dde;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0 0 0.15rem;
+}
+
+.pf-card-name-de {
+  color: #789;
+  font-size: 0.8rem;
+  margin: 0 0 0.6rem;
+  font-style: italic;
+}
+
+.pf-card-formula {
+  background: rgba(68, 204, 187, 0.1);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  text-align: center;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 1.35rem;
+  color: #66eedd;
+  margin-bottom: 0.6rem;
+  letter-spacing: 0.5px;
+  overflow-x: auto;
+}
+
+.pf-card-vars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.pf-var {
+  font-size: 0.8rem;
+  color: #9ab;
+  line-height: 1.45;
+}
+
+.pf-var b {
+  color: #bdd;
+  font-family: 'Georgia', serif;
+  margin-right: 0.2rem;
+}
+
+/* No results */
+.pf-no-results {
+  color: #667;
+  text-align: center;
+  padding: 2rem;
+  font-size: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .pf-page {
+    padding: 0.8rem 1rem 2rem;
+  }
+  .pf-grid {
+    grid-template-columns: 1fr;
+  }
+}

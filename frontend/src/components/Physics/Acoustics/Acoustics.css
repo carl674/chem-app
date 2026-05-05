@@ -1,0 +1,114 @@
+/* === Acoustics Page === */
+.acoustics-page { max-width: 1100px; margin: 0 auto; padding: 20px; }
+.acoustics-title {
+  font-size: 1.5rem; font-weight: 800;
+  background: linear-gradient(135deg, #ff8844, #ffcc00);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; margin: 0 0 4px;
+}
+.acoustics-subtitle { color: #888; font-size: 0.9rem; margin: 0 0 16px; }
+
+/* --- Tabs --- */
+.acoustics-tabs { display: flex; gap: 4px; margin-bottom: 20px; flex-wrap: wrap; }
+.acoustics-tabs button {
+  background: #101024; border: 1px solid #1c1c38; color: #888;
+  padding: 8px 16px; border-radius: 6px; font-size: 0.82rem;
+  font-weight: 600; cursor: pointer; transition: all 0.12s; font-family: inherit;
+}
+.acoustics-tabs button:hover { color: #ccc; border-color: #333; }
+.acoustics-tabs button.active { color: #ff8844; border-color: #ff8844; background: #0a0a20; }
+
+/* --- Cards --- */
+.acoustics-card {
+  background: linear-gradient(135deg, rgba(18,18,42,0.95), rgba(14,14,34,0.95));
+  border: 1px solid #1e1e3a; border-radius: 12px; padding: 16px;
+  backdrop-filter: blur(12px); margin-bottom: 12px;
+}
+.acoustics-card h3 {
+  color: #e0e0e0; font-size: 1rem; margin: 0 0 10px; font-weight: 700;
+}
+.acoustics-card p {
+  color: #bbb; font-size: 0.88rem; line-height: 1.6; margin: 0 0 10px;
+}
+
+/* --- Formula badge --- */
+.acoustics-formula {
+  display: inline-block; background: #0a0a1a; border: 1px solid #1e1e3a;
+  border-radius: 6px; padding: 4px 12px; font-size: 0.85rem; color: #ff8844;
+  font-family: monospace; margin-bottom: 10px;
+}
+
+/* --- SVG containers --- */
+.acoustics-svg-container {
+  background: #080814; border-radius: 8px; border: 1px solid #1a1a30;
+  padding: 8px; overflow-x: auto; margin-top: 8px;
+}
+.acoustics-svg { width: 100%; max-width: 520px; height: auto; display: block; }
+
+/* --- Tables --- */
+.acoustics-table {
+  width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.85rem;
+}
+.acoustics-table th {
+  background: #0a0a1a; color: #ff8844; text-align: left;
+  padding: 8px 10px; border-bottom: 1px solid #222244; font-weight: 700;
+}
+.acoustics-table td {
+  padding: 6px 10px; color: #ccc; border-bottom: 1px solid #1c1c38;
+}
+.acoustics-table tr:hover td { background: rgba(255,136,68,0.04); }
+
+/* --- Calculator inputs --- */
+.acoustics-input {
+  width: 72px; background: #080814; border: 1px solid #222244;
+  border-radius: 4px; color: #e0e0e0; padding: 4px 6px;
+  font-size: 0.85rem; font-family: inherit;
+}
+.acoustics-input:focus { outline: none; border-color: #ff8844; }
+
+/* --- Calc row --- */
+.acoustics-calc-row {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 8px; font-size: 0.88rem; color: #ccc;
+}
+
+/* --- Result --- */
+.acoustics-result {
+  background: #0a0a1a; border: 1px solid #222244; border-radius: 6px;
+  padding: 8px 14px; color: #ff8844; font-family: monospace;
+  font-size: 0.9rem; margin-top: 8px; display: inline-block;
+}
+
+/* --- Toggle buttons --- */
+.acoustics-toggle {
+  background: #101024; border: 1px solid #1c1c38; color: #888;
+  padding: 5px 12px; border-radius: 4px; font-size: 0.8rem;
+  cursor: pointer; font-family: inherit; transition: all 0.12s;
+}
+.acoustics-toggle:hover { color: #ccc; border-color: #333; }
+.acoustics-toggle.active { color: #ff8844; border-color: #ff8844; }
+
+/* --- Slider --- */
+.acoustics-slider {
+  -webkit-appearance: none; appearance: none; width: 180px; height: 6px;
+  background: #222244; border-radius: 3px; outline: none;
+}
+.acoustics-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 16px; height: 16px;
+  border-radius: 50%; background: #ff8844; cursor: pointer;
+}
+
+/* --- dB bar --- */
+.acoustics-db-bar {
+  width: 100%; height: 24px; border-radius: 6px; margin-top: 8px;
+  position: relative; overflow: hidden;
+}
+
+/* === Responsive === */
+@media (max-width: 600px) {
+  .acoustics-page { padding: 12px; }
+  .acoustics-tabs { gap: 2px; }
+  .acoustics-tabs button { padding: 6px 10px; font-size: 0.75rem; }
+  .acoustics-input { width: 60px; }
+  .acoustics-slider { width: 140px; }
+}

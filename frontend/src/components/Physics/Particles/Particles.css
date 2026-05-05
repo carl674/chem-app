@@ -1,0 +1,403 @@
+/* ── Particles Page ── */
+.particles-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  color: #e0e0e0;
+}
+
+.particles-title {
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 0.3rem;
+  color: #fff;
+}
+
+.particles-subtitle {
+  text-align: center;
+  color: #999;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+/* ── Tabs ── */
+.particles-tabs {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.particles-tabs button {
+  background: #1a1a2e;
+  color: #aaa;
+  border: 1px solid #333;
+  padding: 0.6rem 1.4rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+}
+
+.particles-tabs button:hover {
+  background: #252545;
+  color: #ddd;
+}
+
+.particles-tabs button.active {
+  background: #2a2a4a;
+  color: #fff;
+  border-color: #556;
+}
+
+/* ── Standard Model Grid ── */
+.standard-model-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sm-grid-wrapper {
+  display: grid;
+  grid-template-columns: auto repeat(3, 1fr) 0.5fr 1fr;
+  grid-template-rows: repeat(5, auto) auto;
+  gap: 8px;
+  width: 100%;
+  max-width: 900px;
+  margin-bottom: 1.5rem;
+}
+
+.sm-row-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #888;
+  writing-mode: vertical-lr;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  padding: 0 0.3rem;
+}
+
+.sm-gen-label {
+  text-align: center;
+  font-size: 0.75rem;
+  color: #666;
+  font-style: italic;
+}
+
+/* ── Particle Cell ── */
+.particle-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  min-height: 90px;
+  padding: 0.5rem 0.3rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 2px solid var(--particle-color, #555);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #e0e0e0;
+  font-family: inherit;
+  position: relative;
+  overflow: hidden;
+}
+
+.particle-cell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--particle-color, #555);
+  opacity: 0.08;
+  transition: opacity 0.2s;
+}
+
+.particle-cell:hover::before {
+  opacity: 0.18;
+}
+
+.particle-cell:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 0 10px color-mix(in srgb, var(--particle-color) 30%, transparent);
+}
+
+.particle-cell.selected {
+  border-color: #fff;
+  box-shadow: 0 0 16px color-mix(in srgb, var(--particle-color) 50%, transparent);
+}
+
+.particle-cell.selected::before {
+  opacity: 0.25;
+}
+
+.particle-symbol {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--particle-color, #fff);
+  position: relative;
+  z-index: 1;
+}
+
+.particle-name {
+  font-size: 0.65rem;
+  color: #bbb;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.particle-mass {
+  font-size: 0.55rem;
+  color: #888;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Particle Detail Panel ── */
+.particle-detail-panel {
+  background: #1a1a2e;
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-top: 1rem;
+  max-width: 400px;
+  width: 100%;
+  position: relative;
+}
+
+.particle-detail-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.8rem;
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.particle-detail-close:hover {
+  color: #fff;
+}
+
+.particle-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 2px solid;
+}
+
+.particle-detail-symbol {
+  font-size: 2.2rem;
+  font-weight: 700;
+}
+
+.particle-detail-name {
+  font-size: 1.2rem;
+  color: #e0e0e0;
+}
+
+.particle-detail-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.particle-detail-table td {
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid #222;
+  font-size: 0.9rem;
+}
+
+.particle-detail-table td:first-child {
+  color: #888;
+  width: 40%;
+}
+
+.particle-detail-table td:last-child {
+  color: #ddd;
+}
+
+/* ── Legend ── */
+.sm-legend {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.sm-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: #aaa;
+}
+
+.sm-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* ── Forces Section ── */
+.forces-section {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.forces-section h3 {
+  color: #fff;
+  margin: 1.5rem 0 0.8rem;
+  font-size: 1.2rem;
+}
+
+.forces-hint {
+  color: #888;
+  font-size: 0.85rem;
+  margin-bottom: 0.8rem;
+}
+
+.forces-table-wrapper {
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+}
+
+.forces-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.forces-table th,
+.forces-table td {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #2a2a3a;
+  text-align: left;
+}
+
+.forces-table th {
+  background: #1a1a2e;
+  color: #ccc;
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+.forces-table td {
+  background: #111122;
+  color: #bbb;
+}
+
+.forces-table .force-name {
+  font-weight: 600;
+  color: #e0e0e0;
+}
+
+.forces-table .mono {
+  font-family: 'Courier New', monospace;
+  font-size: 0.85rem;
+}
+
+/* Interaction matrix colors */
+.interaction-matrix td.yes {
+  color: #44ff88;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.interaction-matrix td.no {
+  color: #ff4444;
+  text-align: center;
+  font-size: 1rem;
+  opacity: 0.5;
+}
+
+.interaction-matrix .force-strong { color: #ff44ff; }
+.interaction-matrix .force-em { color: #ffff44; }
+.interaction-matrix .force-weak { color: #44ff88; }
+.interaction-matrix .force-gravity { color: #66aadd; }
+
+/* ── Feynman Diagrams ── */
+.feynman-diagrams {
+  margin-top: 2rem;
+}
+
+.feynman-diagrams h4 {
+  color: #fff;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.feynman-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.feynman-card {
+  background: #111122;
+  border: 1px solid #2a2a3a;
+  border-radius: 10px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.feynman-card h5 {
+  color: #ccc;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+
+.feynman-svg {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  margin: 0 auto;
+  display: block;
+}
+
+.feynman-caption {
+  color: #888;
+  font-size: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 700px) {
+  .sm-grid-wrapper {
+    grid-template-columns: auto repeat(3, 1fr) 0.3fr 1fr;
+    gap: 4px;
+  }
+
+  .particle-cell {
+    min-height: 70px;
+    padding: 0.3rem 0.2rem;
+  }
+
+  .particle-symbol {
+    font-size: 1.2rem;
+  }
+
+  .particle-name {
+    font-size: 0.55rem;
+  }
+
+  .particle-mass {
+    font-size: 0.48rem;
+  }
+
+  .sm-row-label {
+    font-size: 0.55rem;
+  }
+}

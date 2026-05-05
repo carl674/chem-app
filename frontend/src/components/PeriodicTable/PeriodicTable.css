@@ -1,0 +1,585 @@
+.periodic-table-page {
+  padding: 10px 0;
+}
+
+/* ── Welcome header ── */
+.pt-welcome {
+  text-align: center;
+  padding: 18px 16px 14px;
+  margin-bottom: 12px;
+}
+
+.pt-hero-title {
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: linear-gradient(135deg, #00d4ff, #4466ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+
+.pt-hero-subtitle {
+  font-size: 0.95rem;
+  color: #778;
+  margin-bottom: 14px;
+  font-weight: 400;
+}
+
+.welcome-shortcuts {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.shortcut-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 16px;
+  border-radius: 20px;
+  background: rgba(26, 26, 46, 0.7);
+  backdrop-filter: blur(6px);
+  border: 1px solid #2a2a4a;
+  color: #bbb;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.shortcut-card:hover {
+  color: #00d4ff;
+  border-color: rgba(0, 212, 255, 0.3);
+  background: rgba(0, 212, 255, 0.06);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Section title (replaces old h1) */
+.pt-section-title {
+  text-align: center;
+  font-size: 1.4rem;
+  color: #00d4ff;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.periodic-grid {
+  display: grid;
+  grid-template-columns: repeat(18, 1fr);
+  gap: 2px;
+  max-width: 1400px;
+  margin: 0 auto 30px;
+}
+
+.element-cell {
+  aspect-ratio: 1;
+  border: 1px solid #2a2a4a;
+  border-radius: 4px;
+  padding: 3px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.element-cell:hover {
+  transform: scale(1.15);
+  z-index: 10;
+  border-color: #00d4ff;
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.3);
+}
+
+.element-cell .atomic-number {
+  font-size: 0.55rem;
+  color: rgba(255, 255, 255, 0.6);
+  position: absolute;
+  top: 2px;
+  left: 3px;
+}
+
+.element-cell .symbol {
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.element-cell .name {
+  font-size: 0.4rem;
+  color: rgba(255, 255, 255, 0.7);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.element-cell .mass {
+  font-size: 0.45rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.spacer {
+  visibility: hidden;
+}
+
+/* Category colors */
+.cat-alkali-metal { background: #6b2035; }
+.cat-alkaline-earth-metal { background: #6b4520; }
+.cat-transition-metal { background: #2a4a6b; }
+.cat-post-transition-metal { background: #2a5a5a; }
+.cat-metalloid { background: #2a6b3a; }
+.cat-nonmetal { background: #4a6b2a; }
+.cat-halogen { background: #6b6b20; }
+.cat-noble-gas { background: #4a2a6b; }
+.cat-lanthanide { background: #5a3a5a; }
+.cat-actinide { background: #3a3a6b; }
+.cat-unknown { background: #3a3a3a; }
+
+/* Lanthanide/Actinide rows */
+.lanthanide-row,
+.actinide-row {
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  gap: 2px;
+  max-width: 1160px;
+  margin: 0 auto 4px;
+}
+
+.la-ac-separator {
+  height: 16px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.la-ac-label {
+  font-size: 0.7rem;
+  color: #666;
+  text-align: right;
+  padding-right: 8px;
+  line-height: 1;
+  margin-bottom: 4px;
+  max-width: 1160px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Legend */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: #aaa;
+}
+
+.legend-color {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+/* Element Detail Panel */
+.element-detail-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 200;
+}
+
+.element-detail {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 420px;
+  max-width: 90vw;
+  background: #12122a;
+  border-left: 1px solid #1e1e3a;
+  padding: 24px;
+  overflow-y: auto;
+  z-index: 201;
+  animation: slideIn 0.2s ease;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.element-detail .close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: 1px solid #333;
+  color: #999;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.element-detail .close-btn:hover {
+  color: #fff;
+  border-color: #555;
+}
+
+.detail-header {
+  text-align: center;
+  margin-bottom: 24px;
+  padding-top: 10px;
+}
+
+.detail-header .big-symbol {
+  font-size: 4rem;
+  font-weight: 800;
+  color: #00d4ff;
+  line-height: 1;
+}
+
+.detail-header .big-name {
+  font-size: 1.4rem;
+  color: #e0e0e0;
+  margin-top: 4px;
+}
+
+.detail-header .big-number {
+  font-size: 0.9rem;
+  color: #888;
+}
+
+.detail-section {
+  margin-bottom: 20px;
+}
+
+.detail-section h3 {
+  font-size: 0.85rem;
+  color: #00d4ff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #1e1e3a;
+  padding-bottom: 4px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 0.85rem;
+}
+
+.detail-row .label {
+  color: #888;
+}
+
+.detail-row .value {
+  color: #e0e0e0;
+  font-weight: 500;
+}
+
+.oxidation-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: flex-end;
+}
+
+.oxidation-badge {
+  background: #1a1a2e;
+  border: 1px solid #2a2a4a;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 0.75rem;
+  color: #00d4ff;
+}
+
+.electron-config {
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: #aaa;
+  word-break: break-all;
+}
+
+.detail-summary {
+  font-size: 0.85rem;
+  color: #aaa;
+  line-height: 1.5;
+  font-style: italic;
+}
+
+/* ── Controls bar ── */
+.pt-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  padding: 10px 16px;
+  background: #15152d;
+  border-radius: 8px;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.pt-control-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: #aaa;
+}
+
+.pt-control-group select {
+  background: #1a1a3a;
+  color: #ddd;
+  border: 1px solid #333;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.pt-temp-slider {
+  flex: 1;
+  min-width: 200px;
+  max-width: 400px;
+}
+
+.pt-temp-slider input[type="range"] {
+  flex: 1;
+  accent-color: #00d4ff;
+}
+
+.temp-value {
+  font-weight: 600;
+  color: #00d4ff;
+  min-width: 70px;
+  text-align: right;
+}
+
+.pt-compare-btn {
+  background: #1a1a3a;
+  border: 1px solid #444;
+  color: #ccc;
+  padding: 5px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: all 0.15s;
+}
+
+.pt-compare-btn:hover {
+  border-color: #00d4ff;
+  color: #fff;
+}
+
+.pt-compare-btn.active {
+  background: #00d4ff22;
+  border-color: #00d4ff;
+  color: #00d4ff;
+}
+
+.pt-compare-hint {
+  text-align: center;
+  color: #00d4ff;
+  font-size: 0.8rem;
+  margin-bottom: 10px;
+}
+
+/* ── Phase legend ── */
+.pt-phase-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+/* ── Gradient legend ── */
+.pt-gradient-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 16px;
+  font-size: 0.75rem;
+  color: #aaa;
+}
+
+.gradient-bar {
+  width: 200px;
+  height: 14px;
+  border-radius: 3px;
+  background: linear-gradient(to right, #2244cc, #ff4422);
+}
+
+.gradient-label {
+  color: #ccc;
+  font-weight: 600;
+}
+
+.gradient-unit {
+  color: #888;
+}
+
+.gradient-na {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 12px;
+  color: #888;
+}
+
+.na-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: #555555;
+}
+
+/* ── Comparison panel ── */
+.pt-compare-panel {
+  max-width: 1400px;
+  margin: 20px auto 0;
+  background: #12122a;
+  border: 1px solid #1e1e3a;
+  border-radius: 8px;
+  padding: 16px;
+  overflow-x: auto;
+  animation: slideDown 0.2s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.pt-compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.pt-compare-table th,
+.pt-compare-table td {
+  padding: 6px 12px;
+  border-bottom: 1px solid #1e1e3a;
+  text-align: center;
+}
+
+.pt-compare-table th {
+  color: #00d4ff;
+  font-weight: 700;
+}
+
+.compare-symbol {
+  font-size: 1.1rem;
+}
+
+.compare-label {
+  text-align: left !important;
+  color: #888;
+  font-weight: 500;
+}
+
+.compare-winner {
+  background: rgba(0, 212, 255, 0.15);
+  color: #00ffff;
+  font-weight: 600;
+}
+
+/* ── Orbital Diagram ── */
+.orbital-diagram {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 0;
+}
+
+.orbital-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.orbital-label {
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: #888;
+  width: 24px;
+  text-align: right;
+}
+
+.orbital-boxes {
+  display: flex;
+  gap: 2px;
+}
+
+.orbital-box {
+  width: 22px;
+  height: 24px;
+  border: 1px solid #333;
+  border-radius: 2px;
+  background: #0a0a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  font-size: 0.7rem;
+}
+
+.arrow {
+  line-height: 1;
+}
+
+.arrow-up {
+  color: #00d4ff;
+}
+
+.arrow-down {
+  color: #ff6688;
+}
+
+/* ── Bohr Model ── */
+.bohr-model { margin: 10px auto; display: block; }
+.bohr-shell { fill: none; stroke-width: 0.5; opacity: 0.3; }
+.bohr-electron { filter: drop-shadow(0 0 3px currentColor); }
+.bohr-nucleus { filter: drop-shadow(0 0 5px rgba(255,100,50,0.5)); }
+
+.orbit-1 { animation: orbit 3s linear infinite; }
+.orbit-2 { animation: orbit 5s linear infinite; }
+.orbit-3 { animation: orbit 7s linear infinite; }
+.orbit-4 { animation: orbit 10s linear infinite; }
+.orbit-5 { animation: orbit 13s linear infinite; }
+.orbit-6 { animation: orbit 16s linear infinite; }
+.orbit-7 { animation: orbit 20s linear infinite; }
+
+@keyframes orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

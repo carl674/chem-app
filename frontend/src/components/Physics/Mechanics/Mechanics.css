@@ -1,0 +1,655 @@
+/* ═══ Mechanics Page ═══════════════════════════════════════════════════ */
+
+.mech-page { max-width: 1200px; margin: 0 auto; padding: 32px 20px 48px; }
+
+.mech-title {
+  font-size: 2rem; font-weight: 800;
+  background: linear-gradient(135deg, #00d4ff, #4466ff);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; margin: 0 0 4px;
+}
+.mech-subtitle { color: #888; font-size: 0.95rem; margin: 0 0 24px; }
+
+/* ─── Tabs ─── */
+.mech-tabs { display: flex; gap: 4px; margin-bottom: 24px; border-bottom: 1px solid #1e1e3a; flex-wrap: wrap; }
+.mech-tab {
+  background: none; border: none; color: #888; padding: 10px 18px;
+  font-size: 0.88rem; font-weight: 600; cursor: pointer;
+  border-bottom: 2px solid transparent; transition: all 0.2s; font-family: inherit;
+}
+.mech-tab:hover { color: #ccc; }
+.mech-tab.active { color: #00d4ff; border-bottom-color: #00d4ff; }
+
+/* ═══ Newton's Laws ═══════════════════════════════════════════════════ */
+.mech-laws-grid { display: flex; flex-direction: column; gap: 20px; }
+.mech-law-card {
+  background: linear-gradient(135deg, rgba(18,18,42,0.95), rgba(14,14,34,0.95));
+  border: 1px solid #1e1e3a; border-radius: 14px; padding: 24px;
+  backdrop-filter: blur(12px); position: relative; overflow: hidden;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.mech-law-card:hover { border-color: #00d4ff33; box-shadow: 0 4px 24px rgba(0,212,255,0.06); }
+.mech-law-num {
+  position: absolute; top: 16px; right: 20px;
+  font-size: 3rem; font-weight: 900; color: #00d4ff; opacity: 0.08;
+}
+.mech-law-title { font-size: 1.1rem; font-weight: 700; color: #e0e0e0; margin: 0 0 8px; }
+.mech-law-text { font-size: 0.88rem; color: #bbb; line-height: 1.6; margin: 0 0 12px; max-width: 700px; }
+.mech-law-formula {
+  display: inline-block; background: #0a0a1a; border: 1px solid #1e1e3a;
+  border-radius: 6px; padding: 6px 14px; font-size: 0.85rem; color: #00d4ff; margin-bottom: 12px;
+}
+.mech-law-svg-wrap { max-width: 400px; margin: 8px 0; }
+.mech-law-svg { width: 100%; height: auto; }
+.mech-law-interactive { margin-top: 12px; }
+.mech-law-interactive-row {
+  display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 0.85rem; color: #aaa;
+}
+.mech-law-interactive-row label { display: flex; align-items: center; gap: 4px; }
+.mech-law-interactive-row input {
+  width: 70px; background: #0a0a1a; border: 1px solid #2a2a4a;
+  border-radius: 6px; color: #e0e0e0; padding: 5px 8px; font-family: monospace; font-size: 0.85rem;
+}
+.mech-law-interactive-row input:focus { outline: none; border-color: #00d4ff; }
+.mech-law-result { color: #00d4ff; font-size: 1rem; }
+.mech-law-result strong { color: #00d4ff; }
+
+/* ═══ Projectile Motion ═══════════════════════════════════════════════ */
+.mech-projectile { display: flex; flex-direction: column; gap: 16px; }
+.mech-proj-controls { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-end; }
+.mech-proj-controls label { display: flex; flex-direction: column; font-size: 0.8rem; color: #aaa; gap: 4px; }
+.mech-proj-controls input {
+  background: #0a0a1a; border: 1px solid #2a2a4a; border-radius: 6px;
+  color: #e0e0e0; padding: 8px 12px; font-size: 0.9rem; width: 120px; font-family: inherit;
+}
+.mech-proj-controls input:focus { outline: none; border-color: #00d4ff; }
+.mech-launch-btn {
+  background: linear-gradient(135deg, #00d4ff, #4466ff); color: #060610;
+  border: none; border-radius: 8px; padding: 10px 24px; font-weight: 700;
+  font-size: 0.9rem; cursor: pointer; transition: opacity 0.2s; font-family: inherit;
+}
+.mech-launch-btn:hover { opacity: 0.85; }
+.mech-proj-results { display: flex; gap: 24px; flex-wrap: wrap; font-size: 0.88rem; color: #aaa; }
+.mech-proj-results strong { color: #00d4ff; }
+.mech-proj-svg-wrap {
+  background: #0a0a1a; border: 1px solid #1e1e3a; border-radius: 12px;
+  padding: 16px; overflow-x: auto;
+}
+.mech-proj-svg { width: 100%; max-width: 620px; height: auto; display: block; margin: 0 auto; }
+.mech-proj-formulas { display: flex; gap: 16px; flex-wrap: wrap; }
+.mech-proj-formulas code {
+  background: #0a0a1a; border: 1px solid #1e1e3a; border-radius: 6px;
+  padding: 6px 12px; font-size: 0.82rem; color: #00d4ff;
+}
+
+/* ═══ Calculator Grid ═════════════════════════════════════════════════ */
+.mech-calc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.mech-calc-card {
+  background: linear-gradient(135deg, rgba(18,18,42,0.95), rgba(14,14,34,0.95));
+  border: 1px solid #1e1e3a; border-radius: 12px; padding: 20px;
+  backdrop-filter: blur(12px); transition: border-color 0.2s;
+}
+.mech-calc-card:hover { border-color: #00d4ff22; }
+.mech-calc-card h4 { margin: 0 0 4px; font-size: 1rem; font-weight: 700; color: #e0e0e0; }
+.mech-calc-formula {
+  display: inline-block; background: #0a0a1a; border: 1px solid #1e1e3a;
+  border-radius: 6px; padding: 4px 10px; font-size: 0.8rem; color: #00d4ff; margin-bottom: 12px;
+}
+.mech-calc-fields { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.mech-calc-fields label { display: flex; flex-direction: column; font-size: 0.78rem; color: #999; gap: 3px; }
+.mech-calc-unit { color: #666; font-size: 0.72rem; }
+.mech-calc-fields input {
+  background: #0a0a1a; border: 1px solid #2a2a4a; border-radius: 6px;
+  color: #e0e0e0; padding: 7px 10px; font-size: 0.85rem; font-family: inherit;
+}
+.mech-calc-fields input:focus { outline: none; border-color: #00d4ff; }
+.mech-calc-results { border-top: 1px solid #1e1e3a; padding-top: 10px; }
+.mech-calc-result { font-size: 0.88rem; color: #ccc; margin-bottom: 4px; }
+.mech-calc-result strong { color: #00d4ff; }
+
+/* Presets */
+.mech-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.mech-preset-btn {
+  background: #0a0a1a; border: 1px solid #2a2a4a; border-radius: 6px;
+  color: #aaa; padding: 4px 8px; font-size: 0.7rem; cursor: pointer; transition: all 0.15s;
+  font-family: inherit;
+}
+.mech-preset-btn:hover { border-color: #00d4ff; color: #00d4ff; }
+
+/* Spring SVG */
+.mech-spring-svg-wrap { margin: 8px 0; }
+.mech-spring-svg { width: 100%; max-width: 300px; height: auto; }
+
+/* ═══ Energy Section ══════════════════════════════════════════════════ */
+.mech-energy-section { display: flex; flex-direction: column; gap: 20px; }
+.mech-energy-card {
+  background: linear-gradient(135deg, rgba(18,18,42,0.95), rgba(14,14,34,0.95));
+  border: 1px solid #1e1e3a; border-radius: 14px; padding: 20px;
+  backdrop-filter: blur(12px);
+}
+.mech-energy-card h4 { color: #e0e0e0; font-size: 1.05rem; margin: 0 0 8px; }
+.mech-energy-subtitle { color: #888; font-size: 0.82rem; margin: 0 0 12px; }
+.mech-energy-inputs { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.mech-energy-inputs label { display: flex; flex-direction: column; font-size: 0.8rem; color: #aaa; gap: 4px; min-width: 160px; }
+.mech-energy-bars { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.mech-energy-bars-svg { width: 300px; height: 180px; background: #080814; border-radius: 8px; border: 1px solid #1a1a30; }
+.mech-energy-vals { display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; color: #aaa; }
+.mech-energy-vals strong { color: #00d4ff; }
+.mech-rc-slider { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: #aaa; margin-bottom: 8px; }
+.mech-rc-svg { width: 100%; max-width: 320px; height: auto; background: #080814; border-radius: 8px; border: 1px solid #1a1a30; }
+.mech-energy-calc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+
+/* ═══ Collision Simulator ═════════════════════════════════════════════ */
+.mech-collision { display: flex; flex-direction: column; gap: 16px; }
+.mech-collision-svg { width: 100%; max-width: 600px; height: auto; display: block; margin: 0 auto; }
+.mech-collision-select {
+  background: #0a0a1a; border: 1px solid #2a2a4a; border-radius: 6px;
+  color: #e0e0e0; padding: 8px 12px; font-size: 0.9rem; font-family: inherit; cursor: pointer;
+}
+.mech-collision-select:focus { outline: none; border-color: #00d4ff; }
+.mech-collision-results { overflow-x: auto; }
+.mech-collision-table {
+  width: 100%; border-collapse: collapse; font-size: 0.85rem; color: #ccc;
+  background: #0a0a1a; border-radius: 8px; overflow: hidden;
+}
+.mech-collision-table th {
+  background: #12122a; color: #888; padding: 8px 12px; text-align: left;
+  font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.mech-collision-table td { padding: 6px 12px; border-top: 1px solid #1e1e3a; }
+.mech-collision-table td strong { color: #00d4ff; }
+.mech-collision-label { color: #aaa; font-weight: 500; }
+.mech-collision-total td { background: #12122a; font-weight: 700; }
+.mech-collision-total td strong { color: #ffd93d; }
+.mech-collision-check {
+  display: flex; gap: 24px; flex-wrap: wrap; font-size: 0.85rem; margin-top: 8px; font-weight: 600;
+}
+
+/* ═══ Inclined Plane ══════════════════════════════════════════════════ */
+.mech-inclined { display: flex; flex-direction: column; gap: 16px; }
+.mech-inclined-svg { width: 100%; max-width: 500px; height: auto; display: block; margin: 0 auto; }
+
+/* ═══ Pendulum Simulator ═════════════════════════════════════════════ */
+.mech-pendulum { display: flex; flex-direction: column; gap: 16px; }
+.mech-pendulum-visuals { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+.mech-pendulum-svg { width: 100%; max-width: 400px; height: auto; display: block; }
+.mech-pendulum-plot { width: 100%; max-width: 500px; height: auto; display: block; }
+
+/* ═══ Energy Conservation ═════════════════════════════════════════════ */
+.mech-energy-conservation { display: flex; flex-direction: column; gap: 16px; }
+.mech-econs-visuals { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+.mech-econs-ramp-svg { width: 100%; max-width: 400px; height: auto; display: block; }
+.mech-econs-bar-svg { width: 100%; max-width: 320px; height: auto; display: block; background: #080814; border-radius: 8px; border: 1px solid #1a1a30; }
+
+/* ═══ Kinematics Learn ═══════════════════════════════════════════════ */
+.kin-learn { display: flex; flex-direction: column; gap: 24px; }
+
+.kin-card {
+  background: linear-gradient(135deg, rgba(18,18,42,0.97), rgba(14,14,34,0.97));
+  border: 1px solid #1e1e3a; border-radius: 16px; padding: 28px 24px;
+  backdrop-filter: blur(12px); position: relative; overflow: hidden;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.kin-card:hover { border-color: #00d4ff22; box-shadow: 0 4px 32px rgba(0,212,255,0.05); }
+
+.kin-card-title {
+  font-size: 1.25rem; font-weight: 800; color: #e0e0e0; margin: 0 0 14px;
+  display: flex; align-items: center; gap: 12px;
+}
+.kin-card-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: linear-gradient(135deg, #00d4ff, #4466ff); color: #060610;
+  font-size: 0.95rem; font-weight: 900; flex-shrink: 0;
+}
+
+.kin-card-text { font-size: 0.88rem; color: #bbb; line-height: 1.7; margin: 0 0 12px; max-width: 760px; }
+
+/* Concept box */
+.kin-concept-box {
+  background: #0a0a1a; border: 1px solid #1e1e3a; border-radius: 10px;
+  padding: 16px 18px; margin: 12px 0;
+}
+.kin-concept-box h4 { color: #e0e0e0; font-size: 0.95rem; margin: 0 0 8px; }
+
+/* Analogy callout */
+.kin-analogy {
+  background: linear-gradient(135deg, rgba(68,102,255,0.08), rgba(0,212,255,0.05));
+  border-left: 3px solid #4466ff; border-radius: 0 8px 8px 0;
+  padding: 12px 16px; font-size: 0.85rem; color: #aaa; line-height: 1.6; margin: 12px 0;
+}
+.kin-analogy strong { color: #4466ff; }
+
+/* Interactive box */
+.kin-interactive-box {
+  background: #080814; border: 1px solid #1a1a30; border-radius: 12px;
+  padding: 18px 20px; margin-top: 16px;
+}
+.kin-interactive-box h4 { color: #e0e0e0; font-size: 0.92rem; margin: 0 0 10px; }
+
+.kin-interactive-results {
+  display: flex; gap: 24px; flex-wrap: wrap; font-size: 0.88rem; color: #aaa; margin-top: 8px;
+}
+.kin-interactive-results strong { color: #00d4ff; }
+
+/* Sliders */
+.kin-slider {
+  width: 100%; max-width: 420px; accent-color: #00d4ff; margin: 4px 0;
+}
+
+/* Number line SVG */
+.kin-numberline-svg { width: 100%; max-width: 500px; height: auto; display: block; margin: 0 auto; }
+
+/* Comparison grid */
+.kin-comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 12px 0; }
+.kin-compare-item {
+  background: #0a0a1a; border: 1px solid #1e1e3a; border-radius: 10px; padding: 14px 16px;
+}
+.kin-compare-item h4 { color: #e0e0e0; font-size: 0.9rem; margin: 0 0 6px; }
+
+/* Formula badges */
+.kin-formula-badge {
+  display: inline-block; background: #0a0a1a; border: 1px solid #1e1e3a;
+  border-radius: 6px; padding: 5px 12px; font-size: 0.82rem; color: #00d4ff; margin: 2px 4px 2px 0;
+}
+
+/* Key formula display */
+.kin-key-formula { margin: 14px 0; text-align: center; }
+.kin-formula-big {
+  font-size: 1.6rem; font-weight: 700; font-family: 'Georgia', serif;
+  color: #e0e0e0; margin-bottom: 10px; letter-spacing: 1px;
+}
+.kin-formula-legend { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; font-size: 0.8rem; color: #888; }
+
+/* Color-coded variables */
+.kin-var-s { color: #ffd93d; font-weight: 700; }
+.kin-var-u { color: #4dff91; font-weight: 700; }
+.kin-var-v { color: #00d4ff; font-weight: 700; }
+.kin-var-a { color: #ff6644; font-weight: 700; }
+.kin-var-t { color: #cc77ff; font-weight: 700; }
+
+/* Example list */
+.kin-example-list { margin: 0; padding-left: 20px; font-size: 0.85rem; color: #aaa; line-height: 1.8; }
+
+/* v-t graph */
+.kin-vt-svg { width: 100%; max-width: 460px; height: auto; display: block; margin: 0 auto; background: #060610; border-radius: 8px; }
+
+/* Acceleration segments */
+.kin-acc-segments { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; font-size: 0.82rem; }
+.kin-acc-seg { display: flex; gap: 16px; align-items: center; color: #aaa; }
+.kin-acc-seg strong { font-family: monospace; }
+
+/* SUVAT Legend */
+.kin-suvat-legend { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0; font-size: 0.8rem; }
+.kin-suvat-var { padding: 4px 10px; background: #0a0a1a; border-radius: 6px; border: 1px solid #1e1e3a; }
+
+/* Equations list */
+.kin-equations-list { display: flex; flex-direction: column; gap: 14px; margin: 16px 0; }
+.kin-equation-card {
+  background: #0a0a1a; border: 1px solid #1e1e3a; border-radius: 10px; padding: 16px 18px;
+  transition: border-color 0.2s;
+}
+.kin-equation-card:hover { border-color: #00d4ff33; }
+.kin-eq-header { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.kin-eq-header h4 { margin: 0; font-size: 0.88rem; color: #ccc; font-weight: 600; }
+.kin-eq-number {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 50%; background: #1e1e3a;
+  color: #00d4ff; font-size: 0.75rem; font-weight: 800; flex-shrink: 0;
+}
+.kin-eq-formula {
+  font-size: 1.15rem; font-weight: 700; color: #00d4ff; font-family: 'Georgia', serif;
+  margin-bottom: 8px; letter-spacing: 0.5px;
+}
+.kin-eq-derivation { font-size: 0.82rem; color: #999; margin-bottom: 8px; }
+.kin-eq-vars { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.kin-eq-var-tag {
+  display: inline-block; padding: 2px 8px; border: 1px solid; border-radius: 4px;
+  font-size: 0.75rem; font-weight: 700;
+}
+.kin-eq-missing { font-size: 0.75rem; color: #666; margin-left: 8px; }
+
+/* SUVAT Solver */
+.kin-solver-fields { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.kin-solver-fields label {
+  display: flex; flex-direction: column; font-size: 0.78rem; font-weight: 600; gap: 3px;
+}
+.kin-solver-input {
+  background: #0a0a1a; border: 1px solid #2a2a4a; border-radius: 6px;
+  color: #e0e0e0; padding: 7px 10px; font-size: 0.85rem; font-family: inherit; width: 130px;
+}
+.kin-solver-input:focus { outline: none; border-color: #00d4ff; }
+.kin-solver-actions { display: flex; gap: 8px; margin-bottom: 10px; }
+.kin-solve-btn {
+  background: linear-gradient(135deg, #00d4ff, #4466ff); color: #060610;
+  border: none; border-radius: 8px; padding: 8px 20px; font-weight: 700;
+  font-size: 0.85rem; cursor: pointer; transition: opacity 0.2s; font-family: inherit;
+}
+.kin-solve-btn:hover { opacity: 0.85; }
+.kin-solve-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.kin-clear-btn {
+  background: transparent; border: 1px solid #2a2a4a; border-radius: 8px;
+  color: #888; padding: 8px 16px; font-size: 0.85rem; cursor: pointer;
+  transition: all 0.2s; font-family: inherit;
+}
+.kin-clear-btn:hover { border-color: #ff6644; color: #ff6644; }
+.kin-solver-result {
+  background: #0a0a1a; border: 1px solid #00d4ff44; border-radius: 8px;
+  padding: 10px 14px; font-size: 0.9rem; color: #00d4ff; font-weight: 600;
+  font-family: monospace;
+}
+
+/* Motion Graphs */
+.kin-mini-graph { margin: 8px 0; }
+.kin-mini-graph h4 { font-size: 0.85rem; margin: 0 0 4px; font-weight: 700; }
+.kin-mini-graph-svg {
+  width: 100%; max-width: 460px; height: auto; display: block;
+  background: #060610; border-radius: 8px; border: 1px solid #1a1a30;
+}
+.kin-mini-graph-svg.kin-draggable { cursor: crosshair; }
+.kin-linked-graphs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.kin-graph-relations { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+
+/* Free Fall */
+.kin-freefall-controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+.kin-freefall-controls label { font-size: 0.85rem; color: #aaa; display: flex; flex-direction: column; gap: 4px; max-width: 300px; }
+.kin-planet-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.kin-planet-btn {
+  border: 1px solid; border-radius: 8px; padding: 6px 14px; font-size: 0.78rem;
+  font-weight: 700; cursor: pointer; transition: all 0.2s; font-family: inherit; background: transparent;
+}
+.kin-planet-btn:hover { opacity: 0.8; }
+.kin-planet-btn.active { font-weight: 800; }
+.kin-freefall-visual { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+.kin-freefall-svg { width: 120px; height: auto; flex-shrink: 0; }
+.kin-freefall-results { display: flex; flex-direction: column; gap: 8px; }
+.kin-freefall-result {
+  display: flex; flex-direction: column; font-size: 0.85rem; color: #aaa;
+}
+.kin-freefall-result strong { color: #00d4ff; font-size: 1rem; }
+
+/* Practice Problems */
+.kin-problems-list { display: flex; flex-direction: column; gap: 14px; }
+.kin-problem-card {
+  background: #0a0a1a; border: 1px solid #1e1e3a; border-radius: 10px; padding: 16px 18px;
+}
+.kin-problem-q { margin-bottom: 10px; }
+.kin-problem-q p { font-size: 0.9rem; color: #ccc; margin: 6px 0 0; line-height: 1.6; }
+.kin-problem-num {
+  font-size: 0.75rem; font-weight: 700; color: #4466ff; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.kin-reveal-btn {
+  background: transparent; border: 1px solid #2a2a4a; border-radius: 6px;
+  color: #888; padding: 6px 14px; font-size: 0.8rem; cursor: pointer;
+  transition: all 0.2s; font-family: inherit;
+}
+.kin-reveal-btn:hover { border-color: #00d4ff; color: #00d4ff; }
+.kin-problem-sol {
+  margin-top: 10px; padding: 12px 14px; background: #12122a; border-radius: 8px;
+  font-size: 0.85rem; color: #aaa; line-height: 1.7; border: 1px solid #1e1e3a;
+}
+.kin-problem-sol strong { color: #4dff91; }
+
+/* Takeaway & Mistake boxes */
+.kin-takeaway { background: #0a2010; border: 1px solid #1a4020; border-left: 4px solid #44cc44; border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
+.kin-takeaway strong { color: #44cc44; }
+.kin-takeaway ul { color: #aaa; margin: 8px 0 0 16px; font-size: 0.85rem; line-height: 1.6; }
+.kin-mistake { background: #2a1010; border: 1px solid #4a2020; border-left: 4px solid #ff6644; border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
+.kin-mistake strong { color: #ff6644; }
+.kin-mistake p { color: #caa; font-size: 0.85rem; line-height: 1.5; margin: 6px 0 0; }
+
+/* ═══ Momentum Learn ═════════════════════════════════════════════════ */
+.mom-learn { display: flex; flex-direction: column; gap: 32px; }
+
+.mom-hero {
+  background: linear-gradient(135deg, rgba(18,18,42,0.95), rgba(14,14,34,0.95));
+  border: 1px solid #1e1e3a; border-radius: 16px; padding: 32px;
+  text-align: center; backdrop-filter: blur(12px);
+}
+.mom-hero-title {
+  font-size: 1.6rem; font-weight: 800; margin: 0 0 8px;
+  background: linear-gradient(135deg, #00d4ff, #4466ff);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.mom-hero-sub { color: #888; font-size: 0.92rem; max-width: 600px; margin: 0 auto; line-height: 1.6; }
+
+.mom-section {
+  background: linear-gradient(135deg, rgba(18,18,42,0.95), rgba(14,14,34,0.95));
+  border: 1px solid #1e1e3a; border-radius: 14px; padding: 24px;
+  backdrop-filter: blur(12px);
+}
+.mom-section-title {
+  font-size: 1.2rem; font-weight: 700; color: #e0e0e0; margin: 0 0 16px;
+  padding-bottom: 8px; border-bottom: 1px solid #1e1e3a;
+}
+
+.mom-explanation { margin-bottom: 16px; }
+.mom-explanation p { color: #bbb; font-size: 0.88rem; line-height: 1.6; margin: 0 0 10px; }
+
+.mom-formula-block {
+  display: block; background: #0a0a1a; border: 1px solid #1e1e3a;
+  border-radius: 8px; padding: 10px 16px; font-size: 1rem; color: #00d4ff;
+  margin: 10px 0; font-weight: 600; text-align: center; width: fit-content;
+}
+.mom-formula-desc { color: #777; font-size: 0.8rem; font-style: italic; }
+.mom-intro-text { color: #bbb; font-size: 0.88rem; line-height: 1.6; margin: 0 0 16px; }
+
+.mom-analogy-card {
+  background: #0a0a1a; border: 1px solid #1e1e3a; border-radius: 10px;
+  padding: 16px; margin-bottom: 16px;
+}
+.mom-analogy-card h4 { color: #ffd93d; font-size: 0.95rem; margin: 0 0 8px; }
+.mom-analogy-card p { color: #bbb; font-size: 0.85rem; line-height: 1.6; margin: 0 0 10px; }
+.mom-analogy-svg { width: 100%; max-width: 340px; height: auto; }
+.mom-analogy-icons { margin-top: 8px; }
+
+.mom-interactive-card {
+  background: #0a0a1a; border: 1px solid #1e1e3a; border-radius: 10px;
+  padding: 16px;
+}
+.mom-interactive-card h4 { color: #00d4ff; font-size: 0.95rem; margin: 0 0 12px; }
+
+.mom-slider-group { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+.mom-slider-group label {
+  display: flex; flex-direction: column; gap: 4px;
+  font-size: 0.85rem; color: #aaa;
+}
+.mom-slider-group label strong { color: #00d4ff; }
+.mom-slider-group input[type="range"] { accent-color: #00d4ff; width: 100%; max-width: 400px; }
+
+.mom-bar-display { margin-bottom: 12px; }
+.mom-bar-label { font-size: 0.88rem; color: #ccc; margin-bottom: 6px; }
+.mom-bar-label strong { color: #00d4ff; }
+.mom-bar-track {
+  height: 20px; background: #12122a; border-radius: 10px; overflow: hidden;
+  border: 1px solid #1e1e3a;
+}
+.mom-bar-fill {
+  height: 100%; background: linear-gradient(90deg, #00d4ff, #4466ff);
+  border-radius: 10px; transition: width 0.15s ease;
+}
+
+.mom-steps { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.mom-step-card {
+  background: #0a0a1a; border: 1px solid #1e1e3a; border-radius: 8px;
+  padding: 12px 16px; cursor: pointer; transition: border-color 0.2s, opacity 0.2s;
+}
+.mom-step-card.hidden { opacity: 0.5; }
+.mom-step-card.hidden:hover { opacity: 0.75; border-color: #00d4ff33; }
+.mom-step-card.revealed { border-color: #00d4ff33; opacity: 1; }
+.mom-step-header { display: flex; align-items: center; gap: 10px; }
+.mom-step-num {
+  width: 26px; height: 26px; border-radius: 50%; background: #00d4ff;
+  color: #060610; font-weight: 700; font-size: 0.82rem;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.mom-step-title { color: #e0e0e0; font-weight: 600; font-size: 0.9rem; }
+.mom-step-click { color: #555; font-size: 0.75rem; margin-left: auto; }
+.mom-step-body { margin-top: 10px; }
+.mom-step-body p { color: #bbb; font-size: 0.85rem; line-height: 1.5; margin: 0 0 8px; }
+
+.mom-reveal-btn {
+  background: linear-gradient(135deg, #00d4ff, #4466ff); color: #060610;
+  border: none; border-radius: 8px; padding: 10px 20px; font-weight: 700;
+  font-size: 0.85rem; cursor: pointer; transition: opacity 0.2s; font-family: inherit;
+}
+.mom-reveal-btn:hover { opacity: 0.85; }
+.mom-reveal-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.mom-combos { margin-top: 16px; }
+.mom-combos h5 { color: #aaa; font-size: 0.82rem; margin: 0 0 10px; font-weight: 500; }
+.mom-combo-grid { display: flex; gap: 12px; flex-wrap: wrap; }
+.mom-combo-item {
+  background: #12122a; border: 1px solid #1e1e3a; border-radius: 8px;
+  padding: 10px; min-width: 100px; text-align: center; font-size: 0.78rem;
+  display: flex; flex-direction: column; gap: 3px;
+}
+.mom-combo-f { color: #ff6644; }
+.mom-combo-dt { color: #00d4ff; }
+.mom-combo-j { color: #ffd93d; font-weight: 600; }
+.mom-combo-bar { display: flex; gap: 4px; height: 50px; align-items: flex-end; justify-content: center; margin-top: 6px; }
+.mom-combo-bar-f { width: 14px; background: #ff6644; border-radius: 3px 3px 0 0; opacity: 0.7; }
+.mom-combo-bar-dt { width: 14px; background: #00d4ff; border-radius: 3px 3px 0 0; opacity: 0.7; }
+
+.mom-table-wrap { overflow-x: auto; margin-bottom: 20px; }
+.mom-conservation-table {
+  width: 100%; border-collapse: collapse; font-size: 0.85rem; color: #ccc;
+  background: #0a0a1a; border-radius: 8px; overflow: hidden;
+}
+.mom-conservation-table th {
+  background: #12122a; color: #888; padding: 10px 14px; text-align: left;
+  font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.mom-conservation-table td { padding: 8px 14px; border-top: 1px solid #1e1e3a; }
+.mom-type-elastic { color: #00d4ff; font-weight: 600; }
+.mom-type-inelastic { color: #ff6644; font-weight: 600; }
+.mom-type-perfect { color: #9944ff; font-weight: 600; }
+.mom-conserved { color: #4caf50; font-weight: 600; }
+.mom-not-conserved { color: #ff6644; font-weight: 600; }
+
+.mom-anim-section { margin-top: 8px; }
+.mom-anim-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+.mom-anim-box {
+  flex: 1; min-width: 220px; background: #0a0a1a; border: 1px solid #1e1e3a;
+  border-radius: 8px; padding: 10px;
+}
+.mom-anim-box h5 { color: #e0e0e0; font-size: 0.85rem; margin: 0 0 6px; text-align: center; }
+.mom-anim-svg { width: 100%; height: auto; }
+
+.mom-calc-inputs { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 16px; }
+.mom-calc-obj { display: flex; flex-direction: column; gap: 8px; }
+.mom-calc-obj h5 { color: #e0e0e0; font-size: 0.9rem; margin: 0; }
+.mom-calc-obj label {
+  display: flex; flex-direction: column; gap: 3px;
+  font-size: 0.8rem; color: #aaa;
+}
+.mom-calc-obj input[type="number"] {
+  background: #0a0a1a; border: 1px solid #2a2a4a; border-radius: 6px;
+  color: #e0e0e0; padding: 7px 10px; font-size: 0.85rem; width: 120px; font-family: inherit;
+}
+.mom-calc-obj input[type="number"]:focus { outline: none; border-color: #00d4ff; }
+.mom-calc-type { display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+.mom-calc-type label { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; color: #aaa; cursor: pointer; }
+.mom-calc-type input[type="radio"] { accent-color: #00d4ff; }
+
+.mom-solution { margin-top: 16px; display: flex; flex-direction: column; gap: 12px; }
+.mom-solution-step {
+  background: #12122a; border: 1px solid #1e1e3a; border-radius: 8px; padding: 12px 16px;
+}
+.mom-solution-step h5 { color: #ffd93d; font-size: 0.88rem; margin: 0 0 8px; }
+.mom-solution-step code {
+  display: block; color: #ddd; font-size: 0.82rem; margin: 4px 0;
+  padding: 2px 0; font-family: 'SF Mono', 'Fira Code', monospace;
+}
+.mom-result-code { color: #00d4ff !important; font-weight: 700; font-size: 0.92rem !important; }
+.mom-check { color: #aaa; font-size: 0.82rem; margin: 6px 0 0; }
+
+.mom-apps-grid { display: flex; flex-direction: column; gap: 16px; }
+.mom-app-card {
+  background: #0a0a1a; border: 1px solid #1e1e3a; border-radius: 10px; padding: 16px;
+}
+.mom-app-card h4 { color: #e0e0e0; font-size: 1rem; margin: 0 0 8px; }
+.mom-app-card p { color: #bbb; font-size: 0.85rem; line-height: 1.6; margin: 0 0 10px; }
+.mom-app-svg-wrap { margin-top: 8px; }
+.mom-app-svg { width: 100%; max-width: 340px; height: auto; }
+
+.mom-problems { display: flex; flex-direction: column; gap: 12px; }
+.mom-problem-card {
+  background: #0a0a1a; border: 1px solid #1e1e3a; border-radius: 10px; padding: 16px;
+}
+.mom-problem-q { margin-bottom: 10px; }
+.mom-problem-num { color: #00d4ff; font-weight: 700; font-size: 0.88rem; display: block; margin-bottom: 4px; }
+.mom-problem-q p { color: #ccc; font-size: 0.88rem; line-height: 1.5; margin: 0; }
+.mom-problem-toggle {
+  background: #12122a; border: 1px solid #2a2a4a; border-radius: 6px;
+  color: #aaa; padding: 6px 14px; font-size: 0.82rem; cursor: pointer;
+  transition: all 0.15s; font-family: inherit;
+}
+.mom-problem-toggle:hover { border-color: #00d4ff; color: #00d4ff; }
+.mom-problem-solution {
+  background: #12122a; border: 1px solid #1e1e3a; border-radius: 8px;
+  padding: 14px; margin-top: 10px; color: #ddd; font-size: 0.82rem;
+  font-family: 'SF Mono', 'Fira Code', monospace; line-height: 1.7;
+  white-space: pre-wrap; overflow-x: auto;
+}
+
+/* ═══ Momentum Takeaway & Mistake Boxes ═════════════════════════════ */
+.mom-takeaway {
+  background: rgba(76, 175, 80, 0.06);
+  border: 1px solid #4caf50;
+  border-left: 4px solid #4caf50;
+  border-radius: 0 10px 10px 0;
+  padding: 14px 18px;
+  margin: 16px 0;
+}
+.mom-takeaway h4 {
+  color: #4caf50;
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+.mom-takeaway ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.85rem;
+  color: #bbb;
+  line-height: 1.7;
+}
+.mom-takeaway li { margin-bottom: 2px; }
+
+.mom-mistake {
+  background: rgba(244, 67, 54, 0.06);
+  border: 1px solid #f44336;
+  border-left: 4px solid #f44336;
+  border-radius: 0 10px 10px 0;
+  padding: 14px 18px;
+  margin: 16px 0;
+}
+.mom-mistake h4 {
+  color: #f44336;
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+.mom-mistake p {
+  color: #bbb;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ═══ Responsive ══════════════════════════════════════════════════════ */
+@media (max-width: 600px) {
+  .mech-calc-grid, .mech-energy-calc-grid { grid-template-columns: 1fr; }
+  .mech-proj-controls { flex-direction: column; }
+  .mech-proj-controls input { width: 100%; }
+  .mech-energy-inputs { flex-direction: column; }
+  .kin-comparison-grid { grid-template-columns: 1fr; }
+  .kin-linked-graphs { grid-template-columns: 1fr; }
+  .kin-solver-fields { flex-direction: column; }
+  .kin-freefall-visual { flex-direction: column; }
+  .mom-calc-inputs { flex-direction: column; }
+  .mom-anim-row { flex-direction: column; }
+  .mom-combo-grid { flex-direction: column; }
+}

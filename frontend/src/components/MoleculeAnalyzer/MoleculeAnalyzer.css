@@ -1,0 +1,728 @@
+.molecule-page h1 {
+  color: #00d4ff;
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+}
+
+.smiles-input-section {
+  background: #12122a;
+  border: 1px solid #1e1e3a;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.smiles-input-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.smiles-input-row input {
+  flex: 1;
+  background: #0f0f1a;
+  border: 1px solid #2a2a4a;
+  border-radius: 6px;
+  color: #e0e0e0;
+  padding: 10px 14px;
+  font-size: 1rem;
+  font-family: monospace;
+  outline: none;
+}
+
+.smiles-input-row input:focus {
+  border-color: #00d4ff;
+}
+
+.smiles-input-row button {
+  background: #00d4ff;
+  color: #0f0f1a;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 24px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.smiles-input-row button:hover {
+  background: #33e0ff;
+}
+
+.smiles-input-row button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.example-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.example-buttons span {
+  color: #666;
+  font-size: 0.85rem;
+  line-height: 2;
+}
+
+.example-buttons button {
+  background: #1a1a2e;
+  border: 1px solid #2a2a4a;
+  color: #aaa;
+  border-radius: 4px;
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.example-buttons button:hover {
+  border-color: #00d4ff;
+  color: #00d4ff;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+.result-card {
+  background: #12122a;
+  border: 1px solid #1e1e3a;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.result-card h3 {
+  color: #00d4ff;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #1e1e3a;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+  font-size: 0.85rem;
+}
+
+.result-row .label {
+  color: #888;
+}
+
+.result-row .value {
+  color: #e0e0e0;
+  font-weight: 500;
+  text-align: right;
+  max-width: 60%;
+  word-break: break-all;
+}
+
+.structure-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+}
+
+.structure-card svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.force-tag,
+.group-tag {
+  display: inline-block;
+  background: #1a1a2e;
+  border: 1px solid #2a2a4a;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 0.78rem;
+  color: #aaa;
+  margin: 2px;
+}
+
+/* Highlightable items */
+.highlightable {
+  cursor: pointer;
+  transition: all 0.15s;
+  border-radius: 4px;
+  padding-left: 6px;
+  padding-right: 6px;
+  margin-left: -6px;
+  margin-right: -6px;
+}
+
+.highlightable:hover {
+  background: #1a1a3a;
+}
+
+.result-row.highlightable::after {
+  content: '\25C9';
+  font-size: 0.6rem;
+  color: #444;
+  margin-left: 6px;
+  line-height: 1;
+}
+
+.result-row.highlighted::after {
+  color: #00d4ff;
+}
+
+.highlighted {
+  background: #0a1a2e !important;
+  border-color: #00d4ff55 !important;
+  box-shadow: 0 0 6px rgba(0, 212, 255, 0.12);
+}
+
+.highlighted.result-row {
+  border-radius: 4px;
+  padding-left: 6px;
+  padding-right: 6px;
+  margin-left: -6px;
+  margin-right: -6px;
+}
+
+.group-tag.highlightable {
+  cursor: pointer;
+  margin: 2px;
+  padding: 2px 8px;
+}
+
+.group-tag.highlightable:hover {
+  border-color: #00d4ff88;
+  color: #ccc;
+}
+
+.group-tag.highlighted {
+  border-color: #00d4ff;
+  color: #00d4ff;
+  background: #0a1a2e;
+}
+
+.error-msg {
+  background: #2a1020;
+  border: 1px solid #5a2030;
+  border-radius: 8px;
+  padding: 16px;
+  color: #ff6b6b;
+  text-align: center;
+}
+
+.loading-msg {
+  text-align: center;
+  color: #666;
+  padding: 40px;
+}
+
+/* Molecule name header */
+.molecule-name-header {
+  margin-bottom: 16px;
+  min-height: 28px;
+}
+
+.molecule-trivial-name {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #e0e0e0;
+  margin: 0 0 2px;
+}
+
+.molecule-iupac-name {
+  font-size: 0.88rem;
+  color: #888;
+  font-style: italic;
+  margin: 0;
+}
+
+.names-loading {
+  font-size: 0.82rem;
+  color: #555;
+  font-style: italic;
+}
+
+/* Structure card with controls */
+.structure-card-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.structure-card-wrapper h3 {
+  color: #00d4ff;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #1e1e3a;
+}
+
+/* Settings panel */
+.settings-panel {
+  background: #12122a;
+  border: 1px solid #1e1e3a;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.settings-label {
+  font-size: 0.8rem;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.settings-reset {
+  background: none;
+  border: 1px solid #333;
+  color: #888;
+  padding: 2px 10px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.settings-reset:hover {
+  color: #00d4ff;
+  border-color: #00d4ff55;
+}
+
+.settings-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.settings-toggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  color: #aaa;
+  cursor: pointer;
+  padding: 2px 0;
+  white-space: nowrap;
+}
+
+.settings-toggle input {
+  accent-color: #00d4ff;
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+
+.settings-toggle input:not(:checked) + span {
+  color: #555;
+  text-decoration: line-through;
+}
+
+/* View mode tabs */
+.view-mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-bottom: 8px;
+}
+
+.view-mode-tabs button {
+  background: #1a1a2e;
+  border: 1px solid #2a2a4a;
+  color: #888;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.73rem;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+
+.view-mode-tabs button:hover {
+  color: #ccc;
+  border-color: #444;
+}
+
+.view-mode-tabs button.active {
+  color: #00d4ff;
+  border-color: #00d4ff;
+  background: #0a1a2e;
+}
+
+.view-3d-hint {
+  font-size: 0.7rem;
+  color: #555;
+  text-align: center;
+  font-style: italic;
+  margin-top: 4px;
+}
+
+.structure-controls {
+  margin-bottom: 8px;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: #aaa;
+  cursor: pointer;
+}
+
+.toggle-label input[type="checkbox"] {
+  accent-color: #00d4ff;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.structure-display {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+}
+
+.structure-display svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Forces card */
+.forces-card .force-hint {
+  font-size: 0.75rem;
+  color: #555;
+  margin-bottom: 10px;
+  font-style: italic;
+}
+
+.forces-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.force-item {
+  border: 1px solid #2a2a4a;
+  border-radius: 6px;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+
+.force-item:hover {
+  border-color: #3a3a5a;
+}
+
+.force-item.expanded {
+  border-color: #00d4ff44;
+}
+
+.force-toggle {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1a1a2e;
+  border: none;
+  color: #ccc;
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s;
+}
+
+.force-toggle:hover {
+  background: #222244;
+}
+
+.force-name {
+  font-weight: 500;
+}
+
+.force-arrow {
+  font-size: 0.65rem;
+  color: #666;
+}
+
+.force-detail {
+  padding: 10px 12px;
+  background: #13132a;
+}
+
+.force-reason {
+  font-size: 0.8rem;
+  color: #bbb;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.force-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.force-groups-label {
+  font-size: 0.75rem;
+  color: #888;
+  margin-right: 4px;
+}
+
+/* Chirality */
+.chiral-hint {
+  font-size: 0.75rem;
+  color: #555;
+  font-style: italic;
+  margin: 6px 0 8px;
+}
+
+.chiral-center-block {
+  padding: 8px;
+  border-bottom: 1px solid #1a1a2e;
+  border-radius: 6px;
+  transition: all 0.15s;
+}
+
+.chiral-center-block.clickable {
+  cursor: pointer;
+  border: 1px solid transparent;
+  margin-bottom: 4px;
+}
+
+.chiral-center-block.clickable:hover {
+  background: #1a1a3a;
+  border-color: #2a2a5a;
+}
+
+.chiral-center-block.selected {
+  background: #0a1a2e;
+  border-color: #00d4ff55;
+  box-shadow: 0 0 8px rgba(0, 212, 255, 0.15);
+}
+
+.chiral-center-block:last-child {
+  border-bottom: none;
+}
+
+.chiral-config {
+  color: #00d4ff;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.chiral-unspecified {
+  color: #886;
+  font-size: 0.78rem;
+  font-style: italic;
+}
+
+.chiral-neighbors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  margin-top: 4px;
+  padding-left: 4px;
+}
+
+.chiral-neighbors .label {
+  font-size: 0.75rem;
+  color: #666;
+  margin-right: 2px;
+}
+
+/* Electronegativity */
+.en-elements {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.en-element-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.en-symbol {
+  width: 24px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #00d4ff;
+  text-align: center;
+}
+
+.en-bar-bg {
+  flex: 1;
+  height: 8px;
+  background: #1a1a2e;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.en-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #2a5a3a, #00d4ff);
+  border-radius: 4px;
+  transition: width 0.3s;
+}
+
+.en-value {
+  width: 36px;
+  font-size: 0.75rem;
+  color: #aaa;
+  text-align: right;
+}
+
+.en-section-label {
+  font-size: 0.75rem;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 8px 0 4px;
+}
+
+/* pH display */
+.ph-display {
+  margin-bottom: 10px;
+}
+
+.ph-value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.ph-number {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.ph-class {
+  font-size: 0.85rem;
+  color: #aaa;
+}
+
+.ph-scale {
+  position: relative;
+  height: 20px;
+  margin-bottom: 4px;
+}
+
+.ph-scale-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #ff3333, #ff6633, #ffaa33, #ffee33, #aaff33, #33ff33, #33ffaa, #33ddff, #3388ff, #5533ff, #7733cc);
+}
+
+.ph-indicator {
+  position: absolute;
+  top: -2px;
+  width: 4px;
+  height: 12px;
+  background: #fff;
+  border-radius: 2px;
+  transform: translateX(-2px);
+  box-shadow: 0 0 4px rgba(255,255,255,0.5);
+}
+
+.ph-scale-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.6rem;
+  color: #555;
+  margin-top: 2px;
+}
+
+.ph-explanation {
+  font-size: 0.75rem;
+  color: #777;
+  font-style: italic;
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+.pka-acid {
+  color: #ff6b6b;
+  font-size: 0.75rem;
+}
+
+.pka-base {
+  color: #6ba3ff;
+  font-size: 0.75rem;
+}
+
+/* Estimated properties card */
+.prop-disclaimer {
+  font-size: 0.7rem;
+  color: #665;
+  font-style: italic;
+  margin-bottom: 10px;
+  padding: 4px 8px;
+  background: #1a1a20;
+  border-radius: 4px;
+  border-left: 2px solid #554;
+}
+
+.prop-divider {
+  height: 1px;
+  background: #1e1e3a;
+  margin: 8px 0;
+}
+
+.prop-pass {
+  color: #4caf50 !important;
+}
+
+.prop-fail {
+  color: #ff6b6b !important;
+}
+
+/* Spectroscopy */
+.spec-card { overflow: hidden; }
+.spec-chart { background: #080814; border-radius: 4px; border: 1px solid #1a1a30; margin-bottom: 8px; }
+.spec-peaks, .spec-signals { display: flex; flex-direction: column; gap: 2px; }
+.spec-peak-row, .spec-signal-row {
+  display: flex; gap: 8px; font-size: 0.78rem; padding: 3px 4px; border-radius: 3px;
+}
+.spec-peak-row:hover, .spec-signal-row:hover { background: #1a1a3a; }
+.spec-peak-row span:first-child, .spec-signal-row span:first-child {
+  color: #00d4ff; font-family: monospace; min-width: 80px;
+}
+.spec-peak-row span:nth-child(2), .spec-signal-row span:nth-child(2) {
+  color: #888; min-width: 60px;
+}
+.spec-peak-row span:last-child, .spec-signal-row span:last-child { color: #aaa; flex: 1; }
+.spec-summary {
+  font-size: 0.75rem;
+  color: #777;
+  font-style: italic;
+  margin-top: 8px;
+  line-height: 1.4;
+}
+
+/* VSEPR */
+.vsepr-central {
+  padding: 8px; background: #0a1a2e; border-radius: 6px; margin-bottom: 10px;
+  border: 1px solid #1a2a4a;
+}
+.vsepr-central-label { font-size: 0.75rem; color: #888; margin-right: 8px; }
+.vsepr-central-value { font-size: 0.9rem; color: #00d4ff; font-weight: 600; }

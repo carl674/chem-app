@@ -1,0 +1,117 @@
+/* === Thermodynamics Page === */
+.phys-thermo-page { max-width: 1100px; margin: 0 auto; padding: 20px; }
+.phys-thermo-title {
+  font-size: 1.5rem; font-weight: 800;
+  background: linear-gradient(135deg, #ff5544, #ff8844);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; margin: 0 0 4px;
+}
+.phys-thermo-subtitle { color: #888; font-size: 0.9rem; margin: 0 0 16px; }
+
+/* --- Tabs --- */
+.phys-thermo-tabs { display: flex; gap: 4px; margin-bottom: 20px; flex-wrap: wrap; }
+.phys-thermo-tabs button {
+  background: #101024; border: 1px solid #1c1c38; color: #888;
+  padding: 8px 16px; border-radius: 6px; font-size: 0.82rem;
+  font-weight: 600; cursor: pointer; transition: all 0.12s; font-family: inherit;
+}
+.phys-thermo-tabs button:hover { color: #ccc; border-color: #333; }
+.phys-thermo-tabs button.active { color: #ff5544; border-color: #ff5544; background: #0a0a20; }
+
+/* --- Cards --- */
+.phys-thermo-cards { display: flex; flex-direction: column; gap: 10px; }
+.phys-thermo-card {
+  background: linear-gradient(135deg, rgba(18,18,42,0.95), rgba(14,14,34,0.95));
+  border: 1px solid #1e1e3a; border-radius: 12px; padding: 16px;
+  cursor: pointer; transition: border-color 0.2s, box-shadow 0.2s;
+  backdrop-filter: blur(12px);
+}
+.phys-thermo-card:hover { border-color: #ff554433; }
+.phys-thermo-card.open { border-color: #ff554444; box-shadow: 0 4px 20px rgba(255,85,68,0.06); }
+.phys-thermo-card-header { display: flex; align-items: center; gap: 8px; }
+.phys-thermo-card-toggle { color: #ff5544; font-size: 0.7rem; width: 16px; }
+.phys-thermo-card-header h3 { color: #e0e0e0; font-size: 1rem; margin: 0; font-weight: 700; }
+.phys-thermo-card-body { margin-top: 12px; }
+.phys-thermo-card-body p { color: #bbb; font-size: 0.88rem; line-height: 1.6; margin: 0 0 10px; }
+
+/* --- Formula badge --- */
+.phys-thermo-formula {
+  display: inline-block; background: #0a0a1a; border: 1px solid #1e1e3a;
+  border-radius: 6px; padding: 4px 12px; font-size: 0.85rem; color: #ff5544;
+  font-family: monospace; margin-bottom: 10px;
+}
+
+/* --- SVG containers --- */
+.phys-thermo-svg-container {
+  background: #080814; border-radius: 8px; border: 1px solid #1a1a30;
+  padding: 8px; overflow-x: auto; margin-top: 8px;
+}
+.phys-thermo-svg { width: 100%; max-width: 500px; height: auto; display: block; }
+
+/* --- Section --- */
+.phys-thermo-section {
+  background: #101024; border: 1px solid #1c1c38; border-radius: 12px;
+  padding: 16px; backdrop-filter: blur(12px);
+}
+.phys-thermo-section h3 { color: #e0e0e0; font-size: 1rem; margin: 0 0 12px; font-weight: 700; }
+.phys-thermo-section p { color: #bbb; font-size: 0.88rem; line-height: 1.6; margin: 0 0 10px; }
+
+/* --- Inputs --- */
+.phys-thermo-input {
+  width: 80px; background: #080814; border: 1px solid #222244;
+  border-radius: 4px; color: #e0e0e0; padding: 4px 6px; font-size: 0.85rem;
+  font-family: inherit;
+}
+.phys-thermo-input:focus { outline: none; border-color: #ff5544; }
+.phys-thermo-select {
+  background: #080814; border: 1px solid #222244;
+  border-radius: 4px; color: #e0e0e0; padding: 4px 8px; font-size: 0.85rem;
+  font-family: inherit; cursor: pointer;
+}
+.phys-thermo-select:focus { outline: none; border-color: #ff5544; }
+
+/* --- Result display --- */
+.phys-thermo-result {
+  background: #0a0a1a; border: 1px solid #1e1e3a; border-radius: 8px;
+  padding: 10px 14px; margin-top: 10px; color: #ff8844; font-size: 0.95rem;
+  font-family: monospace;
+}
+
+/* --- Row layout --- */
+.phys-thermo-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+.phys-thermo-row label { color: #aaa; font-size: 0.85rem; min-width: 80px; }
+.phys-thermo-row span { color: #888; font-size: 0.82rem; }
+
+/* --- Process buttons --- */
+.phys-thermo-process-btns { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 12px; }
+.phys-thermo-process-btn {
+  background: #0a0a1a; border: 1px solid #222244; color: #888;
+  padding: 6px 12px; border-radius: 6px; font-size: 0.8rem;
+  font-weight: 600; cursor: pointer; transition: all 0.12s; font-family: inherit;
+}
+.phys-thermo-process-btn:hover { color: #ccc; border-color: #333; }
+.phys-thermo-process-btn.active { color: #ff5544; border-color: #ff5544; }
+
+/* --- Lock checkbox --- */
+.phys-thermo-lock { display: flex; align-items: center; gap: 4px; }
+.phys-thermo-lock input[type="checkbox"] { accent-color: #ff5544; }
+.phys-thermo-lock span { color: #888; font-size: 0.78rem; }
+
+/* --- Grid for entropy --- */
+.phys-thermo-grid {
+  display: inline-grid; gap: 2px; background: #080814;
+  border: 1px solid #1a1a30; border-radius: 6px; padding: 6px;
+}
+.phys-thermo-grid-cell {
+  width: 24px; height: 24px; border-radius: 3px;
+  border: 1px solid #222244; display: flex; align-items: center; justify-content: center;
+}
+
+/* --- Responsive --- */
+@media (max-width: 600px) {
+  .phys-thermo-page { padding: 12px; }
+  .phys-thermo-tabs { gap: 2px; }
+  .phys-thermo-tabs button { padding: 6px 10px; font-size: 0.75rem; }
+  .phys-thermo-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .phys-thermo-input { width: 60px; }
+}

@@ -1,0 +1,596 @@
+/* ========== Synthesis / Retrosynthesis Page ========== */
+
+.synthesis-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+
+.synthesis-page h1 {
+  text-align: center;
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+  color: #e0e0ff;
+}
+
+.synthesis-subtitle {
+  text-align: center;
+  color: #888;
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+}
+
+/* ===== Tabs ===== */
+
+.synth-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 24px;
+}
+
+.synth-tab {
+  background: #0c0c1d;
+  border: 1px solid #1c1c38;
+  color: #aaa;
+  padding: 10px 28px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.synth-tab:first-child {
+  border-radius: 8px 0 0 8px;
+}
+
+.synth-tab:last-child {
+  border-radius: 0 8px 8px 0;
+}
+
+.synth-tab.active {
+  background: #161633;
+  color: #00d4ff;
+  border-color: #00d4ff44;
+}
+
+.synth-tab:hover:not(.active) {
+  background: #12122a;
+  color: #ccc;
+}
+
+/* ===== Difficulty filter ===== */
+
+.synth-filter-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.synth-search {
+  width: 100%;
+  max-width: 500px;
+  background: #080814;
+  border: 1px solid #222244;
+  border-radius: 8px;
+  color: #e0e0e0;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.synth-search:focus { border-color: #00d4ff; }
+.synth-search::placeholder { color: #445; }
+
+.synth-diff-btns {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.synth-count {
+  font-size: 0.78rem;
+  color: #556;
+}
+
+.synth-filter-btn {
+  background: #0c0c1d;
+  border: 1px solid #1c1c38;
+  color: #aaa;
+  padding: 6px 16px;
+  border-radius: 16px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  transition: all 0.2s;
+}
+
+.synth-filter-btn.active {
+  background: #161633;
+  color: #00d4ff;
+  border-color: #00d4ff55;
+}
+
+.synth-filter-btn:hover:not(.active) {
+  border-color: #444;
+  color: #ccc;
+}
+
+/* ===== Route grid / cards ===== */
+
+.synth-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.synth-card {
+  background: #101024;
+  border: 1px solid #1c1c38;
+  border-radius: 10px;
+  padding: 16px;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.15s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.synth-card:hover {
+  border-color: #00d4ff44;
+  transform: translateY(-2px);
+}
+
+.synth-card.selected {
+  border-color: #00d4ff;
+  background: #12122e;
+}
+
+.synth-card-img {
+  width: 140px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.synth-card-img img,
+.synth-card-img svg {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.synth-card-name {
+  font-size: 0.92rem;
+  color: #d0d0f0;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.synth-card-meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.78rem;
+  color: #888;
+}
+
+.synth-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.synth-badge.beginner {
+  background: #0a3a1a;
+  color: #44ff88;
+  border: 1px solid #44ff8833;
+}
+
+.synth-badge.intermediate {
+  background: #3a2a0a;
+  color: #ffaa44;
+  border: 1px solid #ffaa4433;
+}
+
+.synth-badge.advanced {
+  background: #3a0a1a;
+  color: #ff4466;
+  border: 1px solid #ff446633;
+}
+
+/* ===== Back button ===== */
+
+.synth-back-btn {
+  background: none;
+  border: 1px solid #1c1c38;
+  color: #aaa;
+  padding: 6px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  margin-bottom: 20px;
+  transition: all 0.2s;
+}
+
+.synth-back-btn:hover {
+  border-color: #00d4ff44;
+  color: #00d4ff;
+}
+
+/* ===== Detail view ===== */
+
+.synth-detail-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.synth-detail-header h2 {
+  font-size: 1.3rem;
+  color: #e0e0ff;
+  margin-bottom: 8px;
+}
+
+.synth-target-img {
+  width: 220px;
+  height: 160px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.synth-target-img img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* ===== Retrosynthesis flow ===== */
+
+.synth-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  align-items: center;
+  padding: 0 16px;
+}
+
+.synth-flow-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 700px;
+}
+
+.synth-arrow-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.synth-arrow {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.synth-arrow.retro {
+  color: #ff6644;
+}
+
+.synth-arrow.forward {
+  color: #00d4ff;
+}
+
+.synth-arrow-label {
+  font-size: 0.75rem;
+  color: #aaa;
+  font-style: italic;
+  margin-top: 2px;
+  text-align: center;
+  max-width: 400px;
+}
+
+/* ===== Molecule boxes ===== */
+
+.synth-molecule-box {
+  background: #101024;
+  border: 1px solid #1c1c38;
+  border-radius: 10px;
+  padding: 16px 20px;
+  text-align: center;
+  width: 100%;
+  max-width: 600px;
+}
+
+.synth-molecule-box.target {
+  border-color: #ff444466;
+  background: #1a0a10;
+}
+
+.synth-molecule-box.intermediate {
+  border-color: #ffaa4466;
+  background: #1a1408;
+}
+
+.synth-molecule-box.starting {
+  border-color: #44ff4466;
+  background: #081a0a;
+}
+
+.synth-box-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.synth-molecule-box.target .synth-box-title {
+  color: #ff6666;
+}
+
+.synth-molecule-box.intermediate .synth-box-title {
+  color: #ffaa44;
+}
+
+.synth-molecule-box.starting .synth-box-title {
+  color: #44dd66;
+}
+
+.synth-box-subtitle {
+  font-size: 0.78rem;
+  color: #888;
+  margin-bottom: 8px;
+}
+
+.synth-box-molecules {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.synth-box-mol-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.synth-box-mol-img {
+  width: 120px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.synth-box-mol-img img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.synth-box-mol-name {
+  font-size: 0.78rem;
+  color: #bbb;
+  margin-top: 4px;
+}
+
+.synth-plus {
+  font-size: 1.4rem;
+  color: #666;
+  padding: 0 4px;
+}
+
+.synth-reagent-label {
+  font-size: 0.78rem;
+  color: #aaa;
+  font-style: italic;
+  margin-top: 8px;
+  background: #0a0a1a;
+  padding: 4px 12px;
+  border-radius: 6px;
+  border: 1px solid #1c1c38;
+}
+
+.synth-reaction-type {
+  font-size: 0.72rem;
+  color: #666;
+  margin-top: 4px;
+}
+
+/* ===== Forward synthesis timeline ===== */
+
+.synth-forward-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 0 16px;
+}
+
+.synth-step-card {
+  background: #101024;
+  border: 1px solid #1c1c38;
+  border-radius: 10px;
+  padding: 20px;
+  width: 100%;
+  max-width: 700px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.synth-step-card:hover {
+  border-color: #00d4ff33;
+}
+
+.synth-step-card.expanded {
+  border-color: #00d4ff55;
+}
+
+.synth-step-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.synth-step-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #00d4ff22;
+  color: #00d4ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.synth-step-title {
+  font-size: 0.92rem;
+  color: #d0d0f0;
+  flex: 1;
+}
+
+.synth-step-expand-icon {
+  color: #666;
+  font-size: 0.85rem;
+  transition: transform 0.2s;
+}
+
+.synth-step-card.expanded .synth-step-expand-icon {
+  transform: rotate(180deg);
+}
+
+.synth-step-detail {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #1c1c38;
+}
+
+.synth-step-reaction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.synth-step-reaction-arrow {
+  font-size: 1.5rem;
+  color: #00d4ff;
+}
+
+.synth-step-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.synth-step-info-item {
+  display: flex;
+  gap: 4px;
+}
+
+.synth-step-info-item strong {
+  color: #aaa;
+}
+
+/* ===== Starting materials tab ===== */
+
+.synth-materials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.synth-material-card {
+  background: #101024;
+  border: 1px solid #1c1c38;
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.synth-material-img {
+  width: 100px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.synth-material-img img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.synth-material-name {
+  font-size: 0.85rem;
+  color: #d0d0f0;
+  margin-bottom: 2px;
+}
+
+.synth-material-cat {
+  font-size: 0.72rem;
+  color: #666;
+}
+
+/* ===== Loading ===== */
+
+.synth-loading {
+  text-align: center;
+  color: #888;
+  padding: 60px 0;
+  font-size: 0.95rem;
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width: 600px) {
+  .synth-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .synth-card-img {
+    width: 100px;
+    height: 70px;
+  }
+
+  .synth-molecule-box {
+    padding: 12px;
+  }
+
+  .synth-box-mol-img {
+    width: 80px;
+    height: 60px;
+  }
+
+  .synth-target-img {
+    width: 160px;
+    height: 120px;
+  }
+
+  .synth-materials-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

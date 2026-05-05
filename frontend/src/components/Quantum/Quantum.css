@@ -1,0 +1,676 @@
+/* ============================================================
+   Quantum Chemistry Module - Dark theme, beginner-friendly
+   ============================================================ */
+
+.quantum-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 3rem;
+}
+
+.quantum-title {
+  color: #00d4ff;
+  font-size: 1.6rem;
+  margin-bottom: 0.2rem;
+}
+
+.quantum-subtitle {
+  color: #9ab;
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ─── Tabs ─── */
+.quantum-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid #2a3040;
+  margin-bottom: 1.5rem;
+  overflow-x: auto;
+}
+
+.quantum-tabs button {
+  background: none;
+  border: none;
+  color: #8899aa;
+  padding: 0.7rem 1.3rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.quantum-tabs button:hover {
+  color: #cde;
+  background: rgba(0, 212, 255, 0.05);
+}
+
+.quantum-tabs button.active {
+  color: #00d4ff;
+  border-bottom-color: #00d4ff;
+  background: rgba(0, 212, 255, 0.08);
+}
+
+/* ─── Key Concepts ─── */
+.quantum-concepts {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.concept-card {
+  background: #1a2030;
+  border: 1px solid #2a3545;
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.concept-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0, 212, 255, 0.1);
+}
+
+.concept-header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.concept-icon {
+  font-size: 1.6rem;
+}
+
+.concept-title {
+  color: #eef;
+  font-size: 1.15rem;
+  margin: 0;
+  flex: 1;
+}
+
+.concept-badge {
+  background: #1a3a2a;
+  color: #44dd88;
+  padding: 0.2rem 0.7rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.concept-explanation {
+  color: #bcc;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  margin: 0 0 0.8rem;
+}
+
+.concept-analogy {
+  background: rgba(255, 200, 50, 0.08);
+  border: 1px dashed rgba(255, 200, 50, 0.3);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  color: #ddc;
+  line-height: 1.5;
+}
+
+.analogy-icon {
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  margin-top: -0.1rem;
+}
+
+/* ─── Quantum Numbers Explorer ─── */
+.quantum-numbers {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.qn-intro {
+  background: #1a2030;
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  color: #9ab;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.qn-explorer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  background: #161e2e;
+  border: 1px solid #2a3545;
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .qn-explorer {
+    grid-template-columns: 1fr;
+  }
+}
+
+.qn-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.qn-control-group {
+  background: #1a2535;
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+}
+
+.qn-label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  color: #eef;
+  font-size: 1rem;
+}
+
+.qn-label strong {
+  color: #00d4ff;
+  font-size: 1.15rem;
+}
+
+.qn-sublabel {
+  color: #789;
+  font-size: 0.8rem;
+}
+
+.qn-slider {
+  width: 100%;
+  height: 6px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: #2a3545;
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+}
+
+.qn-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #00d4ff;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(0, 212, 255, 0.4);
+}
+
+.qn-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #00d4ff;
+  cursor: pointer;
+  border: none;
+}
+
+.qn-slider-l::-webkit-slider-thumb { background: #44dd88; box-shadow: 0 0 8px rgba(68,221,136,0.4); }
+.qn-slider-l::-moz-range-thumb { background: #44dd88; }
+.qn-slider-ml::-webkit-slider-thumb { background: #ffaa33; box-shadow: 0 0 8px rgba(255,170,51,0.4); }
+.qn-slider-ml::-moz-range-thumb { background: #ffaa33; }
+
+.qn-range-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.3rem;
+  color: #667;
+  font-size: 0.75rem;
+}
+
+.qn-range-labels span.active {
+  color: #00d4ff;
+  font-weight: 700;
+}
+
+.qn-spin-toggle {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.qn-spin-toggle button {
+  flex: 1;
+  padding: 0.5rem;
+  border: 2px solid #2a3545;
+  border-radius: 8px;
+  background: #1a2030;
+  color: #9ab;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+}
+
+.qn-spin-toggle button.active.spin-up {
+  border-color: #4488ff;
+  color: #4488ff;
+  background: rgba(68, 136, 255, 0.1);
+}
+
+.qn-spin-toggle button.active.spin-down {
+  border-color: #ff4466;
+  color: #ff4466;
+  background: rgba(255, 68, 102, 0.1);
+}
+
+/* Visualization panel */
+.qn-visualization {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qn-orbital-display {
+  text-align: center;
+}
+
+.orbital-svg {
+  filter: drop-shadow(0 0 12px rgba(0, 212, 255, 0.2));
+}
+
+.qn-orbital-name {
+  color: #00d4ff;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-top: 0.5rem;
+  letter-spacing: 1px;
+}
+
+.qn-orbital-shape {
+  color: #789;
+  font-size: 0.9rem;
+  margin-bottom: 0.8rem;
+}
+
+.qn-address-card {
+  background: #1a2535;
+  border: 1px solid #2a3545;
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  text-align: center;
+}
+
+.qn-address-title {
+  color: #789;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.4rem;
+}
+
+.qn-address-values {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 0.3rem;
+}
+
+.qn-addr {
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.qn-addr.n { background: rgba(0,212,255,0.15); color: #00d4ff; }
+.qn-addr.l { background: rgba(68,221,136,0.15); color: #44dd88; }
+.qn-addr.ml { background: rgba(255,170,51,0.15); color: #ffaa33; }
+.qn-addr.ms { background: rgba(200,100,255,0.15); color: #cc66ff; }
+
+.qn-address-meaning {
+  color: #789;
+  font-size: 0.8rem;
+}
+
+/* QN info cards */
+.qn-info-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.qn-info-card {
+  background: #1a2030;
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  border-left: 4px solid #334;
+}
+
+.qn-info-n { border-left-color: #00d4ff; }
+.qn-info-l { border-left-color: #44dd88; }
+.qn-info-ml { border-left-color: #ffaa33; }
+.qn-info-ms { border-left-color: #cc66ff; }
+
+.qn-info-card h4 {
+  color: #dde;
+  font-size: 0.95rem;
+  margin: 0 0 0.4rem;
+}
+
+.qn-info-card p {
+  color: #9ab;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin: 0 0 0.5rem;
+}
+
+.qn-info-determines {
+  color: #789;
+  font-size: 0.82rem;
+  margin-bottom: 0.5rem;
+}
+
+.qn-info-determines strong {
+  color: #9ab;
+}
+
+.qn-info-card .concept-analogy {
+  font-size: 0.82rem;
+  padding: 0.6rem 0.8rem;
+}
+
+/* ─── Orbital Shapes Grid ─── */
+.orbital-shapes-intro {
+  background: #1a2030;
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  color: #9ab;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.orbital-filter-bar {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.orbital-filter-bar button {
+  padding: 0.4rem 1rem;
+  border: 1px solid #2a3545;
+  border-radius: 20px;
+  background: #1a2030;
+  color: #789;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+
+.orbital-filter-bar button:hover {
+  border-color: #00d4ff;
+  color: #cde;
+}
+
+.orbital-filter-bar button.active {
+  background: rgba(0, 212, 255, 0.12);
+  border-color: #00d4ff;
+  color: #00d4ff;
+}
+
+.orbital-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.orbital-card {
+  background: #1a2030;
+  border: 1px solid #2a3545;
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.orbital-card:hover {
+  border-color: #00d4ff44;
+  box-shadow: 0 4px 20px rgba(0, 212, 255, 0.08);
+  transform: translateY(-2px);
+}
+
+.orbital-card.expanded {
+  grid-column: span 2;
+  background: #161e2e;
+  border-color: #00d4ff44;
+}
+
+@media (max-width: 500px) {
+  .orbital-card.expanded {
+    grid-column: span 1;
+  }
+}
+
+.orbital-card-svg {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.3rem;
+}
+
+.orbital-card-name {
+  color: #00d4ff;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.orbital-card-shape {
+  color: #9ab;
+  font-size: 0.8rem;
+  margin-bottom: 0.3rem;
+}
+
+.orbital-card-meta {
+  display: flex;
+  gap: 0.4rem;
+  justify-content: center;
+  margin-bottom: 0.2rem;
+}
+
+.orbital-qn {
+  background: #1e2a3a;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  color: #789;
+}
+
+.orbital-card-nodes {
+  color: #667;
+  font-size: 0.75rem;
+}
+
+.orbital-card-desc {
+  color: #9ab;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid #2a3545;
+  text-align: left;
+}
+
+/* ─── Hydrogen Atom ─── */
+.hydrogen-atom {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.hydrogen-intro {
+  background: #1a2030;
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  color: #9ab;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.hydrogen-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .hydrogen-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hydrogen-diagram {
+  background: #131a28;
+  border: 1px solid #2a3545;
+  border-radius: 12px;
+  padding: 0.8rem;
+  overflow-x: auto;
+}
+
+.hydrogen-svg {
+  width: 100%;
+  height: auto;
+  max-width: 600px;
+}
+
+/* Transition arrow animation */
+.hydrogen-arrow-anim {
+  animation: arrow-draw 0.8s ease-out;
+}
+
+@keyframes arrow-draw {
+  from { stroke-dasharray: 400; stroke-dashoffset: 400; }
+  to { stroke-dasharray: 400; stroke-dashoffset: 0; }
+}
+
+.photon-anim {
+  animation: photon-emit 1.2s ease-out;
+}
+
+@keyframes photon-emit {
+  0% { opacity: 0; transform: translateX(-10px); }
+  30% { opacity: 1; }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+.photon-wave {
+  font-family: serif;
+}
+
+/* Transition buttons */
+.hydrogen-transitions {
+  background: #1a2030;
+  border-radius: 12px;
+  padding: 1.2rem;
+  border: 1px solid #2a3545;
+}
+
+.hydrogen-transitions h4 {
+  color: #dde;
+  font-size: 1rem;
+  margin: 0 0 0.3rem;
+}
+
+.hydrogen-trans-hint {
+  color: #678;
+  font-size: 0.82rem;
+  margin: 0 0 0.8rem;
+}
+
+.hydrogen-trans-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  margin-bottom: 0.5rem;
+  border: 1px solid #2a3545;
+  border-radius: 8px;
+  background: #161e2e;
+  color: #bcc;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.9rem;
+}
+
+.hydrogen-trans-btn:hover {
+  border-color: var(--trans-color, #00d4ff);
+  background: rgba(0, 212, 255, 0.05);
+}
+
+.hydrogen-trans-btn.active {
+  border-color: var(--trans-color, #00d4ff);
+  background: rgba(0, 212, 255, 0.08);
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.1);
+}
+
+.trans-arrow {
+  font-weight: 600;
+  color: #dde;
+  min-width: 80px;
+}
+
+.trans-name {
+  color: #789;
+  font-size: 0.82rem;
+  flex: 1;
+}
+
+.trans-wavelength {
+  color: #9ab;
+  font-size: 0.82rem;
+}
+
+.trans-color-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 6px currentColor;
+}
+
+.hydrogen-trans-info {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: #161e2e;
+  border-radius: 8px;
+  border: 1px solid #2a3545;
+}
+
+.trans-color-swatch {
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  margin-bottom: 0.8rem;
+  box-shadow: 0 0 16px currentColor;
+}
+
+.hydrogen-trans-info p {
+  color: #bcc;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin: 0 0 0.4rem;
+}
+
+.trans-fun-fact {
+  color: #789 !important;
+  font-style: italic;
+  font-size: 0.82rem !important;
+}

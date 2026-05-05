@@ -1,0 +1,404 @@
+/* ===== Deck Selection ===== */
+.flashcards-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.flashcards-page h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.3rem;
+  color: #e0e0e0;
+}
+
+.flashcards-subtitle {
+  color: #999;
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+}
+
+.deck-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.deck-card {
+  background: #1e2a3a;
+  border: 1px solid #2a3a4a;
+  border-radius: 12px;
+  padding: 1.4rem;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.deck-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  border-color: #4a9eff;
+}
+
+.deck-card h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.15rem;
+  color: #e0e0e0;
+}
+
+.deck-card p {
+  margin: 0 0 0.8rem 0;
+  color: #999;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.deck-card-count {
+  font-size: 0.85rem;
+  color: #4a9eff;
+  font-weight: 600;
+}
+
+/* ===== Study Mode ===== */
+.study-mode {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.study-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.study-header h2 {
+  font-size: 1.3rem;
+  color: #e0e0e0;
+  margin: 0;
+}
+
+.study-back-btn {
+  background: none;
+  border: 1px solid #555;
+  color: #ccc;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.study-back-btn:hover {
+  border-color: #4a9eff;
+  color: #4a9eff;
+}
+
+/* Progress bar */
+.study-progress {
+  width: 100%;
+  margin-bottom: 1.2rem;
+}
+
+.study-progress-text {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #999;
+  margin-bottom: 0.3rem;
+}
+
+.study-progress-bar {
+  width: 100%;
+  height: 6px;
+  background: #2a3a4a;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.study-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4a9eff, #6ab4ff);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+/* ===== Flashcard (3D Flip) ===== */
+.flashcard-container {
+  perspective: 1000px;
+  width: 100%;
+  max-width: 500px;
+  height: 280px;
+  margin-bottom: 1.2rem;
+  cursor: pointer;
+}
+
+.flashcard {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease;
+}
+
+.flashcard.flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.flashcard-front {
+  background: linear-gradient(135deg, #1a2a4a, #1e3a5a);
+  border: 1px solid #2a4a6a;
+  color: #e0e0e0;
+}
+
+.flashcard-back {
+  background: linear-gradient(135deg, #1a3a3a, #1e4a4a);
+  border: 1px solid #2a5a5a;
+  color: #e0e0e0;
+  transform: rotateY(180deg);
+}
+
+.flashcard-face .card-text {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.flashcard-back .card-text {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #6feaaf;
+}
+
+.flashcard-flip-hint {
+  position: absolute;
+  bottom: 0.8rem;
+  font-size: 0.75rem;
+  color: #667;
+  pointer-events: none;
+}
+
+/* Hint button on front */
+.flashcard-hint-btn {
+  position: absolute;
+  bottom: 0.8rem;
+  right: 1rem;
+  background: none;
+  border: 1px solid #445;
+  color: #889;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  cursor: pointer;
+  z-index: 2;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.flashcard-hint-btn:hover {
+  color: #aab;
+  border-color: #667;
+}
+
+.flashcard-hint-text {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: #aa9;
+  font-style: italic;
+}
+
+/* ===== Action Buttons ===== */
+.study-actions {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  width: 100%;
+  max-width: 500px;
+}
+
+.study-actions button {
+  flex: 1;
+  padding: 0.7rem 1rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+.study-actions button:hover {
+  transform: scale(1.03);
+}
+
+.study-actions button:active {
+  transform: scale(0.97);
+}
+
+.btn-know {
+  background: linear-gradient(135deg, #2d7a4a, #3a9a5a);
+  color: #fff;
+}
+
+.btn-again {
+  background: linear-gradient(135deg, #8a3030, #a04040);
+  color: #fff;
+}
+
+.btn-shuffle {
+  background: none;
+  border: 1px solid #555 !important;
+  color: #ccc !important;
+  font-weight: 500 !important;
+  font-size: 0.85rem !important;
+  flex: 0 !important;
+  padding: 0.5rem 1rem !important;
+}
+
+.btn-shuffle:hover {
+  border-color: #4a9eff !important;
+  color: #4a9eff !important;
+}
+
+/* ===== Summary / Complete ===== */
+.study-summary {
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+  padding: 2rem;
+  background: #1e2a3a;
+  border-radius: 16px;
+  border: 1px solid #2a3a4a;
+}
+
+.study-summary h2 {
+  font-size: 1.6rem;
+  color: #e0e0e0;
+  margin-bottom: 1.5rem;
+}
+
+.summary-stats {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin-bottom: 1.5rem;
+}
+
+.summary-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.summary-stat .stat-number {
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.summary-stat .stat-label {
+  font-size: 0.9rem;
+  color: #999;
+  margin-top: 0.3rem;
+}
+
+.stat-known .stat-number {
+  color: #6feaaf;
+}
+
+.stat-review .stat-number {
+  color: #ff7070;
+}
+
+.summary-actions {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.summary-actions button {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.summary-actions button:hover {
+  transform: scale(1.03);
+}
+
+.btn-continue {
+  background: linear-gradient(135deg, #3a6abf, #4a8adf);
+  color: #fff;
+}
+
+.btn-back-decks {
+  background: none;
+  border: 1px solid #555;
+  color: #ccc;
+}
+
+.btn-back-decks:hover {
+  border-color: #4a9eff;
+  color: #4a9eff;
+}
+
+.btn-restart {
+  background: none;
+  border: 1px solid #555;
+  color: #ccc;
+}
+
+.btn-restart:hover {
+  border-color: #4a9eff;
+  color: #4a9eff;
+}
+
+.all-known-msg {
+  color: #6feaaf;
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+  .flashcard-container {
+    height: 240px;
+  }
+
+  .flashcard-face .card-text {
+    font-size: 1rem;
+  }
+
+  .flashcard-back .card-text {
+    font-size: 1.15rem;
+  }
+
+  .deck-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-stats {
+    gap: 2rem;
+  }
+}

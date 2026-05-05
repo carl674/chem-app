@@ -1,0 +1,287 @@
+/* ── Formula Sheet ── */
+
+.fs-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+.fs-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.fs-header h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #00d4ff, #4466ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0 0 16px;
+}
+
+.fs-toolbar {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.fs-search {
+  flex: 1;
+  max-width: 480px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid #2a2a4a;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  font-size: 0.95rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.fs-search:focus {
+  border-color: #00d4ff;
+  box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.15);
+}
+
+.fs-search::placeholder {
+  color: #555;
+}
+
+.fs-print-btn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: 1px solid #2a2a4a;
+  background: #1a1a2e;
+  color: #aaa;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.fs-print-btn:hover {
+  border-color: #00d4ff;
+  color: #00d4ff;
+  background: rgba(0, 212, 255, 0.06);
+}
+
+/* ── Category sections ── */
+
+.fs-category {
+  margin-bottom: 32px;
+}
+
+.fs-category-header {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #00d4ff;
+  margin: 0 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(0, 212, 255, 0.15);
+  letter-spacing: 0.5px;
+}
+
+.fs-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 14px;
+}
+
+/* ── Formula card ── */
+
+.fs-card {
+  background: #16162e;
+  border: 1px solid #2a2a4a;
+  border-radius: 10px;
+  padding: 18px 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.fs-card:hover {
+  border-color: rgba(0, 212, 255, 0.3);
+  box-shadow: 0 2px 16px rgba(0, 212, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+.fs-card.highlighted {
+  border-color: #00d4ff;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.15);
+  background: #1a1a36;
+}
+
+.fs-card-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #8888bb;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.fs-card-formula {
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', 'JetBrains Mono', 'Consolas', monospace;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #f0f0f0;
+  margin: 0 0 10px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.fs-card-formula sub {
+  font-size: 0.7em;
+  vertical-align: sub;
+}
+
+.fs-card-formula sup {
+  font-size: 0.7em;
+  vertical-align: super;
+}
+
+.fs-card-vars {
+  font-size: 0.78rem;
+  color: #777;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.fs-card-vars span {
+  display: inline;
+}
+
+.fs-card-units {
+  font-size: 0.72rem;
+  color: #556;
+  margin-top: 6px;
+  font-style: italic;
+}
+
+.fs-copied-toast {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: #00d4ff;
+  color: #000;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 4px;
+  animation: fs-fade-out 1.2s forwards;
+  pointer-events: none;
+}
+
+@keyframes fs-fade-out {
+  0% { opacity: 1; transform: translateY(0); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-6px); }
+}
+
+/* ── No results ── */
+
+.fs-no-results {
+  text-align: center;
+  color: #555;
+  padding: 48px 0;
+  font-size: 1rem;
+}
+
+/* ── Print styles ── */
+
+@media print {
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .navbar,
+  .fs-toolbar,
+  .fs-print-btn {
+    display: none !important;
+  }
+
+  .fs-page {
+    padding: 16px;
+    max-width: 100%;
+  }
+
+  .fs-header h1 {
+    background: none;
+    -webkit-text-fill-color: #000;
+    color: #000;
+    font-size: 1.5rem;
+  }
+
+  .fs-category-header {
+    color: #000;
+    border-bottom-color: #ccc;
+    font-size: 1.1rem;
+    break-after: avoid;
+  }
+
+  .fs-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .fs-card {
+    background: #fff;
+    border: 1px solid #ccc;
+    padding: 12px 14px;
+    break-inside: avoid;
+    box-shadow: none;
+  }
+
+  .fs-card-name {
+    color: #444;
+  }
+
+  .fs-card-formula {
+    color: #000;
+    font-size: 1.1rem;
+  }
+
+  .fs-card-vars {
+    color: #555;
+  }
+
+  .fs-card-units {
+    color: #666;
+  }
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 600px) {
+  .fs-page {
+    padding: 20px 12px 48px;
+  }
+
+  .fs-header h1 {
+    font-size: 1.4rem;
+  }
+
+  .fs-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .fs-card-formula {
+    font-size: 1.1rem;
+  }
+
+  .fs-toolbar {
+    flex-direction: column;
+  }
+
+  .fs-search {
+    max-width: 100%;
+  }
+}

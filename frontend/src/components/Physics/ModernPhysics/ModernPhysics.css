@@ -1,0 +1,188 @@
+/* === Modern Physics Page ================================================== */
+.modern-physics-page { max-width: 1100px; margin: 0 auto; padding: 20px; }
+.modern-physics-title {
+  font-size: 1.5rem; font-weight: 800;
+  background: linear-gradient(135deg, #a855f7, #6366f1);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; margin: 0 0 4px;
+}
+.modern-physics-subtitle { color: #888; font-size: 0.9rem; margin: 0 0 16px; }
+
+/* --- Tabs --- */
+.modern-tabs { display: flex; gap: 4px; margin-bottom: 20px; flex-wrap: wrap; }
+.modern-tabs button {
+  background: #101024; border: 1px solid #1c1c38; color: #888;
+  padding: 8px 16px; border-radius: 6px; font-size: 0.82rem;
+  font-weight: 600; cursor: pointer; transition: all 0.12s; font-family: inherit;
+}
+.modern-tabs button:hover { color: #ccc; border-color: #333; }
+.modern-tabs button.active { color: #a855f7; border-color: #a855f7; background: #0a0a20; }
+
+/* === Cards === */
+.mp-card {
+  background: linear-gradient(135deg, rgba(18,18,42,0.95), rgba(14,14,34,0.95));
+  border: 1px solid #1e1e3a; border-radius: 12px; padding: 18px;
+  margin-bottom: 14px; backdrop-filter: blur(12px);
+}
+.mp-card h3 {
+  color: #e0e0e0; font-size: 1rem; font-weight: 700; margin: 0 0 10px;
+}
+.mp-card h4 {
+  color: #c4b5fd; font-size: 0.92rem; font-weight: 700; margin: 12px 0 8px;
+}
+.mp-card p, .mp-card li {
+  color: #bbb; font-size: 0.88rem; line-height: 1.6; margin: 0 0 8px;
+}
+.mp-card ul { margin: 0 0 8px; padding-left: 20px; }
+
+/* --- Formula badge --- */
+.mp-formula {
+  display: inline-block; background: #0a0a1a; border: 1px solid #1e1e3a;
+  border-radius: 6px; padding: 4px 14px; font-size: 0.88rem; color: #a855f7;
+  font-family: 'Courier New', monospace; margin: 4px 4px 8px 0;
+}
+
+/* --- Input rows --- */
+.mp-input-row {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap;
+}
+.mp-input-row label { color: #999; font-size: 0.82rem; min-width: 90px; }
+.mp-input-row input, .mp-input-row select {
+  background: #0a0a1a; border: 1px solid #2a2a4a; border-radius: 6px;
+  color: #e0e0e0; padding: 6px 10px; font-size: 0.85rem; font-family: inherit;
+  width: 160px;
+}
+.mp-input-row input:focus, .mp-input-row select:focus {
+  outline: none; border-color: #a855f7;
+}
+.mp-input-row select { cursor: pointer; }
+
+/* --- Result box --- */
+.mp-result {
+  background: #0a0a1a; border: 1px solid #1e1e3a; border-radius: 8px;
+  padding: 10px 14px; margin-top: 8px;
+}
+.mp-result-line {
+  color: #c4b5fd; font-size: 0.88rem; margin: 2px 0; font-family: 'Courier New', monospace;
+}
+.mp-result-line span { color: #a855f7; font-weight: 700; }
+
+/* --- Slider --- */
+.mp-slider-row {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 10px; flex-wrap: wrap;
+}
+.mp-slider-row label { color: #999; font-size: 0.82rem; min-width: 120px; }
+.mp-slider-row input[type="range"] {
+  flex: 1; min-width: 120px; accent-color: #a855f7;
+}
+.mp-slider-val {
+  color: #a855f7; font-family: 'Courier New', monospace; font-size: 0.85rem;
+  min-width: 80px;
+}
+
+/* --- SVG container --- */
+.mp-svg-container {
+  background: #080814; border-radius: 8px; border: 1px solid #1a1a30;
+  padding: 8px; overflow-x: auto; margin: 10px 0;
+}
+.mp-svg-container svg { width: 100%; height: auto; display: block; }
+
+/* --- Visual panels --- */
+.mp-visual {
+  background: #080814; border: 1px solid #1a1a30; border-radius: 10px;
+  padding: 16px; margin: 10px 0; text-align: center; position: relative;
+  min-height: 100px; overflow: hidden;
+}
+
+/* --- Clocks side by side --- */
+.mp-clocks { display: flex; justify-content: center; gap: 40px; align-items: center; }
+.mp-clock-label { color: #888; font-size: 0.78rem; margin-top: 6px; }
+.mp-clock-time { color: #a855f7; font-family: 'Courier New', monospace; font-size: 1.2rem; }
+
+/* --- Photoelectric visual --- */
+.mp-pe-visual { display: flex; justify-content: center; gap: 20px; align-items: flex-end; min-height: 120px; }
+.mp-metal-block {
+  width: 100px; height: 60px; border-radius: 4px;
+  background: linear-gradient(135deg, #555, #333); border: 1px solid #666;
+  display: flex; align-items: center; justify-content: center;
+  color: #ccc; font-size: 0.75rem; font-weight: 700;
+}
+.mp-light-beam {
+  width: 6px; height: 80px; border-radius: 3px;
+  background: linear-gradient(to bottom, var(--beam-color, #ffff00), transparent);
+  opacity: 0.8;
+}
+
+/* Ejected electron animation */
+@keyframes eject {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-60px) translateX(var(--dx, 10px)) scale(0.5); opacity: 0; }
+}
+.mp-electron {
+  width: 8px; height: 8px; border-radius: 50%; background: #00d4ff;
+  position: absolute; animation: eject 1s ease-out infinite;
+}
+
+/* --- Blackbody color swatch --- */
+.mp-color-swatch {
+  width: 60px; height: 60px; border-radius: 50%; border: 2px solid #333;
+  display: inline-block; margin: 8px; vertical-align: middle;
+}
+
+/* --- de Broglie comparison bar --- */
+.mp-compare-bar {
+  display: flex; align-items: center; gap: 8px; margin: 4px 0;
+}
+.mp-compare-bar .bar {
+  height: 10px; border-radius: 4px; background: #a855f7; min-width: 2px;
+  transition: width 0.3s;
+}
+.mp-compare-label { color: #999; font-size: 0.78rem; min-width: 120px; }
+.mp-compare-val { color: #c4b5fd; font-size: 0.78rem; font-family: 'Courier New', monospace; }
+
+/* --- Preset buttons --- */
+.mp-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.mp-presets button {
+  background: #12122a; border: 1px solid #2a2a4a; color: #999;
+  padding: 5px 12px; border-radius: 6px; font-size: 0.78rem;
+  cursor: pointer; transition: all 0.12s; font-family: inherit;
+}
+.mp-presets button:hover { color: #c4b5fd; border-color: #a855f7; }
+
+/* --- Twin paradox timeline --- */
+.mp-timeline {
+  display: flex; flex-direction: column; gap: 4px; margin-top: 10px;
+}
+.mp-timeline-row {
+  display: flex; align-items: center; gap: 8px;
+}
+.mp-timeline-label { color: #888; font-size: 0.78rem; min-width: 60px; }
+.mp-timeline-bar {
+  height: 14px; border-radius: 4px; transition: width 0.3s;
+}
+.mp-timeline-bar.earth { background: linear-gradient(90deg, #4ade80, #22c55e); }
+.mp-timeline-bar.ship { background: linear-gradient(90deg, #a855f7, #6366f1); }
+.mp-timeline-val { color: #bbb; font-size: 0.78rem; font-family: 'Courier New', monospace; }
+
+/* --- Info box --- */
+.mp-info {
+  background: rgba(168,85,247,0.06); border: 1px solid rgba(168,85,247,0.15);
+  border-radius: 8px; padding: 12px 14px; margin-top: 10px;
+}
+.mp-info p { color: #c4b5fd; font-size: 0.84rem; margin: 0; line-height: 1.5; }
+
+/* --- KE vs Frequency graph --- */
+.mp-graph-container {
+  background: #080814; border-radius: 8px; border: 1px solid #1a1a30;
+  padding: 10px; margin: 10px 0;
+}
+
+/* === Responsive ========================================================== */
+@media (max-width: 600px) {
+  .modern-physics-page { padding: 12px; }
+  .modern-tabs { gap: 2px; }
+  .modern-tabs button { padding: 6px 10px; font-size: 0.75rem; }
+  .mp-clocks { gap: 20px; }
+  .mp-input-row { gap: 6px; }
+  .mp-input-row input, .mp-input-row select { width: 120px; }
+}

@@ -1,0 +1,1201 @@
+/* ============================================================
+   Electricity & Magnetism Module - Dark theme, blue accent
+   ============================================================ */
+
+.electricity-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 3rem;
+}
+
+.electricity-title {
+  color: #4488ff;
+  font-size: 1.6rem;
+  margin-bottom: 0.2rem;
+}
+
+.electricity-subtitle {
+  color: #9ab;
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ─── Tabs ─── */
+.electricity-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid #2a3040;
+  margin-bottom: 1.5rem;
+  overflow-x: auto;
+}
+
+.electricity-tabs button {
+  background: none;
+  border: none;
+  color: #8899aa;
+  padding: 0.7rem 1.3rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.electricity-tabs button:hover {
+  color: #cde;
+  background: rgba(68, 136, 255, 0.05);
+}
+
+.electricity-tabs button.active {
+  color: #4488ff;
+  border-bottom-color: #4488ff;
+  background: rgba(68, 136, 255, 0.08);
+}
+
+/* ─── Concept Cards ─── */
+.em-concepts {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.em-concept-card {
+  background: #1a2030;
+  border: 1px solid #2a3545;
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.em-concept-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(68, 136, 255, 0.1);
+}
+
+.em-concept-header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.em-concept-icon {
+  font-size: 1.6rem;
+}
+
+.em-concept-title {
+  color: #eef;
+  font-size: 1.15rem;
+  margin: 0;
+  flex: 1;
+}
+
+.em-concept-formula {
+  background: rgba(68, 136, 255, 0.12);
+  color: #66aaff;
+  padding: 0.3rem 0.8rem;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.em-concept-explanation {
+  color: #bcc;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  margin: 0 0 0.8rem;
+}
+
+.em-concept-analogy {
+  background: rgba(255, 200, 50, 0.08);
+  border: 1px dashed rgba(255, 200, 50, 0.3);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  color: #ddc;
+  line-height: 1.5;
+  margin-bottom: 0.8rem;
+}
+
+.em-analogy-icon {
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.em-concept-svg {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background: #131a28;
+  border-radius: 8px;
+  border: 1px solid #2a3545;
+  overflow-x: auto;
+}
+
+/* ─── Circuit Builder ─── */
+.circuit-builder {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.circuit-controls {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.circuit-mode-toggle {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.circuit-mode-toggle button {
+  padding: 0.5rem 1.2rem;
+  border: 2px solid #2a3545;
+  border-radius: 8px;
+  background: #1a2030;
+  color: #9ab;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.circuit-mode-toggle button.active {
+  border-color: #4488ff;
+  color: #4488ff;
+  background: rgba(68, 136, 255, 0.1);
+}
+
+.circuit-add-panel {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.circuit-add-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.circuit-add-group label {
+  font-size: 0.75rem;
+  color: #789;
+  font-weight: 600;
+}
+
+.circuit-add-group select,
+.circuit-add-group input {
+  background: #0a0e1a;
+  border: 1px solid #2a3545;
+  border-radius: 6px;
+  color: #e0e0e0;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.9rem;
+  outline: none;
+  font-family: monospace;
+}
+
+.circuit-add-group select:focus,
+.circuit-add-group input:focus {
+  border-color: #4488ff;
+}
+
+.circuit-add-group input {
+  width: 100px;
+}
+
+.circuit-add-btn {
+  background: #4488ff;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.15s;
+}
+
+.circuit-add-btn:hover {
+  background: #5599ff;
+  box-shadow: 0 0 12px rgba(68, 136, 255, 0.3);
+}
+
+.circuit-components-list {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.circuit-component-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #1a2535;
+  border: 1px solid #2a3545;
+  border-radius: 20px;
+  padding: 0.3rem 0.6rem 0.3rem 0.9rem;
+  font-size: 0.85rem;
+  color: #bcc;
+}
+
+.circuit-component-tag .tag-icon {
+  font-size: 1rem;
+}
+
+.circuit-component-tag .tag-remove {
+  background: none;
+  border: none;
+  color: #f55;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0 0.2rem;
+  line-height: 1;
+}
+
+.circuit-component-tag .tag-remove:hover {
+  color: #ff8888;
+}
+
+.circuit-branch-label {
+  font-size: 0.8rem;
+  color: #789;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+.circuit-diagram-container {
+  background: #131a28;
+  border: 1px solid #2a3545;
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  min-height: 200px;
+}
+
+.circuit-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.circuit-result-card {
+  background: #1a2030;
+  border: 1px solid #2a3545;
+  border-radius: 10px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.circuit-result-card .result-label {
+  font-size: 0.75rem;
+  color: #789;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.3rem;
+}
+
+.circuit-result-card .result-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-family: monospace;
+  color: #4488ff;
+}
+
+.circuit-result-card .result-unit {
+  color: #789;
+  font-size: 0.85rem;
+  margin-left: 0.3rem;
+}
+
+.circuit-component-details {
+  background: #1a2030;
+  border: 1px solid #2a3545;
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.circuit-component-details h4 {
+  color: #dde;
+  font-size: 0.95rem;
+  margin: 0 0 0.6rem;
+}
+
+.circuit-detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid #1e2a3a;
+  font-size: 0.88rem;
+}
+
+.circuit-detail-row:last-child {
+  border-bottom: none;
+}
+
+.circuit-detail-row .detail-name {
+  color: #9ab;
+}
+
+.circuit-detail-row .detail-val {
+  color: #eef;
+  font-family: monospace;
+  font-weight: 600;
+}
+
+/* ─── Current animation ─── */
+@keyframes currentFlow {
+  from { stroke-dashoffset: 20; }
+  to { stroke-dashoffset: 0; }
+}
+
+.current-flow-line {
+  stroke-dasharray: 4 6;
+  animation: currentFlow 0.5s linear infinite;
+}
+
+/* Bulb glow */
+.bulb-glow {
+  filter: drop-shadow(0 0 8px rgba(255, 220, 50, 0.6));
+}
+
+.bulb-dim {
+  filter: drop-shadow(0 0 3px rgba(255, 220, 50, 0.2));
+}
+
+/* ─── Ohm's Law Calculator ─── */
+.ohm-calculator {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.ohm-triangle-section {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.ohm-triangle-svg {
+  cursor: pointer;
+}
+
+.ohm-triangle-section svg text {
+  user-select: none;
+}
+
+.ohm-inputs {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.ohm-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 150px;
+}
+
+.ohm-input-group label {
+  font-size: 0.8rem;
+  color: #789;
+  font-weight: 600;
+}
+
+.ohm-input-group input {
+  background: #0a0e1a;
+  border: 1px solid #2a3545;
+  border-radius: 6px;
+  color: #e0e0e0;
+  padding: 0.6rem 0.8rem;
+  font-size: 1rem;
+  outline: none;
+  font-family: monospace;
+}
+
+.ohm-input-group input:focus {
+  border-color: #4488ff;
+}
+
+.ohm-input-group input:disabled {
+  background: rgba(68, 136, 255, 0.08);
+  border-color: #4488ff;
+  color: #4488ff;
+  font-weight: 700;
+}
+
+.ohm-input-group .input-unit {
+  font-size: 0.75rem;
+  color: #667;
+  text-align: right;
+}
+
+.ohm-result-banner {
+  background: rgba(68, 136, 255, 0.1);
+  border: 1px solid rgba(68, 136, 255, 0.3);
+  border-radius: 10px;
+  padding: 1rem;
+  text-align: center;
+  font-size: 1.1rem;
+  color: #bcc;
+}
+
+.ohm-result-banner .result-highlight {
+  color: #4488ff;
+  font-weight: 700;
+  font-family: monospace;
+  font-size: 1.3rem;
+}
+
+.ohm-section-title {
+  color: #dde;
+  font-size: 1.05rem;
+  margin: 0 0 0.8rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #2a3545;
+}
+
+.ohm-power-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.8rem;
+}
+
+.ohm-power-card {
+  background: #1a2030;
+  border: 1px solid #2a3545;
+  border-radius: 8px;
+  padding: 0.8rem;
+  text-align: center;
+}
+
+.ohm-power-card .power-formula {
+  font-size: 0.8rem;
+  color: #789;
+  margin-bottom: 0.3rem;
+  font-family: monospace;
+}
+
+.ohm-power-card .power-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffaa33;
+  font-family: monospace;
+}
+
+.ohm-resistor-calc {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ohm-resistor-inputs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.ohm-resistor-input {
+  background: #0a0e1a;
+  border: 1px solid #2a3545;
+  border-radius: 6px;
+  color: #e0e0e0;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.9rem;
+  outline: none;
+  font-family: monospace;
+  width: 80px;
+}
+
+.ohm-resistor-input:focus {
+  border-color: #4488ff;
+}
+
+.ohm-add-resistor {
+  background: none;
+  border: 1px dashed #4488ff;
+  border-radius: 6px;
+  color: #4488ff;
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.ohm-add-resistor:hover {
+  background: rgba(68, 136, 255, 0.08);
+}
+
+.ohm-resistor-result {
+  background: #1a2030;
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  color: #bcc;
+  font-size: 0.95rem;
+}
+
+.ohm-resistor-result strong {
+  color: #4488ff;
+  font-family: monospace;
+}
+
+/* ─── Coulomb's Law & Fields ─── */
+.coulomb-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.coulomb-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.2rem;
+}
+
+.coulomb-calc-card {
+  background: #1a2030;
+  border: 1px solid #2a3545;
+  border-radius: 12px;
+  padding: 1.2rem;
+}
+
+.coulomb-calc-card h4 {
+  color: #4488ff;
+  font-size: 1rem;
+  margin: 0 0 0.3rem;
+}
+
+.coulomb-calc-card .calc-formula {
+  color: #789;
+  font-family: monospace;
+  font-size: 0.85rem;
+  margin-bottom: 0.8rem;
+}
+
+.coulomb-input-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  align-items: center;
+}
+
+.coulomb-input-row label {
+  font-size: 0.82rem;
+  color: #9ab;
+  min-width: 30px;
+}
+
+.coulomb-input-row input {
+  background: #0a0e1a;
+  border: 1px solid #2a3545;
+  border-radius: 6px;
+  color: #e0e0e0;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.9rem;
+  outline: none;
+  font-family: monospace;
+  flex: 1;
+}
+
+.coulomb-input-row input:focus {
+  border-color: #4488ff;
+}
+
+.coulomb-input-row .input-unit {
+  font-size: 0.75rem;
+  color: #667;
+  min-width: 30px;
+}
+
+.coulomb-result {
+  background: rgba(68, 136, 255, 0.08);
+  border-radius: 8px;
+  padding: 0.7rem;
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+.coulomb-result .result-label {
+  font-size: 0.75rem;
+  color: #789;
+}
+
+.coulomb-result .result-val {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #4488ff;
+  font-family: monospace;
+}
+
+.coulomb-interactive {
+  background: #131a28;
+  border: 1px solid #2a3545;
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.coulomb-interactive h4 {
+  color: #dde;
+  font-size: 1rem;
+  margin: 0 0 0.5rem;
+}
+
+.coulomb-interactive-hint {
+  font-size: 0.82rem;
+  color: #789;
+  margin-bottom: 0.8rem;
+}
+
+.coulomb-charge-controls {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.8rem;
+}
+
+.coulomb-charge-control {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #1a2535;
+  border-radius: 8px;
+  padding: 0.5rem 0.8rem;
+}
+
+.coulomb-charge-control label {
+  font-size: 0.82rem;
+  color: #9ab;
+}
+
+.coulomb-charge-control input {
+  width: 80px;
+  background: #0a0e1a;
+  border: 1px solid #2a3545;
+  border-radius: 4px;
+  color: #e0e0e0;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.85rem;
+  font-family: monospace;
+  outline: none;
+}
+
+.coulomb-charge-control input:focus {
+  border-color: #4488ff;
+}
+
+.coulomb-svg-container {
+  display: flex;
+  justify-content: center;
+  background: #0d1420;
+  border-radius: 8px;
+  padding: 0.5rem;
+}
+
+.coulomb-force-info {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 0.8rem;
+  justify-content: center;
+}
+
+.coulomb-force-badge {
+  background: #1a2535;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  text-align: center;
+}
+
+.coulomb-force-badge .badge-label {
+  font-size: 0.72rem;
+  color: #789;
+  text-transform: uppercase;
+}
+
+.coulomb-force-badge .badge-val {
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: monospace;
+  color: #4488ff;
+}
+
+/* ─── Wire resistance calc ─── */
+.wire-resistance-card {
+  background: #1a2030;
+  border: 1px solid #2a3545;
+  border-radius: 12px;
+  padding: 1.2rem;
+  margin-top: 1rem;
+}
+
+.wire-resistance-card h4 {
+  color: #4488ff;
+  font-size: 1rem;
+  margin: 0 0 0.3rem;
+}
+
+.wire-resistance-card .calc-formula {
+  color: #789;
+  font-family: monospace;
+  font-size: 0.85rem;
+  margin-bottom: 0.8rem;
+}
+
+/* ─── Electric Fields & Potential Learn Modules ─── */
+.ef-learn-page {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.ef-learn-section {
+  background: #1a2030;
+  border: 1px solid #2a3545;
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.ef-learn-heading {
+  color: #4488ff;
+  font-size: 1.15rem;
+  margin: 0 0 0.8rem;
+}
+
+.ef-learn-formula-box {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.8rem;
+}
+
+.ef-learn-formula {
+  background: rgba(68, 136, 255, 0.12);
+  color: #66aaff;
+  padding: 0.3rem 0.8rem;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.ef-learn-formula-desc {
+  color: #789;
+  font-size: 0.85rem;
+}
+
+.ef-learn-text {
+  color: #bcc;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  margin: 0 0 0.8rem;
+}
+
+.ef-learn-analogy {
+  background: rgba(255, 200, 50, 0.08);
+  border: 1px dashed rgba(255, 200, 50, 0.3);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  font-size: 0.9rem;
+  color: #ddc;
+  line-height: 1.5;
+  margin-bottom: 0.8rem;
+}
+
+.ef-learn-interactive-box {
+  background: #131a28;
+  border: 1px solid #2a3545;
+  border-radius: 10px;
+  padding: 1rem;
+  margin-top: 0.5rem;
+}
+
+.ef-learn-interactive-label {
+  font-size: 0.82rem;
+  color: #789;
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+}
+
+.ef-learn-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.ef-learn-slider-row label {
+  font-size: 0.82rem;
+  color: #9ab;
+  min-width: 60px;
+}
+
+.ef-learn-slider {
+  flex: 1;
+  min-width: 100px;
+  max-width: 250px;
+  accent-color: #4488ff;
+}
+
+.ef-learn-val {
+  color: #eef;
+  font-family: monospace;
+  font-size: 0.9rem;
+  font-weight: 600;
+  min-width: 60px;
+}
+
+.ef-learn-svg {
+  width: 100%;
+  max-width: 460px;
+  display: block;
+  margin: 0.5rem auto;
+  background: #0d1420;
+  border-radius: 8px;
+}
+
+.ef-learn-svg-clickable {
+  cursor: crosshair;
+}
+
+.ef-learn-btn {
+  padding: 0.4rem 1rem;
+  border: 1px solid #2a3545;
+  border-radius: 6px;
+  background: #1a2535;
+  color: #9ab;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.15s;
+}
+
+.ef-learn-btn:hover {
+  border-color: #4488ff;
+  color: #cde;
+}
+
+.ef-learn-btn.ef-learn-btn-active {
+  border-color: #4488ff;
+  color: #4488ff;
+  background: rgba(68, 136, 255, 0.1);
+}
+
+.ef-learn-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ef-learn-readout {
+  background: rgba(68, 136, 255, 0.08);
+  border: 1px solid rgba(68, 136, 255, 0.2);
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  text-align: center;
+  font-family: monospace;
+  font-size: 0.95rem;
+  color: #4488ff;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+.ef-learn-rules {
+  margin-top: 0.8rem;
+  padding: 0.6rem 1rem;
+  background: rgba(68, 136, 255, 0.05);
+  border-radius: 8px;
+}
+
+.ef-learn-rules p {
+  color: #9ab;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 0 0 0.3rem;
+}
+
+.ef-learn-rules ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.ef-learn-rules li {
+  color: #bcc;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.ef-learn-direction-box {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin: 0.5rem 0;
+}
+
+.ef-learn-direction-label {
+  color: #ddc;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.ef-learn-problems {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ef-learn-problem-card {
+  background: #131a28;
+  border: 1px solid #2a3545;
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.ef-learn-problem-q {
+  color: #dde;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 0.6rem;
+}
+
+.ef-learn-problem-num {
+  color: #4488ff;
+  font-weight: 700;
+  margin-right: 0.3rem;
+}
+
+.ef-learn-problem-a {
+  margin-top: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  background: rgba(68, 255, 136, 0.06);
+  border: 1px solid rgba(68, 255, 136, 0.2);
+  border-radius: 6px;
+  color: #afe;
+  font-family: monospace;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.ef-learn-explanation {
+  margin-top: 0.8rem;
+  padding: 0.7rem 1rem;
+  background: rgba(255, 200, 50, 0.06);
+  border: 1px dashed rgba(255, 200, 50, 0.25);
+  border-radius: 8px;
+  color: #ddc;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.ef-learn-highlight-box {
+  background: rgba(255, 170, 50, 0.1);
+  border: 1px solid rgba(255, 170, 50, 0.3);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  color: #ffaa33;
+  font-size: 1rem;
+  text-align: center;
+  margin-bottom: 0.8rem;
+}
+
+.ef-learn-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 0.8rem;
+}
+
+.ef-learn-col-card {
+  background: #131a28;
+  border: 1px solid #2a3545;
+  border-radius: 10px;
+  padding: 0.8rem;
+}
+
+.ef-learn-col-title {
+  color: #dde;
+  font-size: 0.95rem;
+  margin: 0 0 0.5rem;
+}
+
+.ef-learn-small-text {
+  color: #789;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  margin: 0.3rem 0 0;
+}
+
+/* ─── Electric Fields: Takeaway boxes ─── */
+.ef-takeaway {
+  background: rgba(68, 255, 136, 0.06);
+  border: 1px solid rgba(68, 255, 136, 0.2);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  margin-top: 0.8rem;
+}
+
+.ef-takeaway strong {
+  color: #44ff88;
+  font-size: 0.9rem;
+}
+
+.ef-takeaway ul {
+  margin: 0.3rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.ef-takeaway li {
+  color: #bcc;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+/* ─── Electric Fields: Common Mistake boxes ─── */
+.ef-mistake {
+  background: rgba(255, 68, 68, 0.08);
+  border: 1px solid rgba(255, 68, 68, 0.25);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  margin-top: 0.6rem;
+  color: #faa;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.ef-mistake strong {
+  color: #ff6666;
+}
+
+/* ─── Electric Fields: Comparison table ─── */
+.ef-learn-comparison-table {
+  margin: 0.8rem 0;
+  overflow-x: auto;
+}
+
+.ef-learn-comparison-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.ef-learn-comparison-table th {
+  background: rgba(68, 136, 255, 0.12);
+  color: #66aaff;
+  padding: 0.5rem 0.8rem;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 2px solid #2a3545;
+}
+
+.ef-learn-comparison-table td {
+  padding: 0.4rem 0.8rem;
+  color: #bcc;
+  border-bottom: 1px solid #1e2a3a;
+  font-family: monospace;
+}
+
+.ef-learn-comparison-table tr:hover td {
+  background: rgba(68, 136, 255, 0.04);
+}
+
+/* ─── Electric Fields: Subheadings ─── */
+.ef-learn-subheading {
+  color: #66aaff;
+  font-size: 1rem;
+  margin: 1rem 0 0.4rem;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  .electricity-page {
+    padding: 0.8rem 1rem 2rem;
+  }
+
+  .circuit-controls {
+    flex-direction: column;
+  }
+
+  .coulomb-calc-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ohm-inputs {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ohm-input-group {
+    min-width: unset;
+  }
+
+  .ef-learn-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── Electric Potential: Takeaways ─── */
+.ep-takeaway {
+  border-color: #22cc66;
+  background: #1a2830;
+}
+
+.ep-takeaway .ef-learn-heading {
+  color: #22cc66;
+}
+
+.ep-takeaway-list {
+  margin: 0;
+  padding-left: 1.4rem;
+  list-style-type: none;
+}
+
+.ep-takeaway-list li {
+  color: #bcc;
+  font-size: 0.93rem;
+  line-height: 1.7;
+  position: relative;
+  padding-left: 0.4rem;
+  margin-bottom: 0.35rem;
+}
+
+.ep-takeaway-list li::before {
+  content: "\2713";
+  position: absolute;
+  left: -1.2rem;
+  color: #22cc66;
+  font-weight: 700;
+}
+
+/* ─── Electric Potential: Common Mistakes ─── */
+.ep-mistake {
+  margin-top: 0.8rem;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 80, 80, 0.08);
+  border: 1px solid rgba(255, 80, 80, 0.3);
+  border-left: 4px solid #ff5050;
+  border-radius: 8px;
+  color: #ecc;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.ep-mistake strong {
+  color: #ff6666;
+}

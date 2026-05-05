@@ -1,0 +1,648 @@
+/* ============================================
+   Organic Nomenclature Trainer – Dark Theme
+   ============================================ */
+
+.nomenclature-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  color: #e0e0e0;
+}
+
+.nomenclature-page h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.3rem;
+  color: #fff;
+}
+
+.nomenclature-page .page-subtitle {
+  color: #999;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+/* ---- Tabs ---- */
+.nom-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid #333;
+  margin-bottom: 1.5rem;
+}
+
+.nom-tab-btn {
+  background: none;
+  border: none;
+  color: #999;
+  font-size: 0.95rem;
+  padding: 0.65rem 1.3rem;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.nom-tab-btn:hover {
+  color: #ccc;
+}
+
+.nom-tab-btn.active {
+  color: #6ec6ff;
+  border-bottom-color: #6ec6ff;
+}
+
+/* ---- Category filter chips ---- */
+.nom-category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.2rem;
+}
+
+.nom-chip {
+  background: #1e1e2e;
+  border: 1px solid #444;
+  color: #bbb;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.nom-chip:hover {
+  background: #2a2a3e;
+  color: #fff;
+}
+
+.nom-chip.active {
+  background: #2a4a6e;
+  border-color: #6ec6ff;
+  color: #6ec6ff;
+}
+
+/* ---- Difficulty chips ---- */
+.nom-difficulty-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.2rem;
+}
+
+.nom-diff-chip {
+  background: #1e1e2e;
+  border: 1px solid #444;
+  color: #bbb;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.nom-diff-chip:hover {
+  background: #2a2a3e;
+  color: #fff;
+}
+
+.nom-diff-chip.active {
+  background: #2e4a30;
+  border-color: #66bb6a;
+  color: #66bb6a;
+}
+
+/* ---- Search box ---- */
+.nom-search-box {
+  margin-bottom: 1.2rem;
+}
+
+.nom-search-box input {
+  width: 100%;
+  max-width: 480px;
+  padding: 0.55rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid #444;
+  background: #1a1a2a;
+  color: #e0e0e0;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.nom-search-box input:focus {
+  border-color: #6ec6ff;
+}
+
+/* ---- Reference grid ---- */
+.nom-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.nom-card {
+  background: #1a1a2e;
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 0.9rem;
+  transition: border-color 0.2s, transform 0.15s;
+}
+
+.nom-card:hover {
+  border-color: #555;
+  transform: translateY(-2px);
+}
+
+.nom-card-svg {
+  width: 100%;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: 6px;
+  margin-bottom: 0.7rem;
+  overflow: hidden;
+}
+
+.nom-card-svg svg {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.nom-card-svg img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.nom-card-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #fff;
+  margin-bottom: 0.2rem;
+}
+
+.nom-card-common {
+  font-size: 0.82rem;
+  color: #888;
+  margin-bottom: 0.15rem;
+}
+
+.nom-card-meta {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.nom-badge {
+  font-size: 0.72rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  background: #22223a;
+  color: #aaa;
+}
+
+.nom-badge.beginner { background: #1b3a1b; color: #66bb6a; }
+.nom-badge.intermediate { background: #3a351b; color: #ffa726; }
+.nom-badge.advanced { background: #3a1b1b; color: #ef5350; }
+.nom-badge.category-badge { background: #1b2a3a; color: #6ec6ff; }
+
+/* ---- Rules section ---- */
+.nom-rules-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.nom-rule-group {
+  background: #1a1a2e;
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 1.2rem;
+}
+
+.nom-rule-group h3 {
+  color: #6ec6ff;
+  font-size: 1.1rem;
+  margin: 0 0 0.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nom-rule-suffix {
+  font-size: 0.85rem;
+  color: #ffa726;
+  font-weight: normal;
+  margin-left: auto;
+}
+
+.nom-rule-group ol {
+  margin: 0.7rem 0 0 1.2rem;
+  padding: 0;
+  color: #ccc;
+  line-height: 1.7;
+  font-size: 0.9rem;
+}
+
+.nom-prefix-table {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+}
+
+.nom-prefix-cell {
+  background: #22223a;
+  padding: 0.35rem 0.6rem;
+  border-radius: 5px;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.nom-prefix-cell span {
+  color: #6ec6ff;
+  font-weight: 600;
+}
+
+/* ---- Priority table ---- */
+.nom-priority-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.2rem;
+  font-size: 0.88rem;
+}
+
+.nom-priority-table th {
+  background: #22223a;
+  color: #6ec6ff;
+  padding: 0.55rem 0.8rem;
+  text-align: left;
+  border-bottom: 1px solid #444;
+}
+
+.nom-priority-table td {
+  padding: 0.45rem 0.8rem;
+  border-bottom: 1px solid #2a2a3a;
+  color: #ccc;
+}
+
+.nom-priority-table tr:hover td {
+  background: #1e1e30;
+}
+
+.nom-priority-num {
+  color: #ffa726;
+  font-weight: 600;
+}
+
+/* ---- Practice / Quiz ---- */
+.nom-quiz-setup {
+  background: #1a1a2e;
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 1.3rem;
+  margin-bottom: 1.5rem;
+}
+
+.nom-quiz-setup h3 {
+  color: #fff;
+  margin: 0 0 0.8rem;
+  font-size: 1.05rem;
+}
+
+.nom-quiz-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  margin-bottom: 0.8rem;
+}
+
+.nom-quiz-field label {
+  display: block;
+  font-size: 0.8rem;
+  color: #999;
+  margin-bottom: 0.25rem;
+}
+
+.nom-quiz-field select,
+.nom-quiz-field input[type="number"] {
+  background: #1a1a2a;
+  border: 1px solid #444;
+  color: #e0e0e0;
+  padding: 0.45rem 0.7rem;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.nom-quiz-field select:focus,
+.nom-quiz-field input[type="number"]:focus {
+  border-color: #6ec6ff;
+}
+
+.nom-start-btn {
+  background: #2a6abb;
+  color: #fff;
+  border: none;
+  padding: 0.55rem 1.4rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.15s;
+}
+
+.nom-start-btn:hover {
+  background: #3a7acc;
+}
+
+/* Quiz question area */
+.nom-quiz-area {
+  background: #1a1a2e;
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 1.5rem;
+}
+
+.nom-quiz-progress {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  font-size: 0.88rem;
+  color: #999;
+}
+
+.nom-quiz-score {
+  color: #66bb6a;
+  font-weight: 600;
+}
+
+.nom-quiz-structure {
+  width: 100%;
+  max-width: 350px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: 8px;
+  margin: 0 auto 1rem;
+  overflow: hidden;
+}
+
+.nom-quiz-structure img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.nom-quiz-prompt {
+  text-align: center;
+  font-size: 1rem;
+  color: #ccc;
+  margin-bottom: 1rem;
+}
+
+.nom-quiz-prompt strong {
+  color: #6ec6ff;
+  font-size: 1.15rem;
+}
+
+/* Text input mode */
+.nom-answer-form {
+  display: flex;
+  gap: 0.6rem;
+  max-width: 450px;
+  margin: 0 auto 1rem;
+}
+
+.nom-answer-form input {
+  flex: 1;
+  padding: 0.55rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid #444;
+  background: #1a1a2a;
+  color: #e0e0e0;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.nom-answer-form input:focus {
+  border-color: #6ec6ff;
+}
+
+.nom-submit-btn {
+  background: #2a6abb;
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+
+.nom-submit-btn:hover {
+  background: #3a7acc;
+}
+
+/* Multiple choice options */
+.nom-options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  max-width: 650px;
+  margin: 0 auto 1rem;
+}
+
+.nom-option-card {
+  background: #1e1e35;
+  border: 2px solid #444;
+  border-radius: 8px;
+  padding: 0.5rem;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.15s;
+  text-align: center;
+}
+
+.nom-option-card:hover {
+  border-color: #6ec6ff;
+  background: #22224a;
+}
+
+.nom-option-card.selected {
+  border-color: #6ec6ff;
+  background: #22224a;
+}
+
+.nom-option-card.correct {
+  border-color: #66bb6a;
+  background: #1b3a1b;
+}
+
+.nom-option-card.wrong {
+  border-color: #ef5350;
+  background: #3a1b1b;
+}
+
+.nom-option-card.disabled {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.nom-option-svg {
+  width: 100%;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: 5px;
+  overflow: hidden;
+  margin-bottom: 0.3rem;
+}
+
+.nom-option-svg img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Feedback */
+.nom-feedback {
+  text-align: center;
+  margin-bottom: 1rem;
+  padding: 0.8rem;
+  border-radius: 8px;
+  font-size: 0.92rem;
+}
+
+.nom-feedback.correct {
+  background: #1b3a1b;
+  border: 1px solid #2e7d32;
+  color: #a5d6a7;
+}
+
+.nom-feedback.wrong {
+  background: #3a1b1b;
+  border: 1px solid #c62828;
+  color: #ef9a9a;
+}
+
+.nom-feedback .correct-answer {
+  display: block;
+  margin-top: 0.3rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.nom-next-btn {
+  display: block;
+  margin: 0 auto;
+  background: #555;
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.15s;
+}
+
+.nom-next-btn:hover {
+  background: #666;
+}
+
+/* Quiz complete */
+.nom-quiz-complete {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.nom-quiz-complete h2 {
+  color: #fff;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.nom-final-score {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #6ec6ff;
+  margin: 0.5rem 0;
+}
+
+.nom-final-message {
+  color: #aaa;
+  font-size: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+/* ---- Mode toggle ---- */
+.nom-mode-toggle {
+  display: flex;
+  gap: 0;
+  margin-bottom: 1rem;
+  border: 1px solid #444;
+  border-radius: 6px;
+  overflow: hidden;
+  width: fit-content;
+}
+
+.nom-mode-btn {
+  background: #1e1e2e;
+  color: #999;
+  border: none;
+  padding: 0.4rem 1rem;
+  cursor: pointer;
+  font-size: 0.82rem;
+  transition: background 0.15s, color 0.15s;
+}
+
+.nom-mode-btn:not(:last-child) {
+  border-right: 1px solid #444;
+}
+
+.nom-mode-btn.active {
+  background: #2a4a6e;
+  color: #6ec6ff;
+}
+
+/* ---- Empty state ---- */
+.nom-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+/* ---- Loading ---- */
+.nom-loading {
+  text-align: center;
+  padding: 2rem;
+  color: #888;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 700px) {
+  .nom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nom-options-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nom-tabs {
+    overflow-x: auto;
+  }
+
+  .nom-quiz-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

@@ -1,0 +1,74 @@
+/* ═══ Oscillations Page ═══════════════════════════════════════════════ */
+.oscillations-page { max-width: 1100px; margin: 0 auto; padding: 20px; }
+.oscillations-title {
+  font-size: 1.5rem; font-weight: 800;
+  background: linear-gradient(135deg, #22cc88, #00b4d8);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; margin: 0 0 4px;
+}
+.oscillations-subtitle { color: #888; font-size: 0.9rem; margin: 0 0 16px; }
+
+/* ─── Tabs ─── */
+.oscillations-tabs { display: flex; gap: 4px; margin-bottom: 20px; flex-wrap: wrap; }
+.oscillations-tabs button {
+  background: #101024; border: 1px solid #1c1c38; color: #888;
+  padding: 8px 16px; border-radius: 6px; font-size: 0.82rem;
+  font-weight: 600; cursor: pointer; transition: all 0.12s; font-family: inherit;
+}
+.oscillations-tabs button:hover { color: #ccc; border-color: #333; }
+.oscillations-tabs button.active { color: #22cc88; border-color: #22cc88; background: #0a0a20; }
+
+/* ═══ Cards ═══════════════════════════════════════════════════════════ */
+.oscillations-card {
+  background: linear-gradient(135deg, rgba(18,18,42,0.95), rgba(14,14,34,0.95));
+  border: 1px solid #1e1e3a; border-radius: 12px; padding: 16px;
+  backdrop-filter: blur(12px); margin-bottom: 12px;
+}
+.oscillations-card h3 { color: #22cc88; margin: 0 0 12px; font-size: 1rem; font-weight: 700; }
+
+/* ═══ SVG Containers ═════════════════════════════════════════════════ */
+.oscillations-svg-box {
+  background: #080814; border-radius: 8px; border: 1px solid #1a1a30;
+  padding: 8px; overflow-x: auto; margin-top: 8px;
+}
+
+/* ═══ Controls ════════════════════════════════════════════════════════ */
+.oscillations-controls {
+  display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 12px; align-items: center;
+}
+.oscillations-controls label {
+  color: #aaa; font-size: 0.82rem; display: flex; flex-direction: column; gap: 2px;
+}
+.oscillations-controls input[type="range"] { display: block; accent-color: #22cc88; }
+.oscillations-controls select {
+  background: #080814; border: 1px solid #222244; border-radius: 4px;
+  color: #e0e0e0; padding: 4px 6px; font-size: 0.82rem; font-family: inherit;
+}
+
+.oscillations-btn {
+  background: #101024; border: 1px solid #1c1c38; color: #22cc88;
+  padding: 6px 14px; border-radius: 6px; font-size: 0.8rem;
+  font-weight: 600; cursor: pointer; transition: all 0.12s; font-family: inherit;
+}
+.oscillations-btn:hover { border-color: #22cc88; background: #0a0a20; }
+
+.oscillations-formula {
+  display: inline-block; background: #0a0a1a; border: 1px solid #1e1e3a;
+  border-radius: 6px; padding: 4px 12px; font-size: 0.85rem; color: #22cc88;
+  font-family: monospace; margin-bottom: 10px;
+}
+
+.oscillations-readout {
+  display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; font-size: 0.8rem;
+}
+.oscillations-readout span { color: #aaa; }
+.oscillations-readout strong { color: #e0e0e0; font-weight: 600; }
+
+/* ═══ Responsive ═════════════════════════════════════════════════════ */
+@media (max-width: 600px) {
+  .oscillations-page { padding: 12px; }
+  .oscillations-tabs { gap: 2px; }
+  .oscillations-tabs button { padding: 6px 10px; font-size: 0.75rem; }
+  .oscillations-card { padding: 12px; }
+  .oscillations-controls { gap: 8px; }
+}

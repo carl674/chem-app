@@ -1,0 +1,206 @@
+/* ===== Physics Tools - Sidebar Layout ===== */
+.phys-tools-page {
+  display: flex;
+  gap: 16px;
+  min-height: calc(100vh - 100px);
+}
+
+.phys-tools-sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: #101024;
+  border: 1px solid #1c1c38;
+  border-radius: 10px;
+  padding: 8px;
+  overflow-y: auto;
+  max-height: calc(100vh - 100px);
+  position: sticky;
+  top: 70px;
+}
+
+.phys-tools-group { margin-bottom: 4px; }
+.phys-tools-group.has-active > .phys-tools-group-header { color: #00d4ff; }
+
+.phys-tools-group-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  background: none;
+  border: none;
+  color: #999;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.12s;
+  text-align: left;
+}
+.phys-tools-group-header:hover { background: #141434; color: #ccc; }
+.phys-tools-group-header.expanded { color: #ddd; }
+
+.phys-tools-group-icon { font-size: 1rem; width: 20px; text-align: center; }
+.phys-tools-group-label { flex: 1; }
+.phys-tools-group-arrow { font-size: 0.6rem; color: #555; }
+
+.phys-tools-group-items {
+  padding: 2px 0 4px 12px;
+  animation: physToolsFadeIn 0.15s ease;
+}
+
+@keyframes physToolsFadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.phys-tools-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  background: none;
+  border: none;
+  color: #888;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.1s;
+  text-align: left;
+  border-left: 2px solid transparent;
+}
+.phys-tools-item:hover { background: #141434; color: #ccc; }
+.phys-tools-item.active {
+  color: #00d4ff;
+  background: #0a1428;
+  border-left-color: #00d4ff;
+  font-weight: 600;
+}
+.phys-tools-item-icon { font-size: 0.85rem; width: 18px; text-align: center; }
+
+.phys-tools-content { flex: 1; min-width: 0; }
+
+/* ===== Calculator Cards ===== */
+.phys-calc { max-width: 900px; }
+
+.phys-calc h2 {
+  color: #00d4ff;
+  font-size: 1.5rem;
+  margin-bottom: 4px;
+}
+
+.phys-calc-sub {
+  color: #667;
+  font-size: 0.85rem;
+  margin-bottom: 20px;
+}
+
+.phys-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+.phys-calc-card {
+  background: #101024;
+  border: 1px solid #1c1c38;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.phys-calc-card h3 {
+  color: #00d4ff;
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.phys-calc-formula {
+  font-family: monospace;
+  font-size: 1.05rem;
+  color: #889;
+  text-align: center;
+  padding: 8px;
+  background: #080814;
+  border-radius: 6px;
+  margin-bottom: 14px;
+}
+
+.phys-calc-hint {
+  font-size: 0.75rem;
+  color: #556;
+  font-style: italic;
+  margin-bottom: 10px;
+}
+
+.phys-calc-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-end;
+  margin-bottom: 12px;
+}
+
+.phys-calc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.phys-calc-field label {
+  font-size: 0.72rem;
+  color: #667;
+}
+
+.phys-calc-field input,
+.phys-calc-field select {
+  background: #080814;
+  border: 1px solid #222244;
+  border-radius: 4px;
+  color: #e0e0e0;
+  padding: 6px 8px;
+  font-size: 0.9rem;
+  outline: none;
+  width: 90px;
+}
+
+.phys-calc-field input:focus,
+.phys-calc-field select:focus { border-color: #00d4ff; }
+.phys-calc-field input::placeholder { color: #00d4ff55; font-weight: 700; }
+
+.phys-calc-btn {
+  background: #00d4ff;
+  color: #060610;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 20px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.15s;
+  align-self: flex-start;
+}
+.phys-calc-btn:hover { background: #33e0ff; }
+
+.phys-calc-result {
+  margin-top: 12px;
+  padding: 10px;
+  background: #0a1a10;
+  border: 1px solid #1a3a1a;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  color: #ccc;
+}
+.phys-calc-result strong { color: #00d4ff; }
+
+.phys-calc-error {
+  margin-top: 8px;
+  color: #ff6b6b;
+  font-size: 0.82rem;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .phys-tools-page { flex-direction: column; }
+  .phys-tools-sidebar { width: 100%; max-height: none; position: static; }
+}

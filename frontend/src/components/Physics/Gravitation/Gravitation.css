@@ -1,0 +1,402 @@
+/* ═══ Gravitation Page ═══════════════════════════════════════════════════ */
+
+.grav-page { max-width: 1200px; margin: 0 auto; padding: 32px 20px 48px; }
+
+.grav-title {
+  font-size: 2rem; font-weight: 800;
+  background: linear-gradient(135deg, #ffcc00, #ff8844);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; margin: 0 0 4px;
+}
+.grav-subtitle { color: #888; font-size: 0.95rem; margin: 0 0 24px; }
+
+/* ─── Tabs ─── */
+.grav-tabs { display: flex; gap: 4px; margin-bottom: 24px; border-bottom: 1px solid #1e1e3a; flex-wrap: wrap; }
+.grav-tab {
+  background: none; border: none; color: #888; padding: 10px 18px;
+  font-size: 0.88rem; font-weight: 600; cursor: pointer;
+  border-bottom: 2px solid transparent; transition: all 0.2s; font-family: inherit;
+}
+.grav-tab:hover { color: #ccc; }
+.grav-tab.active { color: #ffcc00; border-bottom-color: #ffcc00; }
+
+/* ═══ Shared Components ═══════════════════════════════════════════════ */
+
+.grav-formula {
+  display: inline-block; background: #0a0a1a; border: 1px solid #1e1e3a;
+  border-radius: 6px; padding: 6px 14px; font-size: 0.85rem; color: #ffcc00; margin-bottom: 12px;
+}
+
+.grav-calc-card {
+  background: linear-gradient(135deg, rgba(18,18,42,0.95), rgba(14,14,34,0.95));
+  border: 1px solid #1e1e3a; border-radius: 14px; padding: 24px;
+  backdrop-filter: blur(12px); margin-bottom: 16px;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.grav-calc-card:hover { border-color: #ffcc0033; box-shadow: 0 4px 24px rgba(255,204,0,0.06); }
+.grav-calc-card h3, .grav-calc-card h4 { color: #e0e0e0; margin: 0 0 10px; font-size: 1.05rem; }
+
+.grav-calc-fields {
+  display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 12px;
+}
+.grav-calc-fields label {
+  display: flex; flex-direction: column; font-size: 0.8rem; color: #aaa; gap: 4px;
+}
+.grav-calc-fields input, .grav-select {
+  background: #0a0a1a; border: 1px solid #2a2a4a; border-radius: 6px;
+  color: #e0e0e0; padding: 8px 12px; font-size: 0.9rem; width: 160px; font-family: inherit;
+}
+.grav-calc-fields input:focus, .grav-select:focus { outline: none; border-color: #ffcc00; }
+.grav-select { cursor: pointer; appearance: auto; }
+
+.grav-calc-result { color: #e0e0e0; font-size: 0.95rem; margin-top: 4px; }
+.grav-calc-result strong { color: #ffcc00; }
+.grav-calc-sub { color: #888; font-size: 0.8rem; margin-left: 8px; }
+.grav-calc-result-group { display: flex; flex-direction: column; gap: 6px; }
+
+.grav-svg-wrap {
+  background: #0a0a1a; border: 1px solid #1e1e3a; border-radius: 12px;
+  padding: 16px; overflow-x: auto; margin-top: 12px;
+}
+
+.grav-section-title { color: #e0e0e0; font-size: 1.1rem; margin: 28px 0 12px; }
+
+/* ─── Presets ─── */
+.grav-presets { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+.grav-preset-label { color: #888; font-size: 0.8rem; }
+.grav-presets button {
+  background: #1a1a3a; border: 1px solid #2a2a4a; border-radius: 6px;
+  color: #ccc; padding: 5px 12px; font-size: 0.78rem; cursor: pointer;
+  transition: all 0.2s; font-family: inherit;
+}
+.grav-presets button:hover { border-color: #ffcc00; color: #ffcc00; }
+
+/* ═══ Force SVG ═══════════════════════════════════════════════════════ */
+.grav-force-svg { width: 100%; max-width: 400px; height: auto; display: block; margin: 0 auto; }
+
+/* ═══ Weight Comparison ══════════════════════════════════════════════ */
+.grav-weight-comparison { display: flex; flex-direction: column; gap: 6px; margin-top: 16px; }
+.grav-weight-row {
+  display: flex; align-items: center; gap: 10px; padding: 4px 8px; border-radius: 6px;
+  transition: background 0.2s;
+}
+.grav-weight-row.selected { background: #1a1a3a; }
+.grav-weight-name { width: 80px; font-size: 0.8rem; color: #ccc; flex-shrink: 0; }
+.grav-weight-bar-track {
+  flex: 1; height: 8px; background: #1a1a2a; border-radius: 4px; overflow: hidden;
+}
+.grav-weight-bar {
+  height: 100%; background: linear-gradient(90deg, #ffcc00, #ff8844);
+  border-radius: 4px; transition: width 0.4s;
+}
+.grav-weight-val { width: 70px; text-align: right; font-size: 0.78rem; color: #ffcc00; font-family: monospace; }
+
+/* ═══ Planet Data Table ══════════════════════════════════════════════ */
+.grav-planet-tab { }
+
+.grav-search-row { margin-bottom: 16px; }
+.grav-search-input {
+  background: #0a0a1a; border: 1px solid #2a2a4a; border-radius: 8px;
+  color: #e0e0e0; padding: 10px 16px; font-size: 0.9rem; width: 100%; max-width: 300px;
+  font-family: inherit;
+}
+.grav-search-input:focus { outline: none; border-color: #ffcc00; }
+.grav-search-input::placeholder { color: #555; }
+
+.grav-table-wrap { overflow-x: auto; margin-bottom: 24px; }
+.grav-table {
+  width: 100%; border-collapse: collapse; font-size: 0.82rem;
+}
+.grav-table th {
+  background: #0e0e24; color: #aaa; padding: 10px 12px; text-align: left;
+  cursor: pointer; user-select: none; white-space: nowrap; border-bottom: 2px solid #1e1e3a;
+  font-weight: 600; transition: color 0.2s;
+}
+.grav-table th:hover { color: #ffcc00; }
+.grav-table td {
+  padding: 8px 12px; border-bottom: 1px solid #1a1a2a; color: #ccc; white-space: nowrap;
+}
+.grav-table-row { cursor: pointer; transition: background 0.2s; }
+.grav-table-row:hover { background: #12122a; }
+.grav-table-row.expanded { background: #1a1a3a; }
+
+.grav-table-name { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.grav-body-dot {
+  width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0;
+}
+.grav-body-sun { background: #ffcc00; }
+.grav-body-mercury { background: #b0a090; }
+.grav-body-venus { background: #e8c56d; }
+.grav-body-earth { background: #4488cc; }
+.grav-body-moon { background: #aaaaaa; }
+.grav-body-mars { background: #cc5533; }
+.grav-body-jupiter { background: #d4a56a; }
+.grav-body-saturn { background: #e8d08a; }
+.grav-body-uranus { background: #66cccc; }
+.grav-body-neptune { background: #4466dd; }
+.grav-body-pluto { background: #ccbbaa; }
+
+.grav-badge {
+  font-size: 0.65rem; padding: 1px 6px; border-radius: 4px; margin-left: 6px; font-weight: 700;
+}
+.grav-badge.star { background: #ffcc0022; color: #ffcc00; }
+.grav-badge.moon { background: #aaaaaa22; color: #aaaaaa; }
+.grav-badge.dwarf { background: #ccbbaa22; color: #ccbbaa; }
+
+/* Detail row */
+.grav-detail-row td { padding: 0; background: #0e0e24; }
+.grav-detail-card { padding: 16px 20px; }
+.grav-detail-card h4 { color: #ffcc00; margin: 0 0 12px; font-size: 1rem; }
+.grav-detail-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px;
+}
+.grav-detail-grid > div { display: flex; flex-direction: column; gap: 2px; }
+.grav-detail-label { font-size: 0.72rem; color: #888; text-transform: uppercase; letter-spacing: 0.04em; }
+.grav-detail-grid span:last-child { color: #ccc; font-size: 0.88rem; }
+
+/* Size comparison */
+.grav-size-svg { width: 100%; max-width: 700px; height: auto; display: block; margin: 0 auto; }
+
+/* ═══ Orbital Mechanics ══════════════════════════════════════════════ */
+.grav-orbital-tab { }
+
+.grav-kepler-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.grav-kepler-card {
+  background: linear-gradient(135deg, rgba(18,18,42,0.95), rgba(14,14,34,0.95));
+  border: 1px solid #1e1e3a; border-radius: 14px; padding: 20px;
+  transition: border-color 0.25s;
+}
+.grav-kepler-card:hover { border-color: #ffcc0033; }
+.grav-kepler-card h4 { color: #e0e0e0; margin: 0 0 8px; font-size: 0.95rem; }
+.grav-kepler-text { color: #aaa; font-size: 0.82rem; line-height: 1.6; margin: 0 0 10px; }
+.grav-kepler-svg-wrap { margin-top: 8px; }
+.grav-kepler-svg { width: 100%; height: auto; display: block; }
+
+.grav-orbital-calcs {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px;
+}
+
+.grav-geo-card { grid-column: 1 / -1; }
+.grav-geo-result {
+  display: flex; gap: 24px; flex-wrap: wrap; margin-top: 12px;
+}
+.grav-geo-result > div { display: flex; flex-direction: column; gap: 2px; }
+.grav-geo-result strong { color: #ffcc00; font-size: 1.05rem; }
+.grav-geo-svg { width: 100%; max-width: 260px; height: auto; display: block; margin: 0 auto; }
+
+/* ═══ Responsive ══════════════════════════════════════════════════════ */
+@media (max-width: 700px) {
+  .grav-page { padding: 20px 12px 36px; }
+  .grav-title { font-size: 1.5rem; }
+  .grav-calc-fields { flex-direction: column; }
+  .grav-calc-fields input, .grav-select { width: 100%; }
+  .grav-kepler-grid { grid-template-columns: 1fr; }
+  .grav-orbital-calcs { grid-template-columns: 1fr; }
+  .grav-geo-result { flex-direction: column; gap: 12px; }
+  .grav-weight-name { width: 60px; font-size: 0.72rem; }
+  .grav-detail-grid { grid-template-columns: 1fr; }
+}
+
+/* ═══ Gravitational Fields Learn Module ══════════════════════════════════ */
+
+.gfl-page { display: flex; flex-direction: column; gap: 8px; }
+
+.gfl-section { margin-bottom: 8px; }
+
+.gfl-section-title {
+  font-size: 1.2rem; font-weight: 700; color: #ffcc00;
+  margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid #1e1e3a;
+}
+
+.gfl-card {
+  background: linear-gradient(135deg, rgba(18,18,42,0.95), rgba(14,14,34,0.95));
+  border: 1px solid #1e1e3a; border-radius: 14px; padding: 24px;
+  backdrop-filter: blur(12px); transition: border-color 0.25s, box-shadow 0.25s;
+}
+.gfl-card:hover { border-color: #ffcc0022; box-shadow: 0 4px 20px rgba(255,204,0,0.04); }
+
+.gfl-text { color: #bbb; font-size: 0.88rem; line-height: 1.7; margin: 0 0 12px; }
+
+.gfl-svg-wrap {
+  background: #0a0a1a; border: 1px solid #1e1e3a; border-radius: 12px;
+  padding: 16px; overflow-x: auto; margin-top: 12px;
+}
+.gfl-svg { width: 100%; max-width: 500px; height: auto; display: block; margin: 0 auto; }
+
+.gfl-key-point {
+  background: rgba(255,204,0,0.06); border: 1px solid rgba(255,204,0,0.15);
+  border-radius: 10px; padding: 14px 18px; margin-top: 14px;
+  color: #ccc; font-size: 0.85rem; line-height: 1.6;
+}
+.gfl-key-point strong { color: #ffcc00; }
+
+/* ─── Derivation ─── */
+.gfl-derivation { margin-bottom: 20px; }
+.gfl-derivation h4 { color: #e0e0e0; margin: 0 0 8px; font-size: 0.95rem; }
+
+/* ─── Interactive sliders ─── */
+.gfl-interactive { margin-top: 20px; }
+.gfl-interactive h4 { color: #e0e0e0; margin: 0 0 12px; font-size: 0.95rem; }
+
+.gfl-slider-group { display: flex; flex-direction: column; gap: 14px; }
+.gfl-slider-group label {
+  display: flex; flex-direction: column; gap: 4px;
+  color: #ccc; font-size: 0.85rem;
+}
+.gfl-slider {
+  -webkit-appearance: none; appearance: none; width: 100%; max-width: 400px;
+  height: 6px; background: #1a1a3a; border-radius: 3px; outline: none;
+}
+.gfl-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 18px; height: 18px;
+  background: #ffcc00; border-radius: 50%; cursor: pointer;
+  border: 2px solid #0a0a1a;
+}
+.gfl-slider::-moz-range-thumb {
+  width: 18px; height: 18px; background: #ffcc00; border-radius: 50%;
+  cursor: pointer; border: 2px solid #0a0a1a;
+}
+.gfl-slider-range { font-size: 0.72rem; color: #666; }
+
+/* ─── Rules list ─── */
+.gfl-rules-list {
+  color: #bbb; font-size: 0.85rem; line-height: 1.8;
+  padding-left: 20px; margin: 8px 0 16px;
+}
+.gfl-rules-list li { margin-bottom: 4px; }
+
+/* ─── Toggle buttons ─── */
+.gfl-toggle-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.gfl-toggle-btn {
+  background: #1a1a3a; border: 1px solid #2a2a4a; border-radius: 8px;
+  color: #aaa; padding: 8px 16px; font-size: 0.82rem; cursor: pointer;
+  transition: all 0.2s; font-family: inherit;
+}
+.gfl-toggle-btn:hover { border-color: #ffcc0066; color: #ddd; }
+.gfl-toggle-btn.active { border-color: #ffcc00; color: #ffcc00; background: rgba(255,204,0,0.08); }
+
+/* ─── Step by step ─── */
+.gfl-step-by-step { margin: 16px 0; }
+.gfl-step-by-step h4 { color: #e0e0e0; margin: 0 0 14px; font-size: 0.95rem; }
+
+.gfl-step {
+  display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px;
+  padding: 10px 14px; background: rgba(10,10,26,0.5); border-radius: 10px;
+  border: 1px solid #1a1a3a;
+}
+.gfl-step p { color: #bbb; font-size: 0.85rem; line-height: 1.5; margin: 0 0 6px; }
+.gfl-step code { margin-top: 4px; }
+
+.gfl-step-num {
+  display: flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; min-width: 28px;
+  background: #1a1a3a; border: 1px solid #2a2a4a; border-radius: 50%;
+  color: #ffcc00; font-size: 0.8rem; font-weight: 700; flex-shrink: 0;
+}
+.gfl-step-final { background: rgba(255,204,0,0.15); border-color: #ffcc00; }
+
+.gfl-formula-highlight {
+  background: rgba(255,204,0,0.1) !important; border-color: #ffcc00 !important;
+  font-size: 1rem !important; padding: 8px 18px !important;
+}
+
+/* ─── Formula comparison ─── */
+.gfl-formula-compare { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.gfl-formula-box {
+  display: flex; flex-direction: column; gap: 6px; align-items: flex-start;
+}
+.gfl-formula-label { font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* ─── Comparison results ─── */
+.gfl-compare-results {
+  display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px;
+}
+.gfl-compare-item {
+  display: flex; flex-direction: column; gap: 3px;
+  background: #0a0a1a; border: 1px solid #1e1e3a; border-radius: 10px;
+  padding: 12px 16px; min-width: 140px;
+}
+.gfl-compare-item strong { color: #ffcc00; font-size: 0.9rem; }
+.gfl-compare-label { font-size: 0.72rem; color: #888; text-transform: uppercase; letter-spacing: 0.04em; }
+.gfl-error-high { border-color: #ff4444 !important; }
+.gfl-error-high strong { color: #ff6644 !important; }
+
+/* ─── Escape velocity examples ─── */
+.gfl-escape-examples { margin-top: 20px; }
+.gfl-escape-examples h4 { color: #e0e0e0; margin: 0 0 10px; font-size: 0.95rem; }
+.gfl-escape-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px;
+}
+.gfl-escape-item {
+  display: flex; flex-direction: column; gap: 3px;
+  background: #0a0a1a; border: 1px solid #1e1e3a; border-radius: 8px;
+  padding: 10px 14px;
+}
+.gfl-escape-name { font-size: 0.78rem; color: #888; }
+.gfl-escape-item strong { color: #ffcc00; font-size: 0.95rem; }
+
+/* ─── Practice problems ─── */
+.gfl-problem-card { margin-bottom: 12px; }
+.gfl-problem-header { margin-bottom: 8px; }
+.gfl-problem-num {
+  font-size: 0.78rem; font-weight: 700; color: #ffcc00;
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+.gfl-problem-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+
+.gfl-hint-btn, .gfl-answer-btn {
+  background: #1a1a3a; border: 1px solid #2a2a4a; border-radius: 6px;
+  color: #aaa; padding: 6px 14px; font-size: 0.78rem; cursor: pointer;
+  transition: all 0.2s; font-family: inherit;
+}
+.gfl-hint-btn:hover { border-color: #00d4ff; color: #00d4ff; }
+.gfl-answer-btn:hover { border-color: #44cc44; color: #44cc44; }
+
+.gfl-hint-box {
+  margin-top: 10px; padding: 12px 16px; background: rgba(0,212,255,0.06);
+  border: 1px solid rgba(0,212,255,0.15); border-radius: 8px;
+  color: #bbb; font-size: 0.85rem; line-height: 1.5;
+}
+.gfl-hint-box strong { color: #00d4ff; }
+
+.gfl-answer-box {
+  margin-top: 10px; padding: 12px 16px; background: rgba(68,204,68,0.06);
+  border: 1px solid rgba(68,204,68,0.15); border-radius: 8px;
+  color: #bbb; font-size: 0.85rem; line-height: 1.5;
+}
+.gfl-answer-box strong { color: #44cc44; }
+
+/* ─── GFL Responsive ─── */
+/* ─── Key Takeaways ─── */
+.gfl-takeaway {
+  background: rgba(68,204,68,0.06); border: 1px solid rgba(68,204,68,0.2);
+  border-radius: 10px; padding: 14px 18px; margin-top: 14px;
+  color: #ccc; font-size: 0.85rem; line-height: 1.6;
+}
+.gfl-takeaway strong { color: #44cc44; display: block; margin-bottom: 6px; }
+.gfl-takeaway ul { margin: 0; padding-left: 18px; }
+.gfl-takeaway li { margin-bottom: 4px; }
+
+/* ─── Common Mistakes ─── */
+.gfl-mistake {
+  background: rgba(255,68,68,0.06); border: 1px solid rgba(255,68,68,0.2);
+  border-radius: 10px; padding: 14px 18px; margin-top: 14px;
+  color: #ccc; font-size: 0.85rem; line-height: 1.6;
+}
+.gfl-mistake strong { color: #ff6644; }
+
+/* ─── Solution steps (pre-formatted) ─── */
+.gfl-solution-steps {
+  white-space: pre-wrap; font-family: inherit; font-size: 0.85rem;
+  color: #bbb; line-height: 1.7; margin: 4px 0 0;
+}
+
+@media (max-width: 700px) {
+  .gfl-section-title { font-size: 1rem; }
+  .gfl-card { padding: 16px; }
+  .gfl-step { flex-direction: column; gap: 8px; }
+  .gfl-compare-results { flex-direction: column; }
+  .gfl-formula-compare { flex-direction: column; }
+  .gfl-escape-grid { grid-template-columns: 1fr 1fr; }
+  .gfl-toggle-row { flex-direction: column; }
+}

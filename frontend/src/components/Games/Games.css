@@ -1,0 +1,1046 @@
+/* ── Games Page ── */
+.games-page {
+  padding: 20px 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.games-page h1 {
+  text-align: center;
+  font-size: 1.6rem;
+  color: #00d4ff;
+  margin-bottom: 4px;
+}
+
+.games-page .games-subtitle {
+  text-align: center;
+  color: #778;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+.games-tabs {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.games-tabs button {
+  padding: 8px 20px;
+  border: 1px solid #333;
+  background: #1a1a3a;
+  color: #aaa;
+  border-radius: 6px 6px 0 0;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.15s;
+}
+
+.games-tabs button:hover {
+  color: #fff;
+  border-color: #555;
+}
+
+.games-tabs button.active {
+  background: #00d4ff22;
+  border-color: #00d4ff;
+  color: #00d4ff;
+  font-weight: 600;
+}
+
+/* ── Periodic Table Quiz ── */
+.ptq-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Setup screen */
+.ptq-setup {
+  text-align: center;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.ptq-setup h2 {
+  font-size: 1.5rem;
+  color: #00d4ff;
+  margin-bottom: 8px;
+}
+
+.ptq-setup .ptq-desc {
+  color: #888;
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+  line-height: 1.4;
+}
+
+.ptq-mode-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.ptq-mode-card {
+  padding: 16px;
+  border: 1px solid #2a2a4a;
+  border-radius: 8px;
+  background: #15152d;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s;
+}
+
+.ptq-mode-card:hover {
+  border-color: #555;
+  background: #1a1a3e;
+}
+
+.ptq-mode-card.selected {
+  border-color: #00d4ff;
+  background: #00d4ff11;
+}
+
+.ptq-mode-card h3 {
+  font-size: 1rem;
+  color: #e0e0e0;
+  margin-bottom: 4px;
+}
+
+.ptq-mode-card p {
+  font-size: 0.8rem;
+  color: #888;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.ptq-start-btn {
+  padding: 10px 32px;
+  border: none;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #00d4ff, #4466ff);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.ptq-start-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0, 212, 255, 0.3);
+}
+
+.ptq-start-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* HUD (top bar during gameplay) */
+.ptq-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  background: #15152d;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ptq-lives {
+  font-size: 1.2rem;
+  display: flex;
+  gap: 4px;
+}
+
+.ptq-lives .heart {
+  transition: all 0.2s;
+}
+
+.ptq-lives .heart.lost {
+  opacity: 0.2;
+  filter: grayscale(1);
+}
+
+.ptq-score {
+  font-size: 0.9rem;
+  color: #00d4ff;
+  font-weight: 600;
+}
+
+.ptq-timer {
+  font-size: 0.9rem;
+  color: #aaa;
+  font-family: monospace;
+}
+
+.ptq-progress {
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.ptq-streak {
+  font-size: 0.85rem;
+  color: #ffaa00;
+  font-weight: 700;
+  animation: streakPulse 0.4s ease;
+}
+
+@keyframes streakPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* Prompt */
+.ptq-prompt {
+  text-align: center;
+  margin-bottom: 12px;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.ptq-prompt-text {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.ptq-prompt-hint {
+  font-size: 0.8rem;
+  color: #666;
+  margin-top: 2px;
+}
+
+/* Category sprint timer */
+.ptq-category-timer {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.ptq-category-timer-bar {
+  height: 6px;
+  background: #1a1a3a;
+  border-radius: 3px;
+  max-width: 600px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.ptq-category-timer-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.1s linear;
+}
+
+.ptq-category-count {
+  font-size: 0.8rem;
+  color: #888;
+  margin-top: 4px;
+}
+
+/* Mini periodic table grid */
+.ptq-grid-wrapper {
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.ptq-grid {
+  display: grid;
+  grid-template-columns: repeat(18, 35px);
+  gap: 1px;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.ptq-cell {
+  width: 35px;
+  height: 35px;
+  border: 1px solid #2a2a4a;
+  border-radius: 3px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.12s ease;
+  position: relative;
+  font-size: 0.65rem;
+  user-select: none;
+}
+
+.ptq-cell:hover {
+  transform: scale(1.15);
+  z-index: 10;
+  border-color: #00d4ff;
+  box-shadow: 0 0 8px rgba(0, 212, 255, 0.3);
+}
+
+.ptq-cell .ptq-cell-number {
+  font-size: 0.4rem;
+  color: rgba(255, 255, 255, 0.4);
+  position: absolute;
+  top: 1px;
+  left: 2px;
+}
+
+.ptq-cell .ptq-cell-symbol {
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #e0e0e0;
+}
+
+.ptq-cell-spacer {
+  width: 35px;
+  height: 35px;
+  visibility: hidden;
+}
+
+/* Category colors for quiz cells */
+.ptq-cat-alkali-metal { background: #6b2035; }
+.ptq-cat-alkaline-earth-metal { background: #6b4520; }
+.ptq-cat-transition-metal { background: #2a4a6b; }
+.ptq-cat-post-transition-metal { background: #2a5a5a; }
+.ptq-cat-metalloid { background: #2a6b3a; }
+.ptq-cat-nonmetal { background: #4a6b2a; }
+.ptq-cat-halogen { background: #6b6b20; }
+.ptq-cat-noble-gas { background: #4a2a6b; }
+.ptq-cat-lanthanide { background: #5a3a5a; }
+.ptq-cat-actinide { background: #3a3a6b; }
+.ptq-cat-unknown { background: #3a3a3a; }
+
+/* Blank mode: hide symbol */
+.ptq-cell.blank-mode .ptq-cell-symbol,
+.ptq-cell.blank-mode .ptq-cell-number {
+  visibility: hidden;
+}
+
+/* Flash animations */
+.ptq-cell.flash-correct {
+  animation: flashCorrect 0.6s ease;
+  border-color: #00ff88 !important;
+  box-shadow: 0 0 16px rgba(0, 255, 136, 0.5) !important;
+  z-index: 15;
+}
+
+@keyframes flashCorrect {
+  0% { background-color: rgba(0, 255, 136, 0.6); }
+  100% { background-color: transparent; }
+}
+
+.ptq-cell.flash-wrong {
+  animation: flashWrong 0.6s ease;
+  border-color: #ff4444 !important;
+  box-shadow: 0 0 16px rgba(255, 68, 68, 0.5) !important;
+  z-index: 15;
+}
+
+@keyframes flashWrong {
+  0% { transform: translateX(-4px); }
+  20% { transform: translateX(4px); }
+  40% { transform: translateX(-3px); }
+  60% { transform: translateX(3px); }
+  80% { transform: translateX(-1px); }
+  100% { transform: translateX(0); }
+}
+
+.ptq-cell.flash-reveal {
+  border-color: #00ff88 !important;
+  box-shadow: 0 0 16px rgba(0, 255, 136, 0.5) !important;
+  z-index: 15;
+}
+
+/* Category sprint selected cells */
+.ptq-cell.sprint-selected {
+  outline: 2px solid #00d4ff;
+  outline-offset: -2px;
+}
+
+.ptq-cell.sprint-correct {
+  outline: 2px solid #00ff88;
+  outline-offset: -2px;
+  box-shadow: 0 0 8px rgba(0, 255, 136, 0.4);
+}
+
+.ptq-cell.sprint-wrong {
+  outline: 2px solid #ff4444;
+  outline-offset: -2px;
+  box-shadow: 0 0 8px rgba(255, 68, 68, 0.4);
+}
+
+/* Lanthanide/Actinide rows in quiz */
+.ptq-la-separator {
+  height: 10px;
+}
+
+.ptq-la-label {
+  font-size: 0.6rem;
+  color: #555;
+  text-align: center;
+  margin-bottom: 2px;
+}
+
+.ptq-la-row {
+  display: grid;
+  grid-template-columns: repeat(15, 35px);
+  gap: 1px;
+  justify-content: center;
+}
+
+/* Submit button for category sprint */
+.ptq-submit-btn {
+  display: block;
+  margin: 12px auto 0;
+  padding: 8px 24px;
+  border: 1px solid #00d4ff;
+  background: #00d4ff22;
+  color: #00d4ff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+
+.ptq-submit-btn:hover {
+  background: #00d4ff33;
+}
+
+/* Result screen */
+.ptq-result {
+  text-align: center;
+  max-width: 420px;
+  margin: 40px auto;
+  padding: 30px 20px;
+  background: #15152d;
+  border-radius: 12px;
+  border: 1px solid #2a2a4a;
+}
+
+.ptq-result h2 {
+  font-size: 1.4rem;
+  color: #00d4ff;
+  margin-bottom: 16px;
+}
+
+.ptq-result-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.ptq-result-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+
+.ptq-result-row .label {
+  color: #888;
+}
+
+.ptq-result-row .value {
+  color: #e0e0e0;
+  font-weight: 600;
+}
+
+.ptq-result-score {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #00d4ff;
+  margin-bottom: 8px;
+}
+
+.ptq-result-highscore {
+  font-size: 0.8rem;
+  color: #ffaa00;
+  margin-bottom: 16px;
+}
+
+.ptq-result-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.ptq-result-buttons button {
+  padding: 8px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.15s;
+}
+
+.ptq-play-again-btn {
+  border: none;
+  background: linear-gradient(135deg, #00d4ff, #4466ff);
+  color: #fff;
+  font-weight: 600;
+}
+
+.ptq-play-again-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 212, 255, 0.3);
+}
+
+.ptq-back-btn {
+  border: 1px solid #444;
+  background: #1a1a3a;
+  color: #aaa;
+}
+
+.ptq-back-btn:hover {
+  color: #fff;
+  border-color: #666;
+}
+
+/* ── Titration game styles (moved from inline) ── */
+.titration-setup {
+  text-align: center;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.titration-setup h2 {
+  font-size: 1.5rem;
+  color: #00d4ff;
+  margin-bottom: 8px;
+}
+
+.titration-desc {
+  color: #888;
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+}
+
+.difficulty-select {
+  margin-bottom: 20px;
+}
+
+.difficulty-select label {
+  color: #aaa;
+  font-size: 0.9rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.diff-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.diff-btn {
+  padding: 6px 18px;
+  border: 1px solid #333;
+  background: #1a1a3a;
+  color: #aaa;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.15s;
+}
+
+.diff-btn:hover {
+  border-color: #555;
+  color: #fff;
+}
+
+.diff-btn.active {
+  border-color: #00d4ff;
+  color: #00d4ff;
+  background: #00d4ff22;
+}
+
+.diff-info {
+  font-size: 0.8rem;
+  color: #666;
+  min-height: 1.2em;
+}
+
+.start-btn {
+  padding: 10px 32px;
+  border: none;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #00d4ff, #4466ff);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.start-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0, 212, 255, 0.3);
+}
+
+.titration-game {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.titration-svg {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  display: block;
+}
+
+.titration-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.ctrl-btn {
+  padding: 8px 16px;
+  border: 1px solid #333;
+  background: #1a1a3a;
+  color: #ccc;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.15s;
+}
+
+.ctrl-btn:hover:not(:disabled) {
+  border-color: #555;
+  color: #fff;
+}
+
+.ctrl-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.stream-btn.active {
+  border-color: #f44;
+  color: #f44;
+  background: rgba(255, 68, 68, 0.1);
+}
+
+.stop-btn {
+  border-color: #ffaa00;
+  color: #ffaa00;
+}
+
+.stop-btn:hover:not(:disabled) {
+  background: rgba(255, 170, 0, 0.1);
+}
+
+.keyboard-hints {
+  width: 100%;
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 4px;
+  font-size: 0.7rem;
+  color: #555;
+}
+
+.titration-result {
+  text-align: center;
+  max-width: 400px;
+  margin: 20px auto;
+  padding: 24px;
+  background: #15152d;
+  border-radius: 12px;
+  border: 1px solid #2a2a4a;
+}
+
+.titration-result h3 {
+  font-size: 1.3rem;
+  color: #ffaa00;
+  margin-bottom: 16px;
+}
+
+.result-details {
+  margin-bottom: 20px;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 0.85rem;
+  color: #aaa;
+}
+
+.result-row .val {
+  color: #e0e0e0;
+  font-weight: 600;
+}
+
+.score-val {
+  color: #00d4ff !important;
+  font-size: 1rem;
+}
+
+.back-btn {
+  margin-top: 8px;
+  padding: 6px 16px;
+  border: 1px solid #444;
+  background: #1a1a3a;
+  color: #aaa;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  margin-left: 10px;
+}
+
+.back-btn:hover {
+  color: #fff;
+  border-color: #666;
+}
+
+/* ── Memory Game ── */
+
+.memory-setup, .memory-done {
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.memory-setup h2, .memory-done h2 {
+  font-size: 1.5rem;
+  color: #00d4ff;
+  margin-bottom: 16px;
+}
+
+.memory-options {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.option-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
+}
+
+.option-group label {
+  color: #aaa;
+  font-size: 0.9rem;
+  width: 100%;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.memory-game {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.memory-hud {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+  color: #aaa;
+}
+
+.memory-grid {
+  display: grid;
+  gap: 8px;
+  justify-content: center;
+  margin: 0 auto;
+  max-width: 600px;
+}
+
+.mem-card {
+  aspect-ratio: 1;
+  perspective: 600px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  min-width: 60px;
+  min-height: 60px;
+}
+
+.mem-card:disabled {
+  cursor: default;
+}
+
+.mem-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s;
+  transform-style: preserve-3d;
+}
+
+.mem-card.flipped .mem-card-inner,
+.mem-card.matched .mem-card-inner {
+  transform: rotateY(180deg);
+}
+
+.mem-card-front, .mem-card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.mem-card-front {
+  background: linear-gradient(135deg, #1a1a4a, #2a2a5a);
+  border: 1px solid #3a3a6a;
+  color: #556;
+  font-size: 1.6rem;
+}
+
+.mem-card-back {
+  background: #15152d;
+  border: 1px solid #444;
+  color: #e0e0e0;
+  transform: rotateY(180deg);
+  padding: 4px;
+  font-size: 0.8rem;
+  text-align: center;
+  word-break: break-word;
+}
+
+.mem-card.matched .mem-card-back {
+  border-color: #00ff88;
+  box-shadow: 0 0 10px rgba(0, 255, 136, 0.25);
+}
+
+/* ── Balancing Game ── */
+
+.balance-setup, .balance-done {
+  text-align: center;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.balance-setup h2, .balance-done h2 {
+  font-size: 1.5rem;
+  color: #00d4ff;
+  margin-bottom: 8px;
+}
+
+.balance-desc {
+  color: #888;
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+}
+
+.leaderboard {
+  margin-bottom: 24px;
+}
+
+.leaderboard h3 {
+  color: #ffaa00;
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.leaderboard table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.leaderboard th {
+  color: #888;
+  padding: 4px 8px;
+  border-bottom: 1px solid #333;
+  font-weight: 600;
+}
+
+.leaderboard td {
+  color: #ccc;
+  padding: 4px 8px;
+  border-bottom: 1px solid #222;
+}
+
+.balance-game {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.balance-hud {
+  margin-bottom: 20px;
+}
+
+.timer-bar-container {
+  height: 8px;
+  background: #1a1a3a;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.timer-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #ff4444, #ffaa00, #00ff88);
+  border-radius: 4px;
+  transition: width 1s linear;
+}
+
+.balance-stats {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: #aaa;
+}
+
+.equation-display {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 24px 0;
+  font-size: 1.2rem;
+  color: #e0e0e0;
+}
+
+.equation-term {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.equation-term .arrow {
+  margin: 0 8px;
+  color: #00d4ff;
+  font-size: 1.4rem;
+}
+
+.equation-term .plus {
+  margin: 0 4px;
+  color: #888;
+}
+
+.coeff-input {
+  width: 44px;
+  height: 40px;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border: 2px solid #444;
+  border-radius: 6px;
+  background: #1a1a3a;
+  color: #fff;
+  transition: border-color 0.3s;
+}
+
+.coeff-input:focus {
+  border-color: #00d4ff;
+  outline: none;
+}
+
+.coeff-input.correct {
+  border-color: #00ff88;
+  background: rgba(0, 255, 136, 0.1);
+}
+
+.coeff-input.wrong {
+  border-color: #ff4444;
+  background: rgba(255, 68, 68, 0.1);
+  animation: shakeInput 0.4s ease;
+}
+
+@keyframes shakeInput {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+
+.formula-text {
+  font-size: 1.15rem;
+}
+
+.balance-actions {
+  text-align: center;
+  margin-top: 16px;
+}
+
+.check-btn {
+  padding: 10px 32px;
+  border: none;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #00d4ff, #4466ff);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.check-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0, 212, 255, 0.3);
+}
+
+.feedback {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-top: 16px;
+  padding: 8px;
+  border-radius: 6px;
+  animation: feedbackPop 0.3s ease;
+}
+
+@keyframes feedbackPop {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.correct-fb {
+  color: #00ff88;
+  background: rgba(0, 255, 136, 0.08);
+}
+
+.wrong-fb {
+  color: #ff4444;
+  background: rgba(255, 68, 68, 0.08);
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 500px) {
+  .mem-card {
+    min-width: 48px;
+    min-height: 48px;
+  }
+  .mem-card-front { font-size: 1.2rem; }
+  .mem-card-back { font-size: 0.65rem; }
+  .memory-grid { gap: 4px; }
+  .equation-display { font-size: 1rem; }
+  .coeff-input { width: 36px; height: 34px; font-size: 0.95rem; }
+}

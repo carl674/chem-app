@@ -1,0 +1,892 @@
+/* ===== Thermodynamics Module ===== */
+.thermo-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.thermo-page h2 {
+  color: #00d4ff;
+  font-size: 1.5rem;
+  margin-bottom: 0;
+}
+
+.thermo-subtitle {
+  color: #8899aa;
+  font-size: 0.95rem;
+  margin: 0.25rem 0 1rem;
+}
+
+/* Tabs */
+.thermo-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid #1e293b;
+  flex-wrap: wrap;
+}
+
+.thermo-tabs button {
+  background: none;
+  border: none;
+  color: #8899aa;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.thermo-tabs button:hover {
+  color: #00d4ff;
+}
+
+.thermo-tabs button.active {
+  color: #00d4ff;
+  border-bottom-color: #00d4ff;
+}
+
+/* Cards */
+.thermo-card {
+  background: #0f1923;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+  transition: border-color 0.2s;
+}
+
+.thermo-card:hover {
+  border-color: #00d4ff44;
+}
+
+.thermo-card h3 {
+  color: #00d4ff;
+  font-size: 1.05rem;
+  margin: 0 0 0.6rem;
+}
+
+.thermo-card h4 {
+  color: #e2e8f0;
+  font-size: 0.95rem;
+  margin: 0.8rem 0 0.4rem;
+}
+
+.thermo-card p {
+  color: #c8d6e5;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  margin: 0 0 0.5rem;
+}
+
+.thermo-formula {
+  background: #1a2332;
+  border: 1px solid #2a3a4a;
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  font-family: 'Courier New', monospace;
+  font-size: 1.1rem;
+  color: #ffd700;
+  text-align: center;
+  margin: 0.8rem 0;
+  letter-spacing: 0.5px;
+}
+
+.thermo-analogy {
+  background: #1a2332;
+  border-left: 3px solid #ffd700;
+  border-radius: 0 8px 8px 0;
+  padding: 0.8rem 1rem;
+  margin: 0.8rem 0;
+  font-style: italic;
+  color: #c8d6e5;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.thermo-analogy::before {
+  content: '\1F4A1';
+  margin-right: 0.5rem;
+}
+
+/* Grid layouts */
+.thermo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.thermo-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .thermo-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Energy Diagram ===== */
+.energy-diagram-container {
+  background: #0a1015;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.energy-diagram-controls {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.energy-diagram-controls button {
+  background: #1a2332;
+  border: 1px solid #2a3a4a;
+  color: #c8d6e5;
+  padding: 0.4rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+
+.energy-diagram-controls button:hover {
+  border-color: #00d4ff;
+  color: #00d4ff;
+}
+
+.energy-diagram-controls button.active {
+  background: #00d4ff22;
+  border-color: #00d4ff;
+  color: #00d4ff;
+}
+
+.energy-diagram-controls button.exo-active {
+  background: #ff634722;
+  border-color: #ff6347;
+  color: #ff6347;
+}
+
+.energy-diagram-controls button.endo-active {
+  background: #4da6ff22;
+  border-color: #4da6ff;
+  color: #4da6ff;
+}
+
+.energy-diagram-svg {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  display: block;
+}
+
+/* Animated path */
+@keyframes pathTrace {
+  0% { stroke-dashoffset: 1000; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.energy-path-animated {
+  stroke-dasharray: 1000;
+  animation: pathTrace 2s ease-in-out forwards;
+}
+
+/* Glow effects */
+.exo-glow {
+  filter: drop-shadow(0 0 8px rgba(255, 99, 71, 0.5));
+}
+
+.endo-glow {
+  filter: drop-shadow(0 0 8px rgba(77, 166, 255, 0.5));
+}
+
+/* ===== Reaction Examples ===== */
+.thermo-examples-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.thermo-example-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1a2332;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  gap: 1rem;
+}
+
+.thermo-example-item .reaction {
+  font-family: 'Courier New', monospace;
+  color: #e2e8f0;
+  font-size: 0.85rem;
+}
+
+.thermo-example-item .name {
+  color: #8899aa;
+  font-size: 0.8rem;
+}
+
+.thermo-example-item .delta-h {
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.delta-h-negative {
+  color: #ff6347;
+}
+
+.delta-h-positive {
+  color: #4da6ff;
+}
+
+/* Everyday examples pills */
+.thermo-everyday {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.thermo-everyday span {
+  background: #1a2332;
+  border: 1px solid #2a3a4a;
+  border-radius: 20px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.8rem;
+  color: #c8d6e5;
+}
+
+/* ===== Bond Energy Table ===== */
+.bond-energy-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+}
+
+.bond-energy-table th {
+  background: #1a2332;
+  color: #00d4ff;
+  padding: 0.5rem;
+  text-align: left;
+  font-size: 0.85rem;
+  border-bottom: 2px solid #2a3a4a;
+}
+
+.bond-energy-table td {
+  padding: 0.4rem 0.5rem;
+  font-size: 0.85rem;
+  color: #c8d6e5;
+  border-bottom: 1px solid #1e293b;
+}
+
+.bond-energy-table tr:hover td {
+  background: #1a233244;
+}
+
+/* ===== Entropy Visualizer ===== */
+.entropy-viz-container {
+  background: #0a1015;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.entropy-viz-svg {
+  max-width: 600px;
+  width: 100%;
+  margin: 0 auto;
+  display: block;
+}
+
+.entropy-slider-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.entropy-slider-container label {
+  color: #8899aa;
+  font-size: 0.85rem;
+  min-width: 50px;
+  text-align: right;
+}
+
+.entropy-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 300px;
+  max-width: 80%;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, #4da6ff, #ffd700, #ff6347);
+  outline: none;
+}
+
+.entropy-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 0 0 6px rgba(0,0,0,0.5);
+}
+
+.entropy-phase-label {
+  color: #ffd700;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-top: 0.5rem;
+}
+
+.entropy-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  justify-content: center;
+}
+
+.entropy-bar-label {
+  color: #8899aa;
+  font-size: 0.8rem;
+  min-width: 60px;
+}
+
+.entropy-bar-fill {
+  height: 10px;
+  border-radius: 5px;
+  transition: width 0.5s ease, background 0.5s ease;
+}
+
+/* Entropy factor cards */
+.entropy-factor-card {
+  background: #0f1923;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  padding: 1rem;
+  transition: border-color 0.2s;
+}
+
+.entropy-factor-card:hover {
+  border-color: #ffd70044;
+}
+
+.entropy-factor-card h4 {
+  color: #ffd700;
+  font-size: 0.95rem;
+  margin: 0 0 0.4rem;
+}
+
+.entropy-factor-card p {
+  color: #c8d6e5;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin: 0 0 0.3rem;
+}
+
+.entropy-factor-card .delta-s {
+  color: #4da6ff;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.entropy-factor-card .example {
+  color: #8899aa;
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+/* ===== Gibbs Free Energy ===== */
+.gibbs-master-equation {
+  background: linear-gradient(135deg, #0f1923, #1a2332);
+  border: 2px solid #ffd700;
+  border-radius: 14px;
+  padding: 1.5rem 2rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.gibbs-master-equation .formula {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffd700;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+}
+
+.gibbs-master-equation .sub {
+  color: #c8d6e5;
+  font-size: 0.9rem;
+}
+
+/* Four cases grid */
+.gibbs-four-cases {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .gibbs-four-cases {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gibbs-case-card {
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  border: 1px solid #2a3a4a;
+}
+
+.gibbs-case-card.always-spontaneous {
+  background: #0a2e1a;
+  border-color: #22c55e44;
+}
+
+.gibbs-case-card.never-spontaneous {
+  background: #2e0a0a;
+  border-color: #ef444444;
+}
+
+.gibbs-case-card.low-temp {
+  background: #0a1a2e;
+  border-color: #4da6ff44;
+}
+
+.gibbs-case-card.high-temp {
+  background: #2e2a0a;
+  border-color: #ffd70044;
+}
+
+.gibbs-case-signs {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.gibbs-sign {
+  background: #0005;
+  border-radius: 6px;
+  padding: 0.2rem 0.6rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.gibbs-case-card h4 {
+  color: #e2e8f0;
+  font-size: 0.95rem;
+  margin: 0.4rem 0;
+}
+
+.gibbs-case-card p {
+  color: #c8d6e5;
+  font-size: 0.83rem;
+  line-height: 1.4;
+  margin: 0.2rem 0;
+}
+
+.gibbs-case-card .example {
+  color: #8899aa;
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+/* Gibbs Calculator */
+.gibbs-calculator {
+  background: #0f1923;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.gibbs-calc-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.gibbs-calc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.gibbs-calc-field label {
+  color: #8899aa;
+  font-size: 0.82rem;
+}
+
+.gibbs-calc-field input {
+  background: #1a2332;
+  border: 1px solid #2a3a4a;
+  border-radius: 6px;
+  color: #e2e8f0;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.gibbs-calc-field input:focus {
+  border-color: #00d4ff;
+}
+
+.gibbs-calc-field .unit {
+  color: #5a6a7a;
+  font-size: 0.78rem;
+}
+
+/* Gauge / result */
+.gibbs-result {
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.gibbs-result-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  font-family: 'Courier New', monospace;
+  margin-bottom: 0.5rem;
+}
+
+.gibbs-result-value.spontaneous {
+  color: #22c55e;
+}
+
+.gibbs-result-value.not-spontaneous {
+  color: #ef4444;
+}
+
+.gibbs-result-value.at-equilibrium {
+  color: #ffd700;
+}
+
+.gibbs-result-label {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.gibbs-result-label.spontaneous {
+  color: #22c55e;
+}
+
+.gibbs-result-label.not-spontaneous {
+  color: #ef4444;
+}
+
+.gibbs-result-label.at-equilibrium {
+  color: #ffd700;
+}
+
+.gibbs-result-detail {
+  color: #8899aa;
+  font-size: 0.85rem;
+}
+
+/* Gauge bar */
+.gibbs-gauge {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  height: 24px;
+  margin: 1rem auto;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(to right, #22c55e, #22c55e 45%, #ffd700 48%, #ffd700 52%, #ef4444 55%, #ef4444);
+}
+
+.gibbs-gauge-pointer {
+  position: absolute;
+  top: -4px;
+  width: 4px;
+  height: 32px;
+  background: #fff;
+  border-radius: 2px;
+  transition: left 0.3s ease;
+  box-shadow: 0 0 6px rgba(255,255,255,0.8);
+}
+
+.gibbs-gauge-labels {
+  display: flex;
+  justify-content: space-between;
+  max-width: 500px;
+  margin: 0.2rem auto;
+  font-size: 0.75rem;
+  color: #5a6a7a;
+}
+
+/* Temperature slider in Gibbs */
+.gibbs-temp-slider {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  justify-content: center;
+  margin: 1rem 0;
+}
+
+.gibbs-temp-slider label {
+  color: #8899aa;
+  font-size: 0.85rem;
+}
+
+.gibbs-temp-slider input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 250px;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, #4da6ff, #ff6347);
+  outline: none;
+}
+
+.gibbs-temp-slider input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 0 0 4px rgba(0,0,0,0.5);
+}
+
+.gibbs-temp-value {
+  color: #ffd700;
+  font-weight: 700;
+  font-size: 0.95rem;
+  min-width: 70px;
+}
+
+/* K connection */
+.gibbs-k-section {
+  background: #0f1923;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  padding: 1.2rem;
+  margin-top: 1rem;
+}
+
+.gibbs-k-section h4 {
+  color: #00d4ff;
+  margin: 0 0 0.5rem;
+}
+
+.gibbs-k-formula {
+  background: #1a2332;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  font-family: 'Courier New', monospace;
+  color: #ffd700;
+  text-align: center;
+  font-size: 1rem;
+  margin: 0.5rem 0;
+}
+
+.gibbs-k-result {
+  text-align: center;
+  color: #c8d6e5;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+/* Section headers */
+.thermo-section-header {
+  color: #00d4ff;
+  font-size: 1.15rem;
+  margin: 1.5rem 0 0.8rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid #1e293b;
+}
+
+/* Law cards */
+.thermo-law-card {
+  background: linear-gradient(135deg, #0f1923, #1a2332);
+  border: 1px solid #ffd70044;
+  border-radius: 10px;
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.thermo-law-card h3 {
+  color: #ffd700;
+  font-size: 1rem;
+  margin: 0 0 0.5rem;
+}
+
+.thermo-law-card p {
+  color: #c8d6e5;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* Particle animations for entropy */
+@keyframes vibrate {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(1px, -1px); }
+  50% { transform: translate(-1px, 1px); }
+  75% { transform: translate(1px, 1px); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(3px, -4px); }
+  50% { transform: translate(-2px, 3px); }
+  75% { transform: translate(4px, 2px); }
+}
+
+@keyframes fly-fast {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(8px, -10px); }
+  50% { transform: translate(-6px, 8px); }
+  75% { transform: translate(10px, 5px); }
+  100% { transform: translate(0, 0); }
+}
+
+.particle-solid {
+  animation: vibrate 0.3s infinite;
+}
+
+.particle-liquid {
+  animation: float-slow 2s infinite ease-in-out;
+}
+
+.particle-gas {
+  animation: fly-fast 1.2s infinite ease-in-out;
+}
+
+/* Bond energy calculator in enthalpy tab */
+.bond-calc-section {
+  background: #0f1923;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.bond-calc-reaction-select {
+  background: #1a2332;
+  border: 1px solid #2a3a4a;
+  border-radius: 6px;
+  color: #e2e8f0;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.9rem;
+  width: 100%;
+  outline: none;
+  margin-bottom: 1rem;
+}
+
+.bond-calc-reaction-select:focus {
+  border-color: #00d4ff;
+}
+
+.bond-calc-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1rem;
+  align-items: start;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 768px) {
+  .bond-calc-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bond-calc-col h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  margin: 0 0 0.5rem;
+}
+
+.bond-calc-col .icon-break {
+  color: #ff6347;
+  font-size: 1.1rem;
+}
+
+.bond-calc-col .icon-form {
+  color: #22c55e;
+  font-size: 1.1rem;
+}
+
+.bond-calc-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.85rem;
+  color: #c8d6e5;
+  border-bottom: 1px solid #1e293b22;
+}
+
+.bond-calc-total {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem;
+  font-weight: 700;
+  margin-top: 0.3rem;
+  border-top: 1px solid #2a3a4a;
+}
+
+.bond-calc-total.cost {
+  color: #ff6347;
+}
+
+.bond-calc-total.release {
+  color: #22c55e;
+}
+
+.bond-calc-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: #ffd700;
+  padding-top: 1.5rem;
+}
+
+.bond-calc-result {
+  text-align: center;
+  padding: 0.8rem;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.bond-calc-result.exo {
+  background: #ff634722;
+  color: #ff6347;
+  border: 1px solid #ff634744;
+}
+
+.bond-calc-result.endo {
+  background: #4da6ff22;
+  color: #4da6ff;
+  border: 1px solid #4da6ff44;
+}

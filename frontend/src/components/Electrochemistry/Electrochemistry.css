@@ -1,0 +1,378 @@
+/* ===== Electrochemistry Page ===== */
+.echem-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.echem-tabs {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid #1c1c38;
+  padding-bottom: 10px;
+}
+
+.echem-tabs button {
+  background: #101024;
+  border: 1px solid #1c1c38;
+  color: #888;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+
+.echem-tabs button:hover { color: #ccc; border-color: #333; }
+.echem-tabs button.active { color: #00d4ff; border-color: #00d4ff; background: #0a0a20; }
+
+/* ===== Half-Reaction Table ===== */
+.hr-table-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hr-search {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.hr-search input {
+  flex: 1;
+  max-width: 400px;
+  background: #080814;
+  border: 1px solid #222244;
+  border-radius: 6px;
+  color: #e0e0e0;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.hr-search input:focus { border-color: #00d4ff; }
+.hr-search input::placeholder { color: #556; }
+
+.hr-table-wrap {
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid #1c1c38;
+}
+
+.hr-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.hr-table th {
+  background: #101024;
+  color: #889;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.5px;
+  padding: 10px 14px;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  border-bottom: 1px solid #1c1c38;
+}
+
+.hr-table th:hover { color: #00d4ff; }
+
+.hr-table th .sort-arrow {
+  margin-left: 4px;
+  font-size: 0.65rem;
+  color: #00d4ff;
+}
+
+.hr-table td {
+  padding: 8px 14px;
+  border-bottom: 1px solid #111128;
+  color: #ccc;
+}
+
+.hr-table tr:hover td { background: #0d0d22; }
+
+/* Color coding rows by E° */
+.hr-row-negative { border-left: 3px solid #4488ff; }
+.hr-row-positive { border-left: 3px solid #ff6644; }
+.hr-row-reference {
+  border-left: 3px solid #00d4ff;
+  background: #0a1520 !important;
+}
+
+.hr-row-reference td {
+  color: #00d4ff;
+  font-weight: 600;
+}
+
+.hr-e0 {
+  font-family: monospace;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.hr-e0-neg { color: #6699ff; }
+.hr-e0-pos { color: #ff8866; }
+.hr-e0-zero { color: #00d4ff; }
+
+.hr-category-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.hr-cat-alkali { background: #1a0a2e; color: #b388ff; }
+.hr-cat-alkaline_earth { background: #1a1a0a; color: #ffd54f; }
+.hr-cat-metal { background: #0a1a1a; color: #80cbc4; }
+.hr-cat-nonmetal { background: #1a0a0a; color: #ef9a9a; }
+.hr-cat-complex { background: #0a0a1a; color: #90caf9; }
+.hr-cat-reference { background: #0a1a10; color: #00d4ff; }
+
+/* ===== Galvanic Cell Builder ===== */
+.gc-builder {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.gc-selectors {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.gc-selector {
+  flex: 1;
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gc-selector label {
+  font-size: 0.75rem;
+  color: #667;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 700;
+}
+
+.gc-selector select {
+  background: #080814;
+  border: 1px solid #222244;
+  border-radius: 6px;
+  color: #e0e0e0;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.gc-selector select:focus { border-color: #00d4ff; }
+
+.gc-diagram-wrapper {
+  display: flex;
+  justify-content: center;
+  background: #0a0a18;
+  border: 1px solid #1c1c38;
+  border-radius: 10px;
+  padding: 20px;
+  overflow-x: auto;
+}
+
+.gc-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.gc-result-card {
+  background: #101024;
+  border: 1px solid #1c1c38;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.gc-result-card h3 {
+  color: #00d4ff;
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+}
+
+.gc-ecell {
+  font-size: 2rem;
+  font-weight: 800;
+  font-family: monospace;
+  text-align: center;
+  padding: 12px;
+}
+
+.gc-ecell-pos { color: #4caf50; }
+.gc-ecell-neg { color: #f44336; }
+
+.gc-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+  margin-top: 6px;
+}
+
+.gc-badge-yes { background: #0a2a0a; color: #4caf50; border: 1px solid #1a4a1a; }
+.gc-badge-no { background: #2a0a0a; color: #f44336; border: 1px solid #4a1a1a; }
+
+.gc-reaction-line {
+  font-size: 0.85rem;
+  color: #bbb;
+  padding: 4px 0;
+  font-family: monospace;
+}
+
+.gc-reaction-label {
+  font-size: 0.72rem;
+  color: #667;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.gc-delta-g {
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-family: monospace;
+  color: #ccc;
+  padding: 4px 0;
+}
+
+.gc-note {
+  font-size: 0.8rem;
+  color: #889;
+  font-style: italic;
+  padding: 8px;
+  background: #080814;
+  border-radius: 6px;
+  margin-top: 8px;
+}
+
+/* ===== Nernst Calculator ===== */
+.nernst-calc {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.nernst-inputs {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.nernst-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nernst-input-group label {
+  font-size: 0.72rem;
+  color: #667;
+  font-weight: 700;
+}
+
+.nernst-input-group input {
+  background: #080814;
+  border: 1px solid #222244;
+  border-radius: 6px;
+  color: #e0e0e0;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+  outline: none;
+  width: 120px;
+  font-family: monospace;
+}
+
+.nernst-input-group input:focus { border-color: #00d4ff; }
+
+.nernst-btn {
+  background: #00d4ff;
+  color: #060610;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 24px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.15s;
+  align-self: flex-end;
+}
+
+.nernst-btn:hover { background: #33e0ff; box-shadow: 0 0 12px rgba(0,212,255,0.3); }
+
+.nernst-steps {
+  background: #101024;
+  border: 1px solid #1c1c38;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.nernst-steps h3 {
+  color: #00d4ff;
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+
+.nernst-step {
+  font-family: monospace;
+  font-size: 0.9rem;
+  color: #bbb;
+  padding: 6px 0;
+  border-bottom: 1px solid #111128;
+}
+
+.nernst-step:last-child { border-bottom: none; }
+
+.nernst-step .step-label {
+  color: #667;
+  font-size: 0.75rem;
+  display: block;
+  margin-bottom: 2px;
+  font-family: sans-serif;
+}
+
+.nernst-result {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #00d4ff;
+  padding: 10px 0;
+}
+
+.nernst-equilibrium {
+  margin-top: 16px;
+  padding: 12px;
+  background: #0a1a10;
+  border: 1px solid #1a3a1a;
+  border-radius: 6px;
+}
+
+.nernst-equilibrium .eq-label {
+  font-size: 0.75rem;
+  color: #667;
+  margin-bottom: 4px;
+}
+
+.nernst-equilibrium .eq-value {
+  font-family: monospace;
+  font-size: 1rem;
+  color: #4caf50;
+  font-weight: 700;
+}

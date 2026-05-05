@@ -1,0 +1,1499 @@
+/* ===== Biochemistry Page ===== */
+.bio-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.bio-tabs {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid #1c1c38;
+  padding-bottom: 10px;
+}
+
+.bio-tabs button {
+  background: #101024;
+  border: 1px solid #1c1c38;
+  color: #888;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+
+.bio-tabs button:hover { color: #ccc; border-color: #333; }
+.bio-tabs button.active { color: #00d4ff; border-color: #00d4ff; background: #0a0a20; }
+
+.bio-loading {
+  color: #889;
+  font-size: 0.9rem;
+  padding: 20px;
+  text-align: center;
+}
+
+/* ===== Controls ===== */
+.bio-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bio-search {
+  background: #080814;
+  border: 1px solid #222244;
+  border-radius: 6px;
+  color: #e0e0e0;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  outline: none;
+  max-width: 400px;
+  width: 100%;
+}
+
+.bio-search:focus { border-color: #00d4ff; }
+.bio-search::placeholder { color: #556; }
+
+.bio-filter-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.bio-filter-btn {
+  background: #101024;
+  border: 1px solid #1c1c38;
+  color: #888;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.12s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bio-filter-btn:hover { color: #ccc; border-color: #444; }
+.bio-filter-btn.active { background: #0a0a20; }
+
+.bio-filter-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* ===== Legend ===== */
+.bio-legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: #889;
+}
+
+.bio-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.bio-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* ===== Amino Acid Grid ===== */
+.bio-aa-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.bio-aa-card {
+  border: 1px solid #2a2a4a;
+  border-radius: 10px;
+  padding: 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+  position: relative;
+}
+
+.bio-aa-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+
+.bio-aa-card.expanded {
+  grid-column: span 2;
+}
+
+.bio-aa-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.bio-aa-three {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.bio-aa-one {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #667;
+  background: #0a0a1a;
+  border-radius: 4px;
+  padding: 1px 8px;
+  font-family: monospace;
+}
+
+.bio-aa-name {
+  font-size: 0.85rem;
+  color: #bbb;
+  margin-top: 4px;
+}
+
+.bio-aa-mass {
+  font-size: 0.75rem;
+  color: #667;
+  font-family: monospace;
+  margin-top: 2px;
+}
+
+.bio-aa-essential {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  border-radius: 3px;
+  padding: 1px 6px;
+  margin-top: 6px;
+}
+
+/* ===== Amino Acid Detail ===== */
+.bio-aa-detail {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bio-aa-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+}
+
+.bio-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bio-detail-label {
+  font-size: 0.68rem;
+  color: #667;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  font-weight: 700;
+}
+
+.bio-detail-value {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ccc;
+  font-family: monospace;
+}
+
+.bio-aa-rgroup,
+.bio-aa-smiles {
+  font-size: 0.85rem;
+  color: #aaa;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bio-aa-smiles code {
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: #00d4ff;
+  background: #0a0a1a;
+  padding: 2px 6px;
+  border-radius: 3px;
+  word-break: break-all;
+}
+
+.bio-aa-desc {
+  font-size: 0.82rem;
+  color: #889;
+  line-height: 1.4;
+  font-style: italic;
+}
+
+.bio-no-results {
+  color: #667;
+  text-align: center;
+  padding: 30px;
+  font-size: 0.9rem;
+}
+
+/* ===== Nucleobases Tab ===== */
+.bio-nucleo-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.bio-nucleo-tab h3 {
+  color: #00d4ff;
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+/* ===== Base Pairing ===== */
+.bio-pairing-section {
+  background: #0a0a18;
+  border: 1px solid #1c1c38;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.bio-pairing-cards {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.bio-pair-card {
+  background: #101024;
+  border: 1px solid #1c1c38;
+  border-radius: 10px;
+  padding: 16px;
+  flex: 1;
+  min-width: 240px;
+}
+
+.bio-pair-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #667;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.bio-pair-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.bio-pair-base {
+  border: 2px solid;
+  border-radius: 10px;
+  padding: 10px 14px;
+  text-align: center;
+  min-width: 70px;
+  background: rgba(0,0,0,0.3);
+}
+
+.bio-pair-symbol {
+  font-size: 1.5rem;
+  font-weight: 800;
+  display: block;
+}
+
+.bio-pair-name {
+  font-size: 0.75rem;
+  color: #aaa;
+  display: block;
+  margin-top: 2px;
+}
+
+.bio-pair-type {
+  font-size: 0.65rem;
+  color: #556;
+  text-transform: uppercase;
+  display: block;
+  margin-top: 2px;
+}
+
+.bio-pair-bonds {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  min-width: 60px;
+}
+
+.bio-bond-line {
+  width: 30px;
+  height: 2px;
+  background: linear-gradient(90deg, #00d4ff33, #00d4ff, #00d4ff33);
+  border-radius: 1px;
+}
+
+.bio-bond-count {
+  font-size: 0.65rem;
+  color: #667;
+  white-space: nowrap;
+  margin-top: 4px;
+}
+
+/* ===== Purine vs Pyrimidine ===== */
+.bio-type-section {
+  background: #0a0a18;
+  border: 1px solid #1c1c38;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.bio-type-groups {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.bio-type-group {
+  flex: 1;
+  min-width: 280px;
+}
+
+.bio-type-header {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.bio-type-ring {
+  font-size: 0.75rem;
+  font-weight: 400;
+  opacity: 0.6;
+}
+
+.bio-type-bases {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bio-base-card {
+  border: 1px solid;
+  border-radius: 10px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: all 0.12s;
+  background: rgba(0,0,0,0.2);
+}
+
+.bio-base-card:hover {
+  background: rgba(0,0,0,0.4);
+}
+
+.bio-base-card.selected {
+  background: rgba(0,0,0,0.4);
+  box-shadow: 0 0 12px rgba(0,0,0,0.3);
+}
+
+.bio-base-symbol {
+  font-size: 1.3rem;
+  font-weight: 800;
+  display: inline-block;
+  margin-right: 10px;
+}
+
+.bio-base-name {
+  font-size: 0.9rem;
+  color: #bbb;
+  display: inline-block;
+}
+
+.bio-base-formula {
+  font-size: 0.78rem;
+  color: #667;
+  font-family: monospace;
+  margin-top: 4px;
+}
+
+.bio-base-tags {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.bio-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.bio-tag-dna {
+  background: rgba(0,212,255,0.12);
+  color: #00d4ff;
+  border: 1px solid rgba(0,212,255,0.3);
+}
+
+.bio-tag-rna {
+  background: rgba(255,107,157,0.12);
+  color: #ff6b9d;
+  border: 1px solid rgba(255,107,157,0.3);
+}
+
+/* ===== Base Detail ===== */
+.bio-base-detail {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bio-detail-row {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-size: 0.85rem;
+  color: #aaa;
+}
+
+.bio-detail-row code {
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: #00d4ff;
+  background: #0a0a1a;
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+.bio-base-desc {
+  font-size: 0.82rem;
+  color: #889;
+  line-height: 1.4;
+  font-style: italic;
+  margin-top: 4px;
+}
+
+/* ===== DNA Helix ===== */
+.bio-helix-section {
+  background: #0a0a18;
+  border: 1px solid #1c1c38;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.bio-helix-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.bio-helix-svg {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 700px) {
+  .bio-tabs {
+    flex-wrap: wrap;
+  }
+
+  .bio-aa-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+
+  .bio-aa-card.expanded {
+    grid-column: span 1;
+  }
+
+  .bio-pairing-cards {
+    flex-direction: column;
+  }
+
+  .bio-type-groups {
+    flex-direction: column;
+  }
+
+  .bio-filter-row {
+    gap: 4px;
+  }
+
+  .bio-filter-btn {
+    font-size: 0.72rem;
+    padding: 4px 10px;
+  }
+}
+
+
+/* ===== Proteins Tab ===== */
+.bio-proteins-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Section nav */
+.protein-section-nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.protein-section-nav button {
+  background: #101024;
+  border: 1px solid #1c1c38;
+  color: #888;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+
+.protein-section-nav button:hover { color: #ccc; border-color: #333; }
+.protein-section-nav button.active { color: #00d4ff; border-color: #00d4ff; background: #0a0a20; }
+
+/* ===== Protein Structure Levels (Staircase) ===== */
+.protein-structures-section h3 {
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+
+.protein-staircase {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.protein-level-card {
+  background: #0a0a18;
+  border: 1px solid #2a2a4a;
+  border-radius: 10px;
+  padding: 16px;
+  transition: all 0.15s;
+}
+
+.protein-level-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+
+.protein-level-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.protein-level-number {
+  width: 28px;
+  height: 28px;
+  border: 2px solid;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.protein-level-name {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.protein-level-svg-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0;
+}
+
+.protein-structure-svg {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+}
+
+.protein-level-desc {
+  font-size: 0.85rem;
+  color: #aaa;
+  line-height: 1.5;
+  margin: 6px 0;
+}
+
+.protein-level-bonds {
+  font-size: 0.82rem;
+  color: #889;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 6px;
+}
+
+.protein-subtypes {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.protein-subtype-chip {
+  background: rgba(34,197,94,0.08);
+  border: 1px solid rgba(34,197,94,0.2);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  color: #aaa;
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.protein-subtype-chip strong {
+  color: #22c55e;
+  font-size: 0.85rem;
+}
+
+.protein-level-examples {
+  margin-top: 8px;
+  font-size: 0.82rem;
+  color: #889;
+}
+
+.protein-level-examples ul {
+  margin: 4px 0 0 16px;
+  padding: 0;
+}
+
+.protein-level-examples li {
+  margin-bottom: 2px;
+}
+
+.protein-level-example-single {
+  margin-top: 8px;
+  font-size: 0.82rem;
+  color: #889;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.protein-level-example-single code {
+  font-family: monospace;
+  color: #00d4ff;
+  background: #0a0a1a;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 0.8rem;
+  word-break: break-all;
+}
+
+/* ===== Denaturation Section ===== */
+.denaturation-section h3 {
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+
+.denat-definition {
+  background: #0a0a18;
+  border: 1px solid #1c1c38;
+  border-left: 4px solid #f59e0b;
+  border-radius: 10px;
+  padding: 16px 20px;
+}
+
+.denat-definition p {
+  font-size: 0.9rem;
+  color: #ccc;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.denat-visual {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0;
+}
+
+.denature-svg {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+}
+
+.denat-subtitle {
+  color: #ddd;
+  font-size: 0.95rem;
+  margin: 16px 0 8px 0;
+}
+
+.denat-causes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.denat-cause-card {
+  background: #0a0a18;
+  border: 1px solid #2a2a4a;
+  border-radius: 10px;
+  padding: 14px;
+  transition: all 0.15s;
+}
+
+.denat-cause-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+
+.denat-cause-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.denat-cause-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #ddd;
+}
+
+.denat-reversible-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+
+.denat-cause-mechanism,
+.denat-cause-example,
+.denat-cause-temp {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.denat-cause-mechanism p,
+.denat-cause-example p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #aaa;
+  line-height: 1.4;
+}
+
+.denat-cause-temp {
+  font-size: 0.8rem;
+  color: #889;
+}
+
+.denat-everyday {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #0a0a18;
+  border: 1px solid #1c1c38;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.denat-everyday-item {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 0.85rem;
+  color: #bbb;
+}
+
+.denat-everyday-bullet {
+  color: #f59e0b;
+  font-size: 1rem;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+
+/* ===== Important Proteins Gallery ===== */
+.proteins-gallery-section h3 {
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.protein-filter-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.protein-filter-btn {
+  background: #101024;
+  border: 1px solid #1c1c38;
+  color: #888;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.12s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.protein-filter-btn:hover { color: #ccc; border-color: #444; }
+.protein-filter-btn.active { background: #0a0a20; }
+
+.proteins-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.protein-card {
+  background: #0a0a18;
+  border: 1px solid #2a2a4a;
+  border-radius: 10px;
+  padding: 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.protein-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+
+.protein-card.expanded {
+  grid-column: span 2;
+}
+
+.protein-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.protein-card-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #ddd;
+}
+
+.protein-card-category {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  border: 1px solid;
+}
+
+.protein-card-function {
+  font-size: 0.82rem;
+  color: #aaa;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.protein-card-detail {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.protein-detail-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.85rem;
+  color: #aaa;
+}
+
+.protein-interesting {
+  font-style: italic;
+  color: #f59e0b;
+  font-size: 0.82rem;
+}
+
+/* ===== Enzyme Section ===== */
+.enzyme-section h3 {
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+
+.enzyme-definition {
+  background: #0a0a18;
+  border: 1px solid #1c1c38;
+  border-left: 4px solid #3b82f6;
+  border-radius: 10px;
+  padding: 16px 20px;
+}
+
+.enzyme-definition p {
+  font-size: 0.9rem;
+  color: #ccc;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.enzyme-reaction-visual {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0;
+}
+
+.enzyme-reaction-svg {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+}
+
+.enzyme-subtitle {
+  color: #ddd;
+  font-size: 0.95rem;
+  margin: 16px 0 8px 0;
+}
+
+.enzyme-concepts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.enzyme-concept-card {
+  background: #0a0a18;
+  border: 1px solid #1c1c38;
+  border-radius: 8px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+
+.enzyme-concept-card:hover {
+  border-color: #333;
+}
+
+.enzyme-concept-card.expanded {
+  border-color: #00d4ff;
+  background: #0c0c22;
+}
+
+.enzyme-concept-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.enzyme-concept-name {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+.enzyme-concept-toggle {
+  font-size: 0.7rem;
+  color: #667;
+}
+
+.enzyme-concept-desc {
+  font-size: 0.85rem;
+  color: #aaa;
+  line-height: 1.5;
+  margin: 8px 0 0 0;
+}
+
+.enzyme-factors-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.enzyme-graph-card {
+  flex: 1;
+  min-width: 200px;
+  background: #0a0a18;
+  border: 1px solid #1c1c38;
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.enzyme-graph-svg {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+}
+
+.enzyme-graph-label {
+  font-size: 0.78rem;
+  color: #889;
+  font-weight: 600;
+}
+
+.enzyme-factors-list {
+  margin: 8px 0 0 20px;
+  padding: 0;
+  font-size: 0.85rem;
+  color: #aaa;
+  line-height: 1.7;
+}
+
+.enzyme-factors-list li {
+  margin-bottom: 2px;
+}
+
+/* ===== Mobile overrides for proteins ===== */
+@media (max-width: 700px) {
+  .protein-staircase .protein-level-card {
+    margin-left: 0 !important;
+  }
+
+  .denat-causes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .proteins-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .protein-card.expanded {
+    grid-column: span 1;
+  }
+
+  .enzyme-factors-row {
+    flex-direction: column;
+  }
+
+  .protein-section-nav {
+    gap: 4px;
+  }
+
+  .protein-section-nav button {
+    font-size: 0.72rem;
+    padding: 5px 10px;
+  }
+}
+
+
+/* ===== Protein 3D Viewer ===== */
+.pv-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.protein-viewer-container {
+  display: flex;
+  gap: 16px;
+}
+
+.pv-controls {
+  width: 260px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pv-section-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #667;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+.pv-protein-select {
+  background: #101024;
+  border: 1px solid #1c1c38;
+  border-radius: 8px;
+  padding: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.pv-protein-item {
+  padding: 5px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.78rem;
+  color: #aaa;
+  transition: all 0.1s;
+}
+
+.pv-protein-item:hover {
+  background: #1a1a3a;
+  color: #ddd;
+}
+
+.pv-protein-item.active {
+  background: #0a1a2e;
+  color: #00d4ff;
+}
+
+.pv-protein-pdb {
+  font-family: monospace;
+  font-weight: 700;
+  font-size: 0.72rem;
+  color: #667;
+  margin-right: 4px;
+}
+
+.pv-protein-item.active .pv-protein-pdb {
+  color: #00a0cc;
+}
+
+.pv-custom-row {
+  display: flex;
+  gap: 4px;
+}
+
+.pv-custom-input {
+  flex: 1;
+  background: #080814;
+  border: 1px solid #1c1c38;
+  border-radius: 4px;
+  color: #ddd;
+  padding: 5px 8px;
+  font-size: 0.8rem;
+  font-family: monospace;
+  outline: none;
+  text-transform: uppercase;
+}
+
+.pv-custom-input:focus {
+  border-color: #00d4ff;
+}
+
+.pv-load-btn {
+  background: #0a1a2e;
+  border: 1px solid #00d4ff44;
+  color: #00d4ff;
+  padding: 5px 12px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.1s;
+}
+
+.pv-load-btn:hover {
+  background: #0d2240;
+}
+
+.pv-mode-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.pv-mode-btn {
+  background: #1a1a2e;
+  border: 1px solid #2a2a4a;
+  color: #888;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.73rem;
+  cursor: pointer;
+  transition: all 0.1s;
+}
+
+.pv-mode-btn:hover {
+  color: #ccc;
+  border-color: #444;
+}
+
+.pv-mode-btn.active {
+  color: #00d4ff;
+  border-color: #00d4ff;
+  background: #0a1a2e;
+}
+
+.pv-color-select {
+  background: #101024;
+  border: 1px solid #1c1c38;
+  border-radius: 4px;
+  color: #ccc;
+  padding: 5px 8px;
+  font-size: 0.78rem;
+  outline: none;
+  cursor: pointer;
+}
+
+.pv-color-select option {
+  background: #101024;
+  color: #ccc;
+}
+
+.pv-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: #aaa;
+  cursor: pointer;
+}
+
+.pv-checkbox input {
+  accent-color: #00d4ff;
+}
+
+/* Viewer main area */
+.pv-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pv-viewer-wrap {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  background: #080814;
+  border: 1px solid #1c1c38;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.pv-viewer {
+  width: 100%;
+  height: 100%;
+}
+
+.pv-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #556;
+  font-size: 0.9rem;
+  z-index: 2;
+}
+
+.pv-error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ef4444;
+  font-size: 0.85rem;
+  z-index: 2;
+}
+
+/* Info panels */
+.pv-info-row {
+  display: flex;
+  gap: 10px;
+}
+
+.pv-info-panel {
+  flex: 1;
+  background: #101024;
+  border: 1px solid #1c1c38;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.pv-info-title {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #ddd;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pv-info-pdb {
+  font-family: monospace;
+  font-size: 0.7rem;
+  color: #00d4ff;
+  background: #0a0a1a;
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+.pv-info-desc {
+  font-size: 0.78rem;
+  color: #889;
+  margin-bottom: 8px;
+  font-style: italic;
+}
+
+.pv-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 6px;
+}
+
+.pv-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.pv-info-label {
+  font-size: 0.65rem;
+  color: #556;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  font-weight: 700;
+}
+
+.pv-info-value {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #ccc;
+  font-family: monospace;
+}
+
+.pv-info-hint {
+  font-size: 0.78rem;
+  color: #445;
+  font-style: italic;
+}
+
+/* Structure level selector */
+.pv-structure-levels {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.pv-structure-levels button {
+  flex: 1;
+  background: #1a1a2e;
+  border: 1px solid #2a2a4a;
+  color: #888;
+  padding: 8px 4px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.pv-structure-levels button.active {
+  background: #0a1a2e;
+  color: #00d4ff;
+  border-color: #00d4ff;
+}
+.pv-structure-levels button:hover:not(.active) {
+  color: #ccc;
+  border-color: #444;
+}
+
+/* Structure level info box */
+.pv-level-info {
+  background: #101024;
+  border: 1px solid #1c1c38;
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 10px;
+}
+.pv-level-info h4 {
+  color: #00d4ff;
+  font-size: 0.9rem;
+  margin: 0 0 6px 0;
+}
+.pv-level-info p {
+  color: #aaa;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  margin: 0 0 4px 0;
+}
+.pv-level-bonds {
+  color: #889;
+  font-size: 0.78rem;
+  font-style: italic;
+}
+
+/* Legend */
+.pv-legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 0.75rem;
+  color: #889;
+  padding: 4px 0;
+}
+
+.pv-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pv-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .protein-viewer-container {
+    flex-direction: column;
+  }
+
+  .pv-controls {
+    width: 100%;
+  }
+
+  .pv-viewer-wrap {
+    height: 350px;
+  }
+
+  .pv-info-row {
+    flex-direction: column;
+  }
+
+  .pv-protein-select {
+    max-height: 150px;
+  }
+}

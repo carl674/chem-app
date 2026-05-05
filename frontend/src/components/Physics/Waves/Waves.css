@@ -1,0 +1,52 @@
+/* ═══ Waves Page ═══════════════════════════════════════════════════════ */
+.waves-page { max-width: 1100px; margin: 0 auto; padding: 20px; }
+.waves-title {
+  font-size: 1.5rem; font-weight: 800;
+  background: linear-gradient(135deg, #00d4ff, #4466ff);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; margin: 0 0 4px;
+}
+.waves-subtitle { color: #888; font-size: 0.9rem; margin: 0 0 16px; }
+
+/* ─── Tabs ─── */
+.waves-tabs { display: flex; gap: 4px; margin-bottom: 20px; flex-wrap: wrap; }
+.waves-tabs button {
+  background: #101024; border: 1px solid #1c1c38; color: #888;
+  padding: 8px 16px; border-radius: 6px; font-size: 0.82rem;
+  font-weight: 600; cursor: pointer; transition: all 0.12s; font-family: inherit;
+}
+.waves-tabs button:hover { color: #ccc; border-color: #333; }
+.waves-tabs button.active { color: #00d4ff; border-color: #00d4ff; background: #0a0a20; }
+
+/* ═══ Wave Concepts ═══════════════════════════════════════════════════ */
+.wave-concepts { display: flex; flex-direction: column; gap: 10px; }
+.wave-concept-card {
+  background: linear-gradient(135deg, rgba(18,18,42,0.95), rgba(14,14,34,0.95));
+  border: 1px solid #1e1e3a; border-radius: 12px; padding: 16px;
+  cursor: pointer; transition: border-color 0.2s, box-shadow 0.2s;
+  backdrop-filter: blur(12px);
+}
+.wave-concept-card:hover { border-color: #00d4ff33; }
+.wave-concept-card.open { border-color: #00d4ff44; box-shadow: 0 4px 20px rgba(0,212,255,0.06); }
+.wave-concept-header { display: flex; align-items: center; gap: 8px; }
+.wave-concept-toggle { color: #00d4ff; font-size: 0.7rem; width: 16px; }
+.wave-concept-header h3 { color: #e0e0e0; font-size: 1rem; margin: 0; font-weight: 700; }
+.wave-concept-body { margin-top: 12px; }
+.wave-concept-body p { color: #bbb; font-size: 0.88rem; line-height: 1.6; margin: 0 0 10px; }
+.wave-formula-badge {
+  display: inline-block; background: #0a0a1a; border: 1px solid #1e1e3a;
+  border-radius: 6px; padding: 4px 12px; font-size: 0.85rem; color: #00d4ff;
+  font-family: monospace; margin-bottom: 10px;
+}
+.wave-diagram-container {
+  background: #080814; border-radius: 8px; border: 1px solid #1a1a30;
+  padding: 8px; overflow-x: auto; margin-top: 8px;
+}
+.wave-diagram-svg { width: 100%; max-width: 500px; height: auto; display: block; }
+
+/* ═══ Responsive ══════════════════════════════════════════════════════ */
+@media (max-width: 600px) {
+  .waves-page { padding: 12px; }
+  .waves-tabs { gap: 2px; }
+  .waves-tabs button { padding: 6px 10px; font-size: 0.75rem; }
+}
