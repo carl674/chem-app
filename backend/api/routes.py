@@ -833,6 +833,23 @@ def biochem_enzymes():
     return get_enzyme_basics()
 
 
+@router.get("/biochem/metabolites")
+def biochem_metabolites():
+    """Curated bio-relevant metabolites — list-of-cards view."""
+    from chemistry.metabolites import get_metabolite_list
+    return get_metabolite_list()
+
+
+@router.get("/biochem/metabolite/{cid_or_name}")
+def biochem_metabolite_detail(cid_or_name: str, lang: str = "en"):
+    """Detail for a single metabolite (PubChem properties + RDKit 2D SVG)."""
+    from chemistry.metabolites import get_metabolite_detail
+    result = get_metabolite_detail(cid_or_name, lang=lang)
+    if result is None:
+        raise HTTPException(status_code=404, detail=f"Metabolite not found: {cid_or_name}")
+    return result
+
+
 @router.get("/biochem/pdb/{pdb_id}")
 def get_pdb_structure(pdb_id: str):
     """Proxy to fetch PDB file from RCSB PDB."""
@@ -848,6 +865,37 @@ def get_pdb_structure(pdb_id: str):
         return Response(content=pdb_data, media_type="text/plain")
     except Exception as e:
         raise HTTPException(status_code=404, detail=f"PDB structure not found: {pdb_id}")
+
+
+# --- AlphaFold (predicted structures) ---
+
+@router.get("/alphafold/search")
+async def alphafold_search(q: str = "", limit: int = 5):
+    """Search UniProt (reviewed entries) — most have AlphaFold coverage."""
+    import httpx
+    from chemistry.alphafold import search_proteins
+    try:
+        return await search_proteins(q, limit)
+    except httpx.HTTPError as e:
+        raise HTTPException(status_code=502, detail=f"UniProt upstream error: {e}")
+
+
+@router.get("/alphafold/{uniprot_id}")
+async def alphafold_structure(uniprot_id: str):
+    """Fetch AlphaFold-predicted structure (metadata + PDB) for a UniProt ID."""
+    import httpx
+    from chemistry.alphafold import fetch_structure
+    try:
+        return await fetch_structure(uniprot_id)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except LookupError:
+        raise HTTPException(
+            status_code=404,
+            detail=f"No AlphaFold structure for UniProt ID '{uniprot_id}'",
+        )
+    except httpx.HTTPError as e:
+        raise HTTPException(status_code=502, detail=f"AlphaFold upstream error: {e}")
 
 
 # --- Nomenclature ---
@@ -887,6 +935,14 @@ def synthesis_route_detail(route_id: str):
 def synthesis_starting_materials():
     from chemistry.synthesis import get_starting_materials
     return get_starting_materials()
+
+
+@router.post("/synthesis/lookup")
+async def synthesis_lookup(req: SmilesRequest):
+    from chemistry.synthesis_providers import find_routes as cascade_find_routes
+    from dataclasses import asdict
+    result = await cascade_find_routes(req.smiles)
+    return asdict(result)
 
 
 # --- Polymers ---
