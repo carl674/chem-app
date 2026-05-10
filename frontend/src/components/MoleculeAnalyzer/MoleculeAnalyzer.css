@@ -1063,3 +1063,69 @@
 .synth-audit-timeout          .synth-audit-status { background: rgba(251, 191, 36, 0.15); color: #fbbf24; border-color: rgba(251, 191, 36, 0.40); }
 .synth-audit-budget_exhausted .synth-audit-icon   { color: #f59e0b; }
 .synth-audit-budget_exhausted .synth-audit-status { background: rgba(245, 158, 11, 0.15); color: #f59e0b; border-color: rgba(245, 158, 11, 0.40); }
+
+/* === Synthesis Lookup Pass-2 — Extended Search & Budget === */
+
+.synth-extended-running {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 12px;
+}
+.synth-extended-running .synth-spinner {
+  margin-bottom: 4px;
+}
+.synth-extended-stage {
+  color: #00d4ff;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.synth-extended-stage::first-letter { text-transform: uppercase; }
+.synth-extended-elapsed {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.78rem;
+  color: #888;
+}
+
+.synth-budget-notice {
+  border: 1px solid #f59e0b;
+  background: rgba(245, 158, 11, 0.08);
+  border-radius: 6px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.synth-budget-title {
+  margin: 0;
+  color: #fbbf24;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.synth-budget-explain {
+  margin: 0;
+  color: #ddd;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.synth-budget-retry {
+  margin: 0;
+  color: #fbbf24;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+.synth-budget-tips {
+  font-size: 0.85rem;
+  color: #ccc;
+}
+.synth-budget-tips ul {
+  margin: 6px 0 0 0;
+  padding-left: 22px;
+}
+.synth-budget-tips li {
+  margin: 3px 0;
+}
+.synth-budget-tips strong {
+  color: #e0e0ff;
+}

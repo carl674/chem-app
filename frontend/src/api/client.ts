@@ -227,6 +227,35 @@ export async function lookupSynthesis(smiles: string): Promise<SynthesisCascadeR
   return data;
 }
 
+export interface SynthesisJobStart {
+  job_id: string;
+  poll_url: string;
+}
+
+export interface SynthesisJobStatus {
+  job_id: string;
+  smiles: string;
+  status: 'running' | 'done' | 'failed';
+  current_stage: number | null;
+  current_stage_name: string | null;
+  audit_so_far: SynthesisAuditEntry[];
+  result: SynthesisCascadeResult | null;
+  started_at: string;
+  finished_at: string | null;
+  elapsed_ms: number;
+  error: string | null;
+}
+
+export async function startSynthesisExtended(smiles: string): Promise<SynthesisJobStart> {
+  const { data } = await api.post('/synthesis/lookup-extended', { smiles });
+  return data;
+}
+
+export async function pollSynthesisJob(jobId: string): Promise<SynthesisJobStatus> {
+  const { data } = await api.get(`/synthesis/jobs/${encodeURIComponent(jobId)}`);
+  return data;
+}
+
 export async function lookupMoleculeNames(smiles: string, lang: string = 'en'): Promise<MoleculeNames> {
   const { data } = await api.post('/molecules/names', { smiles, lang });
   return data;
