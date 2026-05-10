@@ -14,7 +14,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import time
-from typing import Optional
+from typing import Awaitable, Callable, Optional
 
 from rdkit import Chem
 from rdkit.Chem import SaltRemover
@@ -82,8 +82,32 @@ async def _run_provider(
     )
 
 
-async def find_routes(smiles: str) -> CascadeResult:
-    """Run the cascade for one SMILES. Always returns a CascadeResult."""
+StageEventCallback = Callable[[str, AuditEntry], Awaitable[None] | None]
+
+
+async def _emit(cb: Optional[StageEventCallback], event_type: str, entry: AuditEntry) -> None:
+    """Call the optional stage-event callback. Sync or async, both supported."""
+    if cb is None:
+        return
+    result = cb(event_type, entry)
+    if asyncio.iscoroutine(result):
+        await result
+
+
+async def find_routes(
+    smiles: str,
+    stages: Optional[set[int]] = None,
+    on_stage_event: Optional[StageEventCallback] = None,
+) -> CascadeResult:
+    """Run the cascade for one SMILES. Always returns a CascadeResult.
+
+    stages: set of priorities to include (default = all 1..5). Pass 1 uses
+            {1, 2, 3}, Pass 2 uses {4, 5}.
+    on_stage_event: optional callback fired with (event_type, AuditEntry) at
+            stage start and end. event_type is "start" | "end". Used by the
+            job_store to push live status into JobState while polling clients
+            see real stage progress instead of a frozen "running" string.
+    """
     canonical = _canonicalize(smiles)
     if canonical is None:
         return CascadeResult(
@@ -101,6 +125,8 @@ async def find_routes(smiles: str) -> CascadeResult:
     budget_guard = get_budget_guard()
 
     for provider in sorted(_PROVIDERS, key=lambda p: p.priority):
+        if stages is not None and provider.priority not in stages:
+            continue
         # Budget gate (paid providers only).
         if budget_guard.is_exhausted(provider.name):
             audit.append(AuditEntry(
@@ -131,8 +157,12 @@ async def find_routes(smiles: str) -> CascadeResult:
                 ))
                 continue
 
+        await _emit(on_stage_event, "start", AuditEntry(
+            stage=provider.priority, name=provider.name, status="running", ms=0,
+        ))
         routes, entry = await _run_provider(provider, canonical)
         audit.append(entry)
+        await _emit(on_stage_event, "end", entry)
 
         if routes:
             if cache is not None and provider.cache_ttl is not None:

@@ -3,6 +3,13 @@
 # Weitergabe an Dritte strengstens untersagt / Redistribution strictly prohibited
 # =============================================================================
 
+# Load .env BEFORE any other imports so modules reading env vars at import time
+# (e.g. claude_fallback) see the correct values. load_dotenv() is non-destructive:
+# Render-set env vars take precedence over the local .env file.
+from pathlib import Path
+from dotenv import load_dotenv
+load_dotenv(Path(__file__).parent / ".env")
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles

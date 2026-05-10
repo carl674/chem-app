@@ -939,10 +939,33 @@ def synthesis_starting_materials():
 
 @router.post("/synthesis/lookup")
 async def synthesis_lookup(req: SmilesRequest):
+    """Pass 1 — runs only Stages 1-3 (cheap, local). Stages 4+5 (IBM RXN +
+    Claude) are deferred to the lookup-extended endpoint to keep this call
+    sub-4-second-worst-case."""
     from chemistry.synthesis_providers import find_routes as cascade_find_routes
     from dataclasses import asdict
-    result = await cascade_find_routes(req.smiles)
+    result = await cascade_find_routes(req.smiles, stages={1, 2, 3})
     return asdict(result)
+
+
+@router.post("/synthesis/lookup-extended", status_code=202)
+async def synthesis_lookup_extended(req: SmilesRequest):
+    """Pass 2 — starts an async background job that runs Stages 4-5 only.
+    Returns immediately with a job_id; client polls /synthesis/jobs/{id}."""
+    import asyncio
+    from chemistry.synthesis_providers.job_store import create_job, run_extended_job
+    job_id = create_job(req.smiles)
+    asyncio.create_task(run_extended_job(job_id, req.smiles))
+    return {"job_id": job_id, "poll_url": f"/api/synthesis/jobs/{job_id}"}
+
+
+@router.get("/synthesis/jobs/{job_id}")
+async def synthesis_job_status(job_id: str):
+    from chemistry.synthesis_providers.job_store import get_job
+    job = get_job(job_id)
+    if job is None:
+        raise HTTPException(status_code=404, detail=f"Job not found or expired: {job_id}")
+    return job
 
 
 # --- Polymers ---
