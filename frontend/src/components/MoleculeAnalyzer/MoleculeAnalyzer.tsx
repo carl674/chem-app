@@ -7,6 +7,7 @@ import { useLang } from '../../i18n/LanguageContext';
 import { useAnalyzerSettings } from '../../settings/AnalyzerSettings';
 import { t, td } from '../../i18n/translations';
 import SettingsPanel from './SettingsPanel';
+import SynthesisPanel from './synthesis/SynthesisPanel';
 import './MoleculeAnalyzer.css';
 
 const EXAMPLES: { en: string; de: string; smiles: string }[] = [
@@ -758,6 +759,13 @@ export default function MoleculeAnalyzer() {
                   </span>
                 </div>
               ))}
+            </div>
+          )}
+
+          {cards.synthesis && (
+            <div className="result-card" style={{ gridColumn: '1 / -1' }}>
+              <h3>{t('synthLookup.title', lang)}</h3>
+              <SynthesisPanel smiles={analysis.smiles} />
             </div>
           )}
         </div>

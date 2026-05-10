@@ -15,6 +15,7 @@ const CARD_KEYS: { key: keyof AnalyzerCards; translationKey: string }[] = [
   { key: 'estimatedProperties', translationKey: 'settings.estimatedProperties' },
   { key: 'spectroscopy', translationKey: 'settings.spectroscopy' },
   { key: 'vsepr', translationKey: 'settings.vsepr' },
+  { key: 'synthesis', translationKey: 'settings.synthesis' },
 ];
 
 export default function SettingsPanel() {

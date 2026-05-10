@@ -14,6 +14,7 @@ export interface AnalyzerCards {
   drugLikeness: boolean;
   spectroscopy: boolean;
   vsepr: boolean;
+  synthesis: boolean;
 }
 
 const DEFAULT_CARDS: AnalyzerCards = {
@@ -30,6 +31,7 @@ const DEFAULT_CARDS: AnalyzerCards = {
   drugLikeness: true,
   spectroscopy: true,
   vsepr: true,
+  synthesis: true,
 };
 
 const STORAGE_KEY = 'chemlab-analyzer-cards';

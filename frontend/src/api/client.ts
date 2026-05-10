@@ -172,6 +172,61 @@ export interface MoleculeNames {
   cid: number | null;
 }
 
+// --- Synthesis Cascade Lookup ---
+
+export type SynthesisConfidence = 'verified' | 'high' | 'medium' | 'low';
+
+export interface SynthesisStep {
+  step: number;
+  forward_en: string;
+  forward_de: string;
+  retro_en: string;
+  retro_de: string;
+  reactants: string[];
+  product: string;
+  reagents: string;
+  reaction_type: string;
+  reactant_smiles: string[];
+  product_smiles: string;
+}
+
+export interface SynthesisRoute {
+  id: string;
+  target_smiles: string;
+  target_en: string;
+  target_de: string;
+  difficulty: string;
+  steps: SynthesisStep[];
+  source: string;
+  source_badge_en: string;
+  source_badge_de: string;
+  confidence: SynthesisConfidence;
+  disclaimer_en: string | null;
+  disclaimer_de: string | null;
+  external_url: string | null;
+}
+
+export interface SynthesisAuditEntry {
+  stage: number;
+  name: string;
+  status: 'hit' | 'miss' | 'error' | 'timeout' | 'budget_exhausted';
+  ms: number;
+  error: string | null;
+  reason: string | null;
+}
+
+export interface SynthesisCascadeResult {
+  routes: SynthesisRoute[];
+  source_stage: number;
+  tried_stages: SynthesisAuditEntry[];
+  budget_warnings: string[];
+}
+
+export async function lookupSynthesis(smiles: string): Promise<SynthesisCascadeResult> {
+  const { data } = await api.post('/synthesis/lookup', { smiles });
+  return data;
+}
+
 export async function lookupMoleculeNames(smiles: string, lang: string = 'en'): Promise<MoleculeNames> {
   const { data } = await api.post('/molecules/names', { smiles, lang });
   return data;
@@ -441,5 +496,77 @@ export async function getThermoEntropy(): Promise<any> {
 
 export async function getThermoGibbs(): Promise<any> {
   const { data } = await api.get('/thermo/gibbs');
+  return data;
+}
+
+// --- AlphaFold ---
+
+export interface AlphaFoldStructure {
+  pdb_data: string;
+  uniprot_id: string;
+  protein_name: string;
+  organism: string;
+  sequence_length: number;
+  mean_plddt: number;
+}
+
+export interface AlphaFoldSearchResult {
+  uniprot_id: string;
+  protein_name: string;
+  organism: string;
+  sequence_length: number;
+}
+
+export async function getAlphaFoldStructure(uniprotId: string): Promise<AlphaFoldStructure> {
+  const { data } = await api.get(`/alphafold/${uniprotId}`);
+  return data;
+}
+
+export async function searchAlphaFold(query: string, limit = 5): Promise<AlphaFoldSearchResult[]> {
+  const { data } = await api.get('/alphafold/search', { params: { q: query, limit } });
+  return data;
+}
+
+// --- Bio-Metabolites ---
+
+export type MetaboliteCategory = 'energy' | 'neuro' | 'lipid';
+
+export interface MetaboliteListItem {
+  cid: number;
+  name: string;
+  name_de: string;
+  role: string;
+  role_de: string;
+  category: MetaboliteCategory;
+}
+
+export interface MetaboliteDetailDTO {
+  cid: number;
+  name: string;
+  name_en: string | null;
+  name_de: string | null;
+  iupac_name: string | null;
+  molecular_formula: string;
+  molecular_weight: number;
+  smiles: string;
+  svg_2d: string | null;
+  role_en: string | null;
+  role_de: string | null;
+  category: MetaboliteCategory | null;
+  image_url: string | null;
+}
+
+export async function getMetaboliteList(): Promise<MetaboliteListItem[]> {
+  const { data } = await api.get('/biochem/metabolites');
+  return data;
+}
+
+export async function getMetaboliteDetail(
+  cidOrName: string,
+  lang: string = 'en',
+): Promise<MetaboliteDetailDTO> {
+  const { data } = await api.get(`/biochem/metabolite/${encodeURIComponent(cidOrName)}`, {
+    params: { lang },
+  });
   return data;
 }

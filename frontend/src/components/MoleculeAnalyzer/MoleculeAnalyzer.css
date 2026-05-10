@@ -726,3 +726,300 @@
 }
 .vsepr-central-label { font-size: 0.75rem; color: #888; margin-right: 8px; }
 .vsepr-central-value { font-size: 0.9rem; color: #00d4ff; font-weight: 600; }
+
+/* === Synthesis Lookup (Cascade) — in-analyzer card === */
+
+.synth-panel-empty,
+.synth-panel-loading,
+.synth-panel-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  color: #888;
+  font-size: 0.85rem;
+}
+
+.synth-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #1e1e3a;
+  border-top-color: #00d4ff;
+  border-radius: 50%;
+  animation: synth-spin 0.8s linear infinite;
+}
+
+@keyframes synth-spin {
+  to { transform: rotate(360deg); }
+}
+
+.synth-panel-error {
+  color: #ff6b6b;
+}
+.synth-error-msg {
+  font-size: 0.75rem;
+  color: #888;
+  font-family: monospace;
+}
+.synth-retry-btn,
+.synth-extended-btn {
+  background: #1a1a3a;
+  color: #00d4ff;
+  border: 1px solid #00d4ff;
+  border-radius: 4px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.synth-extended-btn:disabled {
+  color: #555;
+  border-color: #2a2a4a;
+  cursor: not-allowed;
+}
+
+.synth-no-routes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 8px;
+}
+.synth-no-routes-msg {
+  color: #aaa;
+  font-size: 0.9rem;
+  margin: 0;
+}
+.synth-extended-hint {
+  font-size: 0.7rem;
+  color: #666;
+  font-style: italic;
+  margin: 0;
+  text-align: center;
+}
+
+.synth-routes {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.synth-route {
+  border: 1px solid #1e1e3a;
+  border-radius: 6px;
+  padding: 12px;
+  background: #0a0a1e;
+}
+.synth-route-header {
+  margin-bottom: 10px;
+}
+.synth-route-badges {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.synth-route-target {
+  font-size: 1rem;
+  color: #e0e0ff;
+  margin: 4px 0;
+  font-weight: 600;
+}
+.synth-route-smiles {
+  font-size: 0.75rem;
+  color: #888;
+  font-family: monospace;
+  display: block;
+  word-break: break-all;
+}
+
+.synth-en-hint {
+  font-size: 0.7rem;
+  color: #888;
+  margin-bottom: 6px;
+  font-style: italic;
+}
+
+.synth-disclaimer {
+  font-size: 0.75rem;
+  color: #fbbf24;
+  background: #2a1f08;
+  border: 1px solid #f59e0b;
+  border-radius: 4px;
+  padding: 6px 10px;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.synth-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.synth-step {
+  border-top: 1px dashed #1e1e3a;
+  padding-top: 10px;
+}
+.synth-step:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+.synth-step-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.synth-step-header strong {
+  color: #00d4ff;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.synth-reaction-type {
+  font-size: 0.7rem;
+  color: #888;
+  font-family: monospace;
+  background: #1a1a30;
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+.synth-step-descr {
+  font-size: 0.8rem;
+  color: #ccc;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.synth-descr-line {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+}
+.synth-descr-label {
+  color: #888;
+  min-width: 90px;
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.synth-step-descr code {
+  background: #1a1a30;
+  color: #fbbf24;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 0.78rem;
+}
+
+.synth-step-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: #fdfdfd;
+  border-radius: 4px;
+  padding: 8px;
+}
+.synth-reactants {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.synth-reactants .synth-mol-cell + .synth-mol-cell::before {
+  content: '+';
+  color: #555;
+  font-size: 1rem;
+  margin: 0 4px;
+  align-self: center;
+}
+.synth-mol-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 120px;
+}
+.synth-mol-cell svg {
+  max-width: 140px;
+  max-height: 100px;
+}
+.synth-mol-skeleton {
+  width: 140px;
+  height: 100px;
+  background: #f3f4f6;
+  border-radius: 4px;
+}
+.synth-mol-label {
+  font-size: 0.7rem;
+  color: #444;
+  text-align: center;
+  max-width: 140px;
+  word-break: break-word;
+}
+.synth-arrow {
+  font-size: 1.4rem;
+  color: #666;
+}
+
+.synth-external-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: #00d4ff;
+  text-decoration: none;
+}
+.synth-external-link:hover { text-decoration: underline; }
+
+/* Audit trail */
+.synth-audit {
+  margin-top: 12px;
+  border-top: 1px solid #1e1e3a;
+  padding-top: 10px;
+}
+.synth-audit-toggle {
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 0.75rem;
+  cursor: pointer;
+  padding: 0;
+}
+.synth-audit-toggle:hover { color: #00d4ff; }
+.synth-audit-list {
+  list-style: none;
+  padding: 8px 0 0 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.synth-audit-row {
+  display: flex;
+  gap: 10px;
+  font-size: 0.75rem;
+  font-family: monospace;
+  align-items: baseline;
+}
+.synth-audit-icon { width: 14px; text-align: center; }
+.synth-audit-stage { color: #666; min-width: 56px; }
+.synth-audit-name { color: #ccc; min-width: 70px; }
+.synth-audit-status { min-width: 90px; }
+.synth-audit-ms { color: #555; }
+.synth-audit-err { color: #ff6b6b; font-style: italic; }
+
+.synth-audit-hit              .synth-audit-icon,
+.synth-audit-hit              .synth-audit-status { color: #10b981; }
+.synth-audit-miss             .synth-audit-icon,
+.synth-audit-miss             .synth-audit-status { color: #666; }
+.synth-audit-error            .synth-audit-icon,
+.synth-audit-error            .synth-audit-status { color: #ff6b6b; }
+.synth-audit-timeout          .synth-audit-icon,
+.synth-audit-timeout          .synth-audit-status { color: #fbbf24; }
+.synth-audit-budget_exhausted .synth-audit-icon,
+.synth-audit-budget_exhausted .synth-audit-status { color: #f59e0b; }
