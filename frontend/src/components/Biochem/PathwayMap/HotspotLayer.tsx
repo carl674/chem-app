@@ -26,6 +26,7 @@ export default function HotspotLayer({ hotspots, onAction }: Props) {
               if (e.key === 'Enter' || e.key === ' ') onAction(h.action);
             }}
           >
+            <title>{label}</title>
             <circle className="bio-pw-hotspot-pulse" r={r + 8} />
             <circle className="bio-pw-hotspot-core" r={r} />
             <text className="bio-pw-hotspot-label" y={r + 22} textAnchor="middle">

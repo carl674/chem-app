@@ -3480,3 +3480,17 @@
     animation: none !important;
   }
 }
+
+/* Pass 2 — Hover affordance for clickable inspectables */
+.bio-pw-inspectable {
+  cursor: pointer;
+  transition: filter 0.12s ease-out;
+}
+.bio-pw-inspectable:hover {
+  filter: brightness(1.12);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bio-pw-inspectable {
+    transition: none;
+  }
+}
