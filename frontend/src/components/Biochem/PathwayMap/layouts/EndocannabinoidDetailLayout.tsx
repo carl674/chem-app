@@ -172,7 +172,7 @@ function EndocannabinoidDetailLayout({ hotspots, onHotspotAction, onInspect }: P
 
   return (
     <svg
-      viewBox="0 0 1400 900"
+      viewBox="0 -60 1400 960"
       preserveAspectRatio="xMidYMid meet"
       className="bio-pw-svg bio-pw-neuro-svg"
     >
@@ -237,13 +237,13 @@ function EndocannabinoidDetailLayout({ hotspots, onHotspotAction, onInspect }: P
       </defs>
 
       {/* ===== Background ===== */}
-      <rect x="0" y="0" width="1400" height="900" fill="#fbf8ee" />
-      <rect x="0" y="0" width="1400" height="900" fill="url(#ecb-membrane-pattern)" opacity="0.04" />
+      <rect x="0" y="-60" width="1400" height="960" fill="#fbf8ee" />
+      <rect x="0" y="-60" width="1400" height="960" fill="url(#ecb-membrane-pattern)" opacity="0.04" />
 
       {/* Title */}
       <text
         x="700"
-        y="28"
+        y="-32"
         textAnchor="middle"
         className="bio-pw-stage-title"
         fontSize="22"
@@ -255,7 +255,7 @@ function EndocannabinoidDetailLayout({ hotspots, onHotspotAction, onInspect }: P
           'Endocannabinoid-System — der retrograde Botenstoff'
         )}
       </text>
-      <text x="700" y="50" textAnchor="middle" fontSize="13" fill="#5d7a30" fontStyle="italic">
+      <text x="700" y="-10" textAnchor="middle" fontSize="13" fill="#5d7a30" fontStyle="italic">
         {t(
           '2-AG · anandamide · CB1 · DSI / DSE · synthesised on demand',
           '2-AG · Anandamid · CB1 · DSI / DSE · bedarfsabhängig synthetisiert'

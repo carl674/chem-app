@@ -376,7 +376,7 @@ function BrainOverviewLayout({ hotspots, onHotspotAction, onInspect }: Props) {
       {/* Hypothalamus */}
       <g pointerEvents="none">
         <path d="M 690 480 q 30 -10 70 0 q 20 6 30 22 q -40 18 -90 8 q -16 -3 -10 -30 z" fill="#f0d2c0" stroke="#3a2e1f" strokeWidth="1" />
-        <text x="715" y="494" textAnchor="middle" fontSize="9" fill="#3a2e1f" fontStyle="italic">{t('Hypothalamus', 'Hypothalamus')}</text>
+        <text x="715" y="472" textAnchor="middle" fontSize="9" fill="#3a2e1f" fontStyle="italic">{t('Hypothalamus', 'Hypothalamus')}</text>
       </g>
 
       {/* TMN — tuberomammillary nucleus (in hypothalamus) */}
@@ -558,7 +558,7 @@ function BrainOverviewLayout({ hotspots, onHotspotAction, onInspect }: Props) {
         <g className="bio-pw-anim-nt-pulse">
           <ellipse cx="595" cy="490" rx="12" ry="5" fill="var(--nt-ach)" stroke="#6b4f08" strokeWidth="0.9" />
         </g>
-        <text x="608" y="494" fontSize="10" fill="#3a2e1f" fontWeight="600" pointerEvents="none">NBM</text>
+        <text x="608" y="482" fontSize="10" fill="#3a2e1f" fontWeight="600" pointerEvents="none">NBM</text>
       </g>
 
       {/* Dorsal horn — at spinal cord */}
@@ -849,7 +849,7 @@ function BrainOverviewLayout({ hotspots, onHotspotAction, onInspect }: Props) {
         className="bio-pw-inspectable bio-pw-disease-marker"
         onClick={inspect('alzheimers')}
         style={{ cursor: 'pointer' }}
-        transform="translate(580, 460)"
+        transform="translate(560, 450)"
       >
         <circle cx="0" cy="0" r="11" fill="#fff5e6" stroke="#7a3a1a" strokeWidth="1.1" />
         <text x="0" y="3" textAnchor="middle" fontSize="10" fill="#7a3a1a" fontWeight="700">AD</text>

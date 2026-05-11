@@ -736,7 +736,7 @@ function PharmacologyOverlayLayout({ hotspots, onHotspotAction, onInspect }: Pro
             <text x={x + 10} y={y + 16} fontSize="10" fontWeight="bold" fill="#3a2e1f">
               {t(m.title, m.titleDe)}
             </text>
-            <text x={x + 10} y={y + 30} fontSize="8" fill="#5b4327" fontStyle="italic">
+            <text x={x + 10} y={y + 32} fontSize="10" fill="#3a2e1f">
               {t(m.sub, m.subDe)}
             </text>
           </>
@@ -761,10 +761,10 @@ function PharmacologyOverlayLayout({ hotspots, onHotspotAction, onInspect }: Pro
           <g key={r.id} className="bio-pw-inspectable" onClick={inspect(r.id)}>
             <rect x={x} y={y} width={w} height={h} rx="5" fill={r.fill} stroke={r.color} strokeWidth="1.4" />
             <circle cx={x + 12} cy={y + h / 2} r="6" fill={r.color} stroke="#3a2e1f" strokeWidth="0.6" />
-            <text x={x + 24} y={y + 16} fontSize="9.5" fontWeight="bold" fill="#3a2e1f">
+            <text x={x + 24} y={y + 16} fontSize="10" fontWeight="bold" fill="#3a2e1f">
               {t(r.label, r.labelDe)}
             </text>
-            <text x={x + 24} y={y + 28} fontSize="7" fill="#5b4327" fontStyle="italic">
+            <text x={x + 24} y={y + 30} fontSize="10" fill="#3a2e1f">
               {t(`system: ${r.id.replace('-', ' ')}`, `System: ${r.id.replace('-', ' ')}`)}
             </text>
           </g>
