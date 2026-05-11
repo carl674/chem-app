@@ -5,11 +5,13 @@ import AminoAcidsTab from './AminoAcidsTab';
 import NucleobasesTab from './NucleobasesTab';
 import ProteinsTab from './ProteinsTab';
 import ProteinViewer from './ProteinViewer';
+import PathwaysTab from './PathwaysTab';
+import { BiochemProvider } from './BiochemContext';
 import './Biochem.css';
 
-type Tab = 'amino' | 'nucleobases' | 'proteins' | 'viewer3d';
+type Tab = 'amino' | 'nucleobases' | 'proteins' | 'viewer3d' | 'pathways';
 
-export default function BiochemPage() {
+function BiochemPageInner() {
   const { lang } = useLang();
   const [tab, setTab] = useState<Tab>('amino');
 
@@ -32,12 +34,26 @@ export default function BiochemPage() {
         <button className={tab === 'viewer3d' ? 'active' : ''} onClick={() => setTab('viewer3d')}>
           {td('bio.tab3DViewer', lang)}
         </button>
+        <button className={tab === 'pathways' ? 'active' : ''} onClick={() => setTab('pathways')}>
+          {td('bio.tabPathways', lang)}
+        </button>
       </div>
 
-      {tab === 'amino' && <AminoAcidsTab />}
-      {tab === 'nucleobases' && <NucleobasesTab />}
-      {tab === 'proteins' && <ProteinsTab />}
-      {tab === 'viewer3d' && <ProteinViewer />}
+      <div>
+        {tab === 'amino' && <AminoAcidsTab />}
+        {tab === 'nucleobases' && <NucleobasesTab />}
+        {tab === 'proteins' && <ProteinsTab />}
+        {tab === 'viewer3d' && <ProteinViewer />}
+        {tab === 'pathways' && <PathwaysTab />}
+      </div>
     </div>
+  );
+}
+
+export default function BiochemPage() {
+  return (
+    <BiochemProvider>
+      <BiochemPageInner />
+    </BiochemProvider>
   );
 }

@@ -1497,3 +1497,1986 @@
     max-height: 150px;
   }
 }
+/* ============================================================
+   Pathway UI module — CSS rules
+   Auto-extracted from Biochem.css workdir snapshot.
+   Keeps: rules with .bio-pw- in selector + @keyframes bio-pw-*
+   Drops: bio-edp-*, bio-aa-link-*, bio-met-* (sibling features)
+   ============================================================ */
+
+.bio-pw-tab {
+  padding: 4px 0 0 0;
+}
+.bio-pw-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+.bio-pw-card {
+  background: #fbf3e0;
+  border: 1.5px solid #6b5a3e;
+  border-radius: 4px;
+  padding: 16px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  color: #3a2e1f;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 2px 2px 0 rgba(58, 46, 31, 0.15);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.bio-pw-card:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 rgba(58, 46, 31, 0.18);
+}
+.bio-pw-card-name {
+  color: #3a2e1f;
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-family: Georgia, "Times New Roman", serif;
+}
+.bio-pw-card-desc {
+  color: #6b5a3e;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+.bio-pw-card-cta {
+  margin-top: 6px;
+  font-size: 0.82rem;
+  color: #6e3b1f;
+  font-weight: 600;
+  font-style: italic;
+}
+.bio-pw-mapview {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "top  side"
+    "canv side";
+  gap: 12px;
+  height: calc(100vh - 150px);
+  min-height: 640px;
+}
+@media (max-width: 900px) {
+  .bio-pw-mapview {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "top"
+      "canv"
+      "side";
+    height: auto;
+  }
+}
+.bio-pw-hud-top {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.bio-pw-hud-side {
+  grid-area: side;
+  background: #f5e8c9;
+  border: 1.5px solid #6b5a3e;
+  border-radius: 4px;
+  padding: 16px;
+  font-size: 0.92rem;
+  color: #3a2e1f;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 2px 2px 0 rgba(58, 46, 31, 0.12);
+}
+.bio-pw-hud-close {
+  background: #fbf3e0;
+  color: #3a2e1f;
+  border: 1.5px solid #6b5a3e;
+  border-radius: 3px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+}
+.bio-pw-hud-close:hover {
+  background: #f4e0a2;
+}
+.bio-pw-hud-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+}
+.bio-pw-hud-crumb {
+  background: #fbf3e0;
+  color: #6b5a3e;
+  border: 1.5px solid #c9b787;
+  border-radius: 3px;
+  padding: 3px 12px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+.bio-pw-hud-crumb:hover {
+  color: #3a2e1f;
+  border-color: #6b5a3e;
+}
+.bio-pw-hud-crumb-current {
+  color: #3a2e1f;
+  font-weight: 700;
+  font-family: Georgia, "Times New Roman", serif;
+}
+.bio-pw-hud-sep {
+  color: #c9b787;
+}
+.bio-pw-hud-title {
+  color: #3a2e1f;
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-family: Georgia, "Times New Roman", serif;
+}
+.bio-pw-hud-subtitle {
+  color: #6b5a3e;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: -2px;
+}
+.bio-pw-hud-desc {
+  color: #3a2e1f;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  margin: 6px 0 0 0;
+}
+.bio-pw-hud-jumps {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed #c9b787;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bio-pw-hud-jumps-label {
+  color: #6b5a3e;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.bio-pw-hud-jump {
+  background: #fbf3e0;
+  color: #3a2e1f;
+  border: 1.5px solid #c9b787;
+  border-radius: 3px;
+  padding: 7px 10px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.88rem;
+  text-align: left;
+  font-weight: 500;
+}
+.bio-pw-hud-jump:hover {
+  border-color: #6e3b1f;
+}
+.bio-pw-hud-jump.is-active {
+  background: #f4e0a2;
+  border-color: #6e3b1f;
+  color: #3a2e1f;
+  font-weight: 700;
+}
+.bio-pw-canvas {
+  grid-area: canv;
+  position: relative;
+  background: #fbf3e0;
+  border: 1.5px solid #6b5a3e;
+  border-radius: 4px;
+  overflow: hidden;
+  min-height: 580px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4),
+              2px 2px 0 rgba(58, 46, 31, 0.12);
+}
+.bio-pw-tc-wrap {
+  width: 100% !important;
+  height: 100% !important;
+}
+.bio-pw-tc-content {
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+.bio-pw-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.bio-pw-zoom-controls {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 5;
+}
+.bio-pw-zoom-controls button {
+  width: 34px;
+  height: 34px;
+  background: #f5e8c9;
+  color: #3a2e1f;
+  border: 1.5px solid #6b5a3e;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 1.05rem;
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1;
+}
+.bio-pw-zoom-controls button:hover {
+  background: #f4e0a2;
+}
+.bio-pw-hotspot { cursor: pointer; }
+.bio-pw-hotspot-core {
+  fill: rgba(110, 59, 31, 0.12);
+  stroke: #6e3b1f;
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+  transition: fill 120ms ease;
+}
+.bio-pw-hotspot:hover .bio-pw-hotspot-core,
+.bio-pw-hotspot:focus .bio-pw-hotspot-core {
+  fill: rgba(110, 59, 31, 0.28);
+  outline: none;
+}
+.bio-pw-hotspot-pulse {
+  fill: none;
+  stroke: rgba(110, 59, 31, 0.55);
+  stroke-width: 2;
+  opacity: 0.6;
+  animation: bio-pw-pulse 1.8s ease-out infinite;
+}
+@keyframes bio-pw-pulse {
+  0%   { transform: scale(0.7); opacity: 0.7; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+.bio-pw-hotspot-label {
+  fill: #3a2e1f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 600;
+  pointer-events: none;
+}
+.bio-pw-mito-ims-fill { fill: #f4e0a2; }
+.bio-pw-mito-matrix-fill { fill: #fbe6c2; }
+.bio-pw-mito-outer-edge {
+  fill: none;
+  stroke: #6e3b1f;
+  stroke-width: 2.2;
+}
+.bio-pw-mito-inner-edge {
+  fill: none;
+  stroke: #4a6b34;
+  stroke-width: 1.8;
+}
+.bio-pw-mito-cristae-stack rect {
+  fill: #f4e0a2;        /* lumen = IMS color */
+  stroke: #4a6b34;
+  stroke-width: 1.6;
+}
+.bio-pw-mito-ribo {
+  fill: #6b5a3e;
+}
+.bio-pw-mito-mtdna {
+  fill: none;
+  stroke: #9b2226;
+  stroke-width: 1.8;
+}
+.bio-pw-mito-mtdna-inner {
+  fill: none;
+  stroke: rgba(155, 34, 38, 0.5);
+  stroke-width: 1;
+  stroke-dasharray: 2 2;
+}
+.bio-pw-mito-granule {
+  fill: #bb9457;
+  stroke: #6e3b1f;
+  stroke-width: 1;
+}
+.bio-pw-mito-callout-frame {
+  fill: #fbf3e0;
+  stroke: #6b5a3e;
+  stroke-width: 1.5;
+}
+.bio-pw-mito-callout-line {
+  stroke: #6b5a3e;
+  stroke-width: 1;
+  stroke-dasharray: 2 2;
+}
+.bio-pw-mito-callout-title {
+  fill: #3a2e1f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11px;
+  font-weight: 700;
+  font-style: italic;
+}
+.bio-pw-mito-pl-head {
+  fill: #d27a3a;
+  stroke: #6e3b1f;
+  stroke-width: 0.5;
+}
+.bio-pw-mito-pl-tail {
+  fill: none;
+  stroke: #a87842;
+  stroke-width: 1;
+}
+.bio-pw-mito-leader line {
+  stroke: #3a2e1f;
+  stroke-width: 1;
+}
+.bio-pw-mito-leader circle {
+  fill: #3a2e1f;
+}
+.bio-pw-mito-leader text {
+  fill: #3a2e1f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 500;
+}
+.bio-pw-mito-pointer {
+  stroke: rgba(110, 59, 31, 0.5);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.bio-pw-cm-ims { fill: #f4e0a2; }
+.bio-pw-cm-matrix { fill: #fbe6c2; }
+.bio-pw-cm-label {
+  fill: #3a2e1f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 600;
+}
+.bio-pw-cm-outer {
+  stroke: #6e3b1f;
+  stroke-width: 1.8;
+  stroke-dasharray: 5 4;
+}
+.bio-pw-cm-outer-label {
+  fill: #6b5a3e;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11px;
+  font-style: italic;
+}
+.bio-pw-cm-bilayer .bio-pw-cm-head {
+  fill: #d27a3a;
+  stroke: #6e3b1f;
+  stroke-width: 0.6;
+}
+.bio-pw-cm-bilayer .bio-pw-cm-tail {
+  fill: none;
+  stroke: #a87842;
+  stroke-width: 1;
+}
+.bio-pw-cm-h-cluster text {
+  fill: #b53f3f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+.bio-pw-cm-h-matrix text {
+  fill: rgba(181, 63, 63, 0.55);
+}
+.bio-pw-subunit-line {
+  stroke: rgba(58, 46, 31, 0.45);
+  stroke-width: 1;
+}
+.bio-pw-subunit-strong {
+  stroke: rgba(58, 46, 31, 0.75);
+  stroke-width: 1.5;
+}
+.bio-pw-complex-body {
+  stroke: #3a2e1f;
+  stroke-width: 1.6;
+}
+.bio-pw-c1 { fill: #b53f3f; }
+.bio-pw-c2 { fill: #4a6ea5; }
+.bio-pw-c3 { fill: #88a23a; }
+.bio-pw-c4 { fill: #d27a3a; }
+.bio-pw-cATP { fill: #7a5b8a; }
+.bio-pw-complex-roman {
+  fill: #fbf3e0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  font-weight: 700;
+}
+.bio-pw-complex-name {
+  fill: #3a2e1f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11px;
+  font-weight: 600;
+  font-style: italic;
+}
+.bio-pw-atp-cring {
+  fill: #a98ab8;
+  stroke: #3a2e1f;
+  stroke-width: 1;
+}
+.bio-pw-atp-stator {
+  stroke: #7a5b8a;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.bio-pw-atp-gamma {
+  stroke: #d27a3a;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.bio-pw-atp-sub {
+  fill: #fbf3e0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+.bio-pw-atp-rotate-hint path {
+  fill: none;
+  stroke: rgba(110, 59, 31, 0.6);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+.bio-pw-atp-rotate-hint polygon {
+  fill: rgba(110, 59, 31, 0.85);
+}
+.bio-pw-atp-rotate-hint text {
+  fill: rgba(110, 59, 31, 0.85);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+}
+.bio-pw-cm-substrate text {
+  fill: #3a2e1f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  font-weight: 500;
+}
+.bio-pw-cm-substrate-acc,
+.bio-pw-cm-substrate .bio-pw-cm-substrate-acc {
+  fill: #6e3b1f !important;
+  font-weight: 700 !important;
+  font-style: italic;
+}
+.bio-pw-cm-bind-site {
+  fill: #6e3b1f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10px;
+  font-weight: 700;
+  font-style: italic;
+}
+.bio-pw-cm-carrier-q circle {
+  fill: #e9c649;
+  stroke: #3a2e1f;
+  stroke-width: 1.5;
+}
+.bio-pw-cm-carrier-q text {
+  fill: #3a2e1f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11px;
+  font-weight: 700;
+}
+.bio-pw-cm-carrier-cyt circle {
+  fill: #c1355c;
+  stroke: #3a2e1f;
+  stroke-width: 1.5;
+}
+.bio-pw-cm-carrier-cyt text {
+  fill: #fbf3e0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 9px;
+  font-weight: 700;
+}
+.bio-pw-cm-arrow-line {
+  fill: none;
+  stroke: #b53f3f;
+  stroke-width: 1.6;
+}
+.bio-pw-cm-eflow .bio-pw-cm-arrow-line {
+  stroke: #1f4d8a;
+  stroke-width: 1.6;
+  stroke-dasharray: 4 3;
+}
+.bio-pw-cm-arrow-head {
+  fill: #b53f3f;
+}
+.bio-pw-cm-eflow polygon {
+  fill: #1f4d8a;
+}
+.bio-pw-cm-eminus {
+  fill: #1f4d8a;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11px;
+  font-weight: 700;
+  font-style: italic;
+}
+.bio-pw-cm-pump text {
+  fill: #b53f3f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+.bio-pw-cm-pump-down .bio-pw-cm-arrow-line {
+  stroke: #7a5b8a;
+}
+.bio-pw-cm-pump-down polygon {
+  fill: #7a5b8a;
+}
+.bio-pw-cm-pump-down text {
+  fill: #7a5b8a;
+}
+.bio-pw-stage-todo {
+  fill: #6b5a3e;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  font-style: italic;
+}
+.bio-pw-mito-cytosol-label {
+  fill: #6b5a3e;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 600;
+}
+.bio-pw-mito-cytosol-sub {
+  fill: #8a7a5a;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10px;
+  font-style: italic;
+}
+.bio-pw-mito-vdac rect {
+  fill: #fbf3e0;
+  stroke: #6e3b1f;
+  stroke-width: 1.4;
+}
+.bio-pw-mito-vdac line {
+  stroke: #6e3b1f;
+  stroke-width: 0.9;
+}
+.bio-pw-mito-crista-neck line {
+  stroke: #4a6b34;
+  stroke-width: 1.6;
+}
+.bio-pw-mito-atp-knobs line {
+  stroke: #7a5b8a;
+  stroke-width: 1.2;
+}
+.bio-pw-mito-atp-knobs circle {
+  fill: #a98ab8;
+  stroke: #4a3658;
+  stroke-width: 0.6;
+}
+.bio-pw-mito-mtdna-tick {
+  stroke: #9b2226;
+  stroke-width: 1.5;
+}
+.bio-pw-mito-krebs-cluster circle {
+  fill: #88a23a;
+  stroke: #4a6b34;
+  stroke-width: 0.7;
+}
+.bio-pw-mito-protein circle {
+  fill: #6e3b1f;
+  opacity: 0.6;
+}
+.bio-pw-mito-scale line {
+  stroke: #3a2e1f;
+  stroke-width: 1.5;
+}
+.bio-pw-mito-scale text {
+  fill: #3a2e1f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11px;
+  font-weight: 700;
+  font-style: italic;
+}
+.bio-pw-cm-vdac rect {
+  fill: #fbf3e0;
+  stroke: #6e3b1f;
+  stroke-width: 1.4;
+}
+.bio-pw-cm-vdac line {
+  stroke: #6e3b1f;
+  stroke-width: 0.8;
+}
+.bio-pw-cm-vdac-label {
+  fill: #6b5a3e;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10px;
+  font-style: italic;
+}
+.bio-pw-cm-label-sub {
+  fill: #6e3b1f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  font-weight: 700;
+  font-style: italic;
+}
+.bio-pw-cm-psi-plus text {
+  fill: #b53f3f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+.bio-pw-cm-psi-minus text {
+  fill: #1f4d8a;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+.bio-pw-cof-fmn { fill: #f4d35e; stroke: #6e3b1f; stroke-width: 0.8; }
+.bio-pw-cof-fes { fill: #6b3a1a; stroke: #2c1a08; stroke-width: 0.8; }
+.bio-pw-cof-heme { fill: #9b2226; stroke: #4a0d0d; stroke-width: 0.8; }
+.bio-pw-cof-hemec { fill: #c1355c; stroke: #4a0d0d; stroke-width: 0.8; }
+.bio-pw-cof-cu { fill: #4a8aa5; stroke: #1f4d8a; stroke-width: 0.8; }
+.bio-pw-cof-label {
+  fill: #fbf3e0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 9px;
+  font-weight: 700;
+  font-style: italic;
+}
+.bio-pw-cof-label-tiny {
+  fill: #fbf3e0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 8px;
+  font-weight: 700;
+}
+.bio-pw-complex-cof {
+  fill: #6b5a3e;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 9.5px;
+  font-style: italic;
+}
+.bio-pw-cm-pool-label {
+  fill: #6b5a3e;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10px;
+  font-style: italic;
+  font-weight: 600;
+}
+.bio-pw-cANT { fill: #c98a3a; }
+.bio-pw-cPiC { fill: #6e8c5a; }
+.bio-pw-cm-source-arrow {
+  fill: none;
+  stroke: #88a23a;
+  stroke-width: 1.6;
+  stroke-dasharray: 4 3;
+}
+.bio-pw-cm-source-head {
+  fill: #88a23a;
+}
+.bio-pw-cm-source-label {
+  fill: #4a6b34;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11px;
+  font-style: italic;
+  font-weight: 600;
+}
+.bio-pw-cm-cytosol-note {
+  fill: #6b5a3e;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10px;
+  font-style: italic;
+}
+.bio-pw-cm-arrow-dotted {
+  stroke-dasharray: 2 3;
+  stroke: #6b5a3e;
+}
+.bio-pw-cm-substrate-text {
+  fill: #3a2e1f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11px;
+  font-weight: 600;
+}
+.bio-pw-cm-summary text {
+  fill: #3a2e1f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 600;
+}
+.bio-pw-cof-legend-frame {
+  fill: rgba(251, 243, 224, 0.92);
+  stroke: #6b5a3e;
+  stroke-width: 1.2;
+  stroke-dasharray: 3 2;
+}
+.bio-pw-cof-legend-title {
+  fill: #3a2e1f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11px;
+  font-weight: 700;
+  font-style: italic;
+}
+.bio-pw-cof-legend-text {
+  fill: #3a2e1f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10px;
+}
+.bio-pw-cof-legend-q {
+  fill: #e9c649;
+  stroke: #6e3b1f;
+  stroke-width: 0.8;
+}
+.bio-pw-inspectable {
+  cursor: pointer;
+}
+.bio-pw-inspectable:hover {
+  filter: brightness(1.18) saturate(1.1);
+}
+.bio-pw-inspectable:hover rect,
+.bio-pw-inspectable:hover circle,
+.bio-pw-inspectable:hover ellipse {
+  stroke-width: 2.4;
+}
+.bio-pw-mito-ribo-hover {
+  fill: transparent;
+  stroke: none;
+  pointer-events: all;
+}
+.bio-pw-inspectable:hover .bio-pw-mito-ribo-hover {
+  fill: rgba(110, 59, 31, 0.18);
+}
+.bio-pw-inspector {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 360px;
+  max-height: calc(100% - 28px);
+  overflow: auto;
+  background: #fbf3e0;
+  border: 1.8px solid #6b5a3e;
+  border-radius: 5px;
+  padding: 14px 16px 16px;
+  box-shadow: 4px 4px 0 rgba(58, 46, 31, 0.18);
+  color: #3a2e1f;
+  z-index: 10;
+}
+.bio-pw-inspector-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.bio-pw-inspector-cat {
+  color: #6e3b1f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-style: italic;
+  font-weight: 600;
+}
+.bio-pw-inspector-close {
+  background: transparent;
+  border: 1.4px solid #6b5a3e;
+  color: #3a2e1f;
+  width: 26px;
+  height: 26px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+.bio-pw-inspector-close:hover {
+  background: #f4e0a2;
+}
+.bio-pw-inspector-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #3a2e1f;
+  margin: 0 0 4px 0;
+}
+.bio-pw-inspector-short {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: #6b5a3e;
+  margin: 0 0 10px 0;
+  line-height: 1.45;
+}
+.bio-pw-inspector-long {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #3a2e1f;
+  margin: 0 0 10px 0;
+}
+.bio-pw-inspector-func {
+  background: #f4e0a2;
+  border-left: 3px solid #6e3b1f;
+  padding: 6px 10px;
+  margin: 8px 0;
+  font-size: 0.86rem;
+  color: #3a2e1f;
+}
+.bio-pw-inspector-func-label {
+  font-weight: 700;
+  font-family: Georgia, "Times New Roman", serif;
+}
+.bio-pw-inspector-facts {
+  margin: 6px 0 10px 0;
+  padding-left: 18px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #3a2e1f;
+}
+.bio-pw-inspector-facts li {
+  margin: 2px 0;
+}
+.bio-pw-inspector-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+.bio-pw-inspector-meta-pill {
+  background: #fbf3e0;
+  border: 1.2px solid #c9b787;
+  border-radius: 3px;
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  color: #6b5a3e;
+}
+.bio-pw-inspector-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+.bio-pw-inspector-action {
+  background: #f5e8c9;
+  border: 1.5px solid #6e3b1f;
+  border-radius: 3px;
+  padding: 7px 12px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #3a2e1f;
+  cursor: pointer;
+  text-align: left;
+}
+.bio-pw-inspector-action:hover {
+  background: #f4e0a2;
+}
+.bio-pw-inspector-action-primary {
+  background: #6e3b1f;
+  color: #fbf3e0;
+  border-color: #3a2e1f;
+}
+.bio-pw-inspector-action-primary:hover {
+  background: #5a2e16;
+  color: #fbf3e0;
+}
+.bio-pw-stage-title-svg {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 18px;
+  font-weight: 700;
+  fill: #3a2e1f;
+  letter-spacing: 0.02em;
+}
+.bio-pw-cm-pump-label {
+  font-size: 12px;
+  fill: #3a2e1f;
+  font-weight: 700;
+}
+.bio-pw-cm-pump-tally {
+  font-size: 12px;
+  fill: #3a2e1f;
+  font-style: italic;
+  font-weight: 600;
+}
+.bio-pw-cm-carrier-q-fill {
+  fill: #f4d35e;
+  stroke: #6b3a1a;
+  stroke-width: 1.4;
+}
+.bio-pw-cm-carrier-q-text {
+  font-size: 11px;
+  fill: #3a2e1f;
+  font-weight: 700;
+  font-family: 'Georgia', serif;
+}
+.bio-pw-c1-detail-mod {
+  font-size: 13px;
+  fill: #fbf3e0;
+  font-weight: 700;
+  font-family: 'Georgia', serif;
+}
+.bio-pw-c1-detail-qpocket {
+  fill: #fbe6c2;
+  stroke: #6b3a1a;
+  stroke-width: 1.5;
+}
+.bio-pw-c2-detail-mod {
+  font-size: 12px;
+  fill: #fbf3e0;
+  font-weight: 700;
+  font-family: 'Georgia', serif;
+}
+.bio-pw-c2-detail-note {
+  fill: #fbf3e0;
+  stroke: #6e3b1f;
+  stroke-width: 1.5;
+}
+.bio-pw-c2-detail-note-text {
+  font-size: 12px;
+  fill: #3a2e1f;
+  font-weight: 700;
+}
+.bio-pw-c2-detail-note-sub {
+  font-size: 10px;
+  fill: #6b5a3e;
+  font-style: italic;
+}
+.bio-pw-c3-detail-mod {
+  font-size: 12px;
+  fill: #3a2e1f;
+  font-weight: 700;
+  font-family: 'Georgia', serif;
+}
+.bio-pw-c3-detail-mod-faint {
+  font-size: 11px;
+  fill: #3a2e1f;
+  opacity: 0.45;
+  font-family: 'Georgia', serif;
+  font-style: italic;
+}
+.bio-pw-c3-detail-rieske {
+  fill: #d8c98a;
+  stroke: #6b5a3e;
+  stroke-width: 1.5;
+}
+.bio-pw-c3-detail-q-pocket {
+  fill: #f4d35e;
+  stroke: #6b3a1a;
+  stroke-width: 1.3;
+  opacity: 0.75;
+}
+.bio-pw-c3-detail-mirror {
+  opacity: 0.55;
+}
+.bio-pw-c3-detail-swing {
+  stroke: #6b3a1a;
+  stroke-width: 1.2;
+  stroke-dasharray: 5 3;
+  fill: none;
+  opacity: 0.7;
+}
+.bio-pw-c4-detail-mod {
+  font-size: 12px;
+  fill: #fbf3e0;
+  font-weight: 700;
+  font-family: 'Georgia', serif;
+}
+.bio-pw-c4-detail-bnc {
+  fill: #f4e0a2;
+  stroke: #6b3a1a;
+  stroke-width: 1.5;
+}
+.bio-pw-c4-detail-bnc-label {
+  font-size: 10px;
+  fill: #3a2e1f;
+  font-weight: 700;
+  font-style: italic;
+}
+.bio-pw-cATP-a {
+  fill: #d27a3a;
+  stroke: #6b3a1a;
+  stroke-width: 1.6;
+}
+.bio-pw-cATP-cring {
+  fill: #b48b6a;
+  stroke: #6b3a1a;
+  stroke-width: 1.6;
+  opacity: 0.95;
+}
+.bio-pw-cATP-f1 {
+  fill: #c8a8d8;
+  stroke: #5a3a6a;
+  stroke-width: 1.8;
+}
+.bio-pw-atp-detail-f1 {
+  /* parent group; styling on children */
+}
+.bio-pw-atp-detail-alpha {
+  fill: #b08fc4;
+  stroke: #5a3a6a;
+  stroke-width: 1.4;
+}
+.bio-pw-atp-detail-beta {
+  fill: #a07ab8;
+  stroke: #4a2a5a;
+  stroke-width: 1.6;
+}
+.bio-pw-atp-detail-label {
+  font-size: 12px;
+  fill: #3a2e1f;
+  font-weight: 700;
+  font-family: 'Georgia', serif;
+}
+.bio-pw-atp-detail-c {
+  font-size: 10px;
+  fill: #fbf3e0;
+  font-weight: 700;
+}
+.bio-pw-atp-channel-label {
+  font-size: 10px;
+  fill: #6b3a1a;
+  font-style: italic;
+  font-weight: 600;
+}
+.bio-pw-atp-detail-gamma {
+  stroke: #4a2a5a;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.bio-pw-atp-detail-stator {
+  stroke: #6b5a3e;
+  stroke-width: 3;
+  fill: none;
+  stroke-linecap: round;
+}
+.bio-pw-atp-detail-state {
+  font-size: 9px;
+  fill: #3a2e1f;
+  font-style: italic;
+  font-weight: 700;
+}
+.bio-pw-atp-detail-rot {
+  font-size: 11px;
+  fill: #3a2e1f;
+  font-style: italic;
+  font-weight: 700;
+}
+.bio-pw-atp-cring-group {
+  /* parent group; styling on children */
+}
+.bio-pw-anim-e-particle {
+  fill: #00aef0;
+  stroke: #00455e;
+  stroke-width: 1;
+  filter: drop-shadow(0 0 2px rgba(0, 174, 240, 0.55));
+}
+.bio-pw-anim-h-particle {
+  fill: #d63a3a;
+  stroke: #5a1010;
+  stroke-width: 1;
+  font-family: 'Georgia', serif;
+  font-weight: 700;
+  font-size: 13px;
+}
+.bio-pw-anim-q-particle {
+  fill: #f4d35e;
+  stroke: #6b3a1a;
+  stroke-width: 1.4;
+}
+.bio-pw-anim-flow-path {
+  stroke: none;
+  fill: none;
+  pointer-events: none;
+}
+@keyframes bio-pw-anim-pump-pulse {
+  0%, 100% { opacity: 0.3; }
+  50%      { opacity: 1; }
+}
+.bio-pw-cm-pump line,
+.bio-pw-cm-pump polygon {
+  animation: bio-pw-anim-pump-pulse 1.6s ease-in-out infinite;
+}
+.bio-pw-cm-pump-down line,
+.bio-pw-cm-pump-down polygon {
+  animation: bio-pw-anim-pump-pulse 1.2s ease-in-out infinite;
+}
+@keyframes bio-pw-anim-q-bob {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(6px, -3px); }
+}
+.bio-pw-cm-carrier-q {
+  animation: bio-pw-anim-q-bob 3.4s ease-in-out infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+@keyframes bio-pw-anim-cytc-bob {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(0, -4px); }
+}
+.bio-pw-cm-carrier-cyt {
+  animation: bio-pw-anim-cytc-bob 2.6s ease-in-out infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+@keyframes bio-pw-anim-gamma-spin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.bio-pw-anim-gamma-rotate {
+  animation: bio-pw-anim-gamma-spin 4s linear infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+@keyframes bio-pw-anim-cring-spin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.bio-pw-anim-cring-rotate {
+  animation: bio-pw-anim-cring-spin 5s linear infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+@keyframes bio-pw-anim-arc-dash {
+  to { stroke-dashoffset: -200; }
+}
+.bio-pw-atp-rotate-hint path {
+  stroke-dasharray: 8 8;
+  animation: bio-pw-anim-arc-dash 1.8s linear infinite;
+}
+@keyframes bio-pw-anim-beta-cycle {
+  0%, 100% { fill: #c8a8d8; }   /* open */
+  33%      { fill: #a07ab8; }   /* loose */
+  66%      { fill: #6b3a8a; }   /* tight */
+}
+.bio-pw-anim-beta-1 { animation: bio-pw-anim-beta-cycle 4.5s ease-in-out infinite; }
+.bio-pw-anim-beta-2 { animation: bio-pw-anim-beta-cycle 4.5s ease-in-out infinite; animation-delay: -1.5s; }
+.bio-pw-anim-beta-3 { animation: bio-pw-anim-beta-cycle 4.5s ease-in-out infinite; animation-delay: -3.0s; }
+@keyframes bio-pw-anim-eline-sweep {
+  to { stroke-dashoffset: -40; }
+}
+.bio-pw-cm-eflow .bio-pw-cm-arrow-line {
+  stroke-dasharray: 6 4;
+  animation: bio-pw-anim-eline-sweep 1.4s linear infinite;
+}
+@keyframes bio-pw-anim-bnc-pulse {
+  0%, 100% { stroke-width: 1.5; filter: none; }
+  50%      { stroke-width: 2.2; filter: drop-shadow(0 0 4px #d63a3a); }
+}
+.bio-pw-c4-detail-bnc {
+  animation: bio-pw-anim-bnc-pulse 2.6s ease-in-out infinite;
+}
+.bio-pw-canvas {
+  background: radial-gradient(ellipse at 50% 28%, #fef6e6 0%, #fbf3e0 55%, #f0e2c0 100%);
+}
+.bio-pw-complex-body {
+  filter: drop-shadow(1.5px 2px 0 rgba(58, 46, 31, 0.18));
+}
+.bio-pw-cm-head,
+.bio-pw-mito-pl-head {
+  filter: drop-shadow(0 1px 0.5px rgba(0, 0, 0, 0.18));
+}
+.bio-pw-stage-title-svg {
+  paint-order: stroke;
+  stroke: #fbf3e0;
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+.bio-pw-subunit-strong {
+  stroke-width: 2 !important;
+}
+.bio-pw-cof-fmn,
+.bio-pw-cof-heme,
+.bio-pw-cof-cu,
+.bio-pw-cof-hemec {
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18));
+}
+.bio-pw-cof-fes {
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.22));
+}
+.bio-pw-cm-vdac rect {
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2));
+}
+.bio-pw-mito-mtdna,
+.bio-pw-mito-mtdna-inner {
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18));
+}
+.bio-pw-cm-carrier-q circle,
+.bio-pw-cm-carrier-cyt circle {
+  filter: drop-shadow(0 1.5px 1px rgba(0, 0, 0, 0.22));
+}
+.bio-pw-cm-summary text {
+  paint-order: stroke;
+  stroke: rgba(255, 245, 224, 0.95);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.bio-pw-c4-detail-bnc {
+  filter: drop-shadow(0 0 4px rgba(214, 58, 58, 0.35));
+}
+@keyframes bio-pw-anim-q-redox {
+  0%, 100% { fill: #e9c649; }   /* Q  (oxidised) — yellow */
+  50%      { fill: #c97e2b; }   /* QH₂ (reduced) — amber */
+}
+.bio-pw-cm-carrier-q circle {
+  animation: bio-pw-anim-q-redox 3.4s ease-in-out infinite;
+}
+.bio-pw-cm-carrier-q > g:nth-child(1) circle { animation-delay:  0.00s; }
+.bio-pw-cm-carrier-q > g:nth-child(2) circle { animation-delay: -0.85s; }
+.bio-pw-cm-carrier-q > g:nth-child(3) circle { animation-delay: -1.70s; }
+.bio-pw-cm-carrier-q > g:nth-child(4) circle { animation-delay: -2.55s; }
+@keyframes bio-pw-anim-cytc-redox {
+  0%, 100% { fill: #c1355c; }  /* Fe³⁺ (oxidised) — wine */
+  50%      { fill: #e8576a; }  /* Fe²⁺ (reduced) — bright */
+}
+.bio-pw-cm-carrier-cyt circle {
+  animation: bio-pw-anim-cytc-redox 2.6s ease-in-out infinite;
+}
+.bio-pw-cm-carrier-cyt > g:nth-child(1) circle { animation-delay:  0.0s; }
+.bio-pw-cm-carrier-cyt > g:nth-child(2) circle { animation-delay: -0.9s; }
+.bio-pw-cm-carrier-cyt > g:nth-child(3) circle { animation-delay: -1.8s; }
+@keyframes bio-pw-anim-flavin-redox {
+  0%, 100% { fill: #f4d35e; }  /* FMN  (oxidised) — yellow */
+  50%      { fill: #d29940; }  /* FMNH₂ (reduced) — amber-brown */
+}
+.bio-pw-cof-fmn {
+  animation: bio-pw-anim-flavin-redox 3.0s ease-in-out infinite;
+}
+@keyframes bio-pw-anim-heme-redox {
+  0%, 100% { fill: #9b2226; }  /* Fe³⁺ */
+  50%      { fill: #d24654; }  /* Fe²⁺ */
+}
+.bio-pw-cof-heme,
+.bio-pw-cof-hemec {
+  animation: bio-pw-anim-heme-redox 3.6s ease-in-out infinite;
+}
+@keyframes bio-pw-anim-cu-redox {
+  0%, 100% { fill: #4a8aa5; }  /* Cu²⁺ */
+  50%      { fill: #f0b870; }  /* Cu⁺ — coppery */
+}
+.bio-pw-cof-cu {
+  animation: bio-pw-anim-cu-redox 3.0s ease-in-out infinite;
+}
+.bio-pw-inhib-marker circle {
+  fill: rgba(214, 58, 58, 0.18);
+  stroke: #b22a2a;
+  stroke-width: 1.6;
+  stroke-dasharray: 3 2;
+  filter: drop-shadow(0 0 3px rgba(214, 58, 58, 0.4));
+}
+.bio-pw-inhib-marker text.inhib-glyph {
+  fill: #b22a2a;
+  font-size: 11px;
+  font-weight: 900;
+  font-family: 'Georgia', serif;
+}
+.bio-pw-inhib-marker text.inhib-label {
+  fill: #b22a2a;
+  font-size: 9px;
+  font-weight: 700;
+  font-family: 'Georgia', serif;
+  font-style: italic;
+}
+@keyframes bio-pw-anim-inhib-pulse {
+  0%, 100% { stroke-opacity: 0.55; }
+  50%      { stroke-opacity: 1; }
+}
+.bio-pw-inhib-marker circle {
+  animation: bio-pw-anim-inhib-pulse 2.4s ease-in-out infinite;
+}
+.bio-pw-cm-cascade-title {
+  font-family: 'Georgia', serif;
+  font-size: 11px;
+  font-style: italic;
+  font-weight: 700;
+  fill: #3a2e1f;
+}
+.bio-pw-cm-cascade-line {
+  stroke: #6b5a3e;
+  stroke-width: 1.4;
+}
+.bio-pw-cm-cascade-tick {
+  stroke: #3a2e1f;
+  stroke-width: 1.6;
+}
+.bio-pw-cm-cascade-e {
+  font-family: 'Georgia', serif;
+  font-size: 11px;
+  font-weight: 700;
+  fill: #3a2e1f;
+}
+.bio-pw-cm-cascade-lab {
+  font-family: 'Georgia', serif;
+  font-size: 9px;
+  font-weight: 600;
+  fill: #6b3a1a;
+}
+.bio-pw-cm-cascade-dG-line {
+  stroke: #4a6b34;
+  stroke-width: 1.4;
+  stroke-dasharray: 3 3;
+}
+.bio-pw-cm-cascade-dG {
+  font-family: 'Georgia', serif;
+  font-size: 9px;
+  font-weight: 700;
+  font-style: italic;
+  fill: #4a6b34;
+}
+.bio-pw-mini-map-frame {
+  fill: rgba(251, 243, 224, 0.85);
+  stroke: #6b5a3e;
+  stroke-width: 1.3;
+}
+.bio-pw-mini-map-title {
+  font-family: 'Georgia', serif;
+  font-size: 10px;
+  font-style: italic;
+  fill: #3a2e1f;
+}
+.bio-pw-mini-map-cell {
+  stroke: #3a2e1f;
+  stroke-width: 1;
+}
+.bio-pw-mini-map-cell-i { fill: #b53f3f; }
+.bio-pw-mini-map-cell-ii { fill: #4a6ea5; }
+.bio-pw-mini-map-cell-iii { fill: #88a23a; }
+.bio-pw-mini-map-cell-iv { fill: #d27a3a; }
+.bio-pw-mini-map-cell-v { fill: #7a5b8a; }
+.bio-pw-mini-map-active {
+  stroke: #b22a2a;
+  stroke-width: 2.4;
+  filter: drop-shadow(0 0 3px rgba(178, 42, 42, 0.6));
+}
+.bio-pw-mini-map-label {
+  font-family: 'Georgia', serif;
+  font-size: 9px;
+  font-weight: 700;
+  fill: #fbf3e0;
+}
+.bio-pw-mini-map-arrow {
+  stroke: #3a2e1f;
+  stroke-width: 1.2;
+  fill: none;
+}
+.bio-pw-scale-bar line {
+  stroke: #3a2e1f;
+  stroke-width: 1.5;
+}
+.bio-pw-scale-bar text {
+  font-family: 'Georgia', serif;
+  font-size: 10px;
+  font-style: italic;
+  fill: #3a2e1f;
+}
+.bio-pw-svg [stroke],
+.bio-pw-svg .bio-pw-complex-body,
+.bio-pw-svg .bio-pw-subunit-line,
+.bio-pw-svg .bio-pw-cm-arrow-line,
+.bio-pw-svg .bio-pw-cm-bilayer path {
+  vector-effect: non-scaling-stroke;
+}
+.bio-pw-anim-gamma-rotate,
+.bio-pw-anim-cring-rotate,
+.bio-pw-atp-rotate-hint path,
+.bio-pw-cm-carrier-q,
+.bio-pw-cm-carrier-cyt {
+  will-change: transform;
+}
+.bio-pw-cm-h-cluster,
+.bio-pw-mito-cytosol-label,
+.bio-pw-mito-cristae-stack,
+.bio-pw-cm-bilayer,
+.bio-pw-cm-cascade,
+.bio-pw-cm-summary,
+.bio-pw-cof-legend {
+  pointer-events: none;
+}
+.bio-pw-cm-supercomplex {
+  pointer-events: none;
+}
+.bio-pw-cm-supercomplex path {
+  fill: none;
+  stroke: #6e3b1f;
+  stroke-width: 1.4;
+  stroke-dasharray: 8 4;
+  opacity: 0.7;
+}
+.bio-pw-cm-supercomplex text {
+  font-family: 'Georgia', serif;
+  font-size: 11px;
+  font-style: italic;
+  font-weight: 700;
+  fill: #6e3b1f;
+}
+.bio-pw-mol-glyph circle,
+.bio-pw-mol-glyph rect,
+.bio-pw-mol-glyph polygon {
+  stroke: #3a2e1f;
+  stroke-width: 0.9;
+}
+.bio-pw-mol-glyph .mol-base { fill: #f4d35e; }
+.bio-pw-mol-glyph .mol-base-2 { fill: #d8c98a; }
+.bio-pw-mol-glyph .mol-phos { fill: #e8576a; }
+.bio-pw-mol-glyph .mol-bond { stroke: #3a2e1f; stroke-width: 1.2; fill: none; }
+.bio-pw-mol-glyph text {
+  font-family: 'Georgia', serif;
+  font-size: 7.5px;
+  font-weight: 700;
+  fill: #3a2e1f;
+}
+.bio-pw-mito-tom rect {
+  fill: #d8c98a;
+  stroke: #3a2e1f;
+  stroke-width: 1;
+}
+.bio-pw-mito-tom-label,
+.bio-pw-mito-micos-label,
+.bio-pw-mito-cardiolipin-label {
+  font-family: 'Georgia', serif;
+  font-size: 9px;
+  font-style: italic;
+  font-weight: 700;
+  fill: #6b3a1a;
+}
+.bio-pw-mito-micos circle {
+  fill: #b22a55;
+  stroke: #3a2e1f;
+  stroke-width: 0.8;
+}
+.bio-pw-mito-cardiolipin circle {
+  fill: #7a4a8a;
+  stroke: #3a2e1f;
+  stroke-width: 0.6;
+  opacity: 0.85;
+}
+.bio-pw-cof-e-badge {
+  font-family: 'Georgia', serif;
+  font-size: 8px;
+  font-style: italic;
+  font-weight: 700;
+  fill: #4a6b34;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bio-pw-cm-pump line,
+  .bio-pw-cm-pump polygon,
+  .bio-pw-cm-pump-down line,
+  .bio-pw-cm-pump-down polygon,
+  .bio-pw-cm-carrier-q,
+  .bio-pw-cm-carrier-cyt,
+  .bio-pw-cm-carrier-q circle,
+  .bio-pw-cm-carrier-cyt circle,
+  .bio-pw-anim-gamma-rotate,
+  .bio-pw-anim-cring-rotate,
+  .bio-pw-atp-rotate-hint path,
+  .bio-pw-anim-beta-1, .bio-pw-anim-beta-2, .bio-pw-anim-beta-3,
+  .bio-pw-cm-eflow .bio-pw-cm-arrow-line,
+  .bio-pw-c4-detail-bnc,
+  .bio-pw-cof-fmn,
+  .bio-pw-cof-heme,
+  .bio-pw-cof-hemec,
+  .bio-pw-cof-cu {
+    animation: none !important;
+  }
+}
+.bio-pw-neuro-svg {
+  /* Neurotransmitter palette */
+  --nt-da:   #c0392b; /* dopamine — terracotta-red */
+  --nt-5ht:  #4a6b34; /* serotonin — olive-green */
+  --nt-ne:   #2c5282; /* norepinephrine — deep blue */
+  --nt-ach:  #b8860b; /* acetylcholine — dark goldenrod */
+  --nt-gaba: #2d6a6a; /* GABA — teal */
+  --nt-glu:  #d27a3a; /* glutamate — burnt orange */
+  --nt-gly:  #6b4a8a; /* glycine — violet */
+  --nt-his:  #88527c; /* histamine — mauve */
+  --nt-ecb:  #6b8e3a; /* endocannabinoid — moss-green */
+  --nt-ado:  #5a7a8a; /* adenosine — slate */
+  /* Ion palette */
+  --ion-na: #d6a02b;
+  --ion-k:  #7a5cb0;
+  --ion-ca: #3a8a5e;
+  --ion-cl: #4f7d9a;
+  /* Surface tones */
+  --neuro-paper: #fbf3e0;
+  --neuro-ink:   #3a2e1f;
+  --neuro-terra: #6e3b1f;
+  --neuro-olive: #4a6b34;
+  --neuro-cleft: #e9eef2;
+  --neuro-myelin: #eef0e6;
+  --neuro-spine: #f5ecd9;
+  --neuro-pre:   #f7e9c8;
+
+  background:
+    radial-gradient(circle at 18% 12%, #fff7e3 0%, transparent 55%),
+    radial-gradient(circle at 82% 88%, #f5ead0 0%, transparent 60%),
+    var(--neuro-paper);
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--neuro-ink);
+  display: block;
+}
+.bio-pw-neuron-soma {
+  fill: #f0d8a8;
+  stroke: var(--neuro-ink);
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+}
+.bio-pw-axon {
+  fill: none;
+  stroke: var(--neuro-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.bio-pw-myelin {
+  fill: var(--neuro-myelin);
+  stroke: #b8b09a;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.bio-pw-node-ranvier {
+  fill: var(--neuro-terra);
+  stroke: var(--neuro-ink);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.bio-pw-pre-terminal {
+  fill: var(--neuro-pre);
+  stroke: var(--neuro-ink);
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+}
+.bio-pw-post-spine {
+  fill: var(--neuro-spine);
+  stroke: var(--neuro-ink);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+.bio-pw-cleft-bg {
+  fill: var(--neuro-cleft);
+  stroke: #c4cfd6;
+  stroke-width: 0.8;
+  stroke-dasharray: 3 3;
+  vector-effect: non-scaling-stroke;
+}
+.bio-pw-synapse-bracket {
+  fill: none;
+  stroke: var(--neuro-ink);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.55;
+}
+.bio-pw-vesicle {
+  fill: #fff4d2;
+  stroke: var(--neuro-terra);
+  stroke-width: 1.1;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 1px 0.5px rgba(58, 46, 31, 0.25));
+}
+.bio-pw-vesicle-reserve {
+  fill: #efe2bf;
+  stroke: #8a6a3c;
+  stroke-width: 0.9;
+  opacity: 0.75;
+  vector-effect: non-scaling-stroke;
+}
+.bio-pw-receptor {
+  fill: #e3d7b9;
+  stroke: var(--neuro-ink);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+.bio-pw-receptor-ionotropic {
+  fill: #dccba0;
+  stroke: var(--neuro-ink);
+  stroke-width: 1.8;
+  vector-effect: non-scaling-stroke;
+}
+.bio-pw-receptor-metabotropic {
+  fill: #d8c9aa;
+  stroke: var(--neuro-terra);
+  stroke-width: 1.2;
+  stroke-dasharray: 2 2;
+  vector-effect: non-scaling-stroke;
+}
+.bio-pw-receptor-active {
+  stroke: var(--neuro-terra);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 2px rgba(192, 57, 43, 0.55));
+}
+.bio-pw-channel-open {
+  fill: #f3e6c0;
+  stroke: var(--neuro-terra);
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+}
+.bio-pw-channel-closed {
+  fill: #e6dcc1;
+  stroke: #8a7a5a;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.65;
+}
+.bio-pw-ion-na {
+  fill: var(--ion-na);
+  stroke: #6b4f10;
+  stroke-width: 0.8;
+  vector-effect: non-scaling-stroke;
+}
+.bio-pw-ion-k {
+  fill: var(--ion-k);
+  stroke: #3d2a5a;
+  stroke-width: 0.8;
+  vector-effect: non-scaling-stroke;
+}
+.bio-pw-ion-ca {
+  fill: var(--ion-ca);
+  stroke: #1f4a30;
+  stroke-width: 0.8;
+  vector-effect: non-scaling-stroke;
+}
+.bio-pw-ion-cl {
+  fill: var(--ion-cl);
+  stroke: #2a4658;
+  stroke-width: 0.8;
+  vector-effect: non-scaling-stroke;
+}
+.bio-pw-nt-glyph-da { fill: var(--nt-da);   stroke: #6b1f17; stroke-width: 0.8; vector-effect: non-scaling-stroke; }
+.bio-pw-nt-glyph-5ht { fill: var(--nt-5ht);  stroke: #2a3d1c; stroke-width: 0.8; vector-effect: non-scaling-stroke; }
+.bio-pw-nt-glyph-ne { fill: var(--nt-ne);   stroke: #18304e; stroke-width: 0.8; vector-effect: non-scaling-stroke; }
+.bio-pw-nt-glyph-ach { fill: var(--nt-ach);  stroke: #6b4f08; stroke-width: 0.8; vector-effect: non-scaling-stroke; }
+.bio-pw-nt-glyph-gaba { fill: var(--nt-gaba); stroke: #1c4040; stroke-width: 0.8; vector-effect: non-scaling-stroke; }
+.bio-pw-nt-glyph-glu { fill: var(--nt-glu);  stroke: #7a4218; stroke-width: 0.8; vector-effect: non-scaling-stroke; }
+.bio-pw-nt-glyph-gly { fill: var(--nt-gly);  stroke: #3d2a55; stroke-width: 0.8; vector-effect: non-scaling-stroke; }
+.bio-pw-nt-glyph-his { fill: var(--nt-his);  stroke: #4f2c47; stroke-width: 0.8; vector-effect: non-scaling-stroke; }
+.bio-pw-nt-glyph-ecb { fill: var(--nt-ecb);  stroke: #3d521f; stroke-width: 0.8; vector-effect: non-scaling-stroke; }
+.bio-pw-nt-glyph-ado { fill: var(--nt-ado);  stroke: #2f4654; stroke-width: 0.8; vector-effect: non-scaling-stroke; }
+.bio-pw-drug-marker {
+  fill: none;
+  stroke: #b53b2a;
+  stroke-width: 1.4;
+  stroke-dasharray: 4 3;
+  vector-effect: non-scaling-stroke;
+}
+.bio-pw-disease-marker {
+  fill: none;
+  stroke: #6b3a8a;
+  stroke-width: 1.4;
+  stroke-dasharray: 5 3;
+  vector-effect: non-scaling-stroke;
+}
+.bio-pw-brain-region {
+  fill: #f1e3c1;
+  stroke: var(--neuro-ink);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+.bio-pw-brain-region:hover {
+  fill: #f7ebd0;
+}
+.bio-pw-projection-da { fill: none; stroke: var(--nt-da);   stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.bio-pw-projection-5ht { fill: none; stroke: var(--nt-5ht);  stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.bio-pw-projection-ne { fill: none; stroke: var(--nt-ne);   stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.bio-pw-projection-ach { fill: none; stroke: var(--nt-ach);  stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.bio-pw-projection-gaba { fill: none; stroke: var(--nt-gaba); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.bio-pw-projection-glu { fill: none; stroke: var(--nt-glu);  stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.bio-pw-projection-gly { fill: none; stroke: var(--nt-gly);  stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.bio-pw-projection-his { fill: none; stroke: var(--nt-his);  stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.bio-pw-pathway-label {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 12px;
+  fill: var(--neuro-ink);
+  letter-spacing: 0.02em;
+}
+.bio-pw-voltage-trace {
+  fill: none;
+  stroke: var(--neuro-terra);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.bio-pw-callout-box {
+  fill: #fff7e3;
+  stroke: var(--neuro-ink);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 1px 1px rgba(58, 46, 31, 0.18));
+}
+.bio-pw-callout-disease {
+  fill: #f6e6e6;
+  stroke: #8a3a4a;
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+.bio-pw-callout-drug {
+  fill: #e6ecf2;
+  stroke: #3a4a6a;
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+.bio-pw-axon-pulse-zone {
+  fill: rgba(192, 57, 43, 0.18);
+  stroke: var(--neuro-terra);
+  stroke-width: 1;
+  stroke-dasharray: 2 2;
+  vector-effect: non-scaling-stroke;
+}
+.bio-pw-inspectable.bio-pw-receptor:hover,
+.bio-pw-inspectable.bio-pw-receptor-ionotropic:hover,
+.bio-pw-inspectable.bio-pw-receptor-metabotropic:hover {
+  filter: drop-shadow(0 0 3px rgba(110, 59, 31, 0.5));
+}
+.bio-pw-inspectable.bio-pw-vesicle:hover {
+  filter: drop-shadow(0 0 3px rgba(192, 57, 43, 0.45));
+}
+.bio-pw-inspectable.bio-pw-brain-region:focus,
+.bio-pw-inspectable.bio-pw-brain-region:hover {
+  outline: none;
+  stroke-width: 2;
+}
+.bio-pw-inspectable.bio-pw-callout-box:focus,
+.bio-pw-inspectable.bio-pw-callout-disease:focus,
+.bio-pw-inspectable.bio-pw-callout-drug:focus {
+  outline: none;
+  stroke-width: 1.8;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes bio-pw-kf-ap-travel {
+    0%   { opacity: 0.0; filter: drop-shadow(0 0 0 rgba(192, 57, 43, 0)); transform: translateX(-2px); }
+    20%  { opacity: 1;   filter: drop-shadow(0 0 4px rgba(192, 57, 43, 0.75)); }
+    50%  { opacity: 1;   filter: drop-shadow(0 0 6px rgba(192, 57, 43, 0.85)); transform: translateX(0); }
+    80%  { opacity: 0.9; filter: drop-shadow(0 0 3px rgba(192, 57, 43, 0.5)); }
+    100% { opacity: 0;   filter: drop-shadow(0 0 0 rgba(192, 57, 43, 0)); transform: translateX(2px); }
+  }
+  .bio-pw-anim-ap-travel {
+    animation: bio-pw-kf-ap-travel 1.5s ease-in-out infinite;
+    transform-origin: center;
+    transform-box: fill-box;
+    will-change: transform, opacity, filter;
+    pointer-events: none;
+    vector-effect: non-scaling-stroke;
+  }
+  @keyframes bio-pw-kf-vesicle-dock {
+    0%   { transform: translate(0, -10px) scale(0.85); opacity: 0.7; }
+    60%  { transform: translate(0, -2px)  scale(0.96); opacity: 0.95; }
+    100% { transform: translate(0, 0)     scale(1);    opacity: 1; }
+  }
+  .bio-pw-anim-vesicle-dock {
+    animation: bio-pw-kf-vesicle-dock 1.4s ease-out forwards;
+    transform-origin: center;
+    transform-box: fill-box;
+    will-change: transform, opacity;
+    pointer-events: none;
+    vector-effect: non-scaling-stroke;
+  }
+  @keyframes bio-pw-kf-vesicle-fuse {
+    0%   { transform: scale(1);    opacity: 1;   }
+    40%  { transform: scale(1.35); opacity: 0.7; }
+    100% { transform: scale(1.85); opacity: 0;   }
+  }
+  .bio-pw-anim-vesicle-fuse {
+    animation: bio-pw-kf-vesicle-fuse 0.7s ease-out forwards;
+    transform-origin: center;
+    transform-box: fill-box;
+    will-change: transform, opacity;
+    pointer-events: none;
+    vector-effect: non-scaling-stroke;
+  }
+  @keyframes bio-pw-kf-nt-diffuse {
+    0%   { transform: translate(0, 0)    scale(1);    opacity: 0;   }
+    15%  { opacity: 1; }
+    100% { transform: translate(0, 28px) scale(0.9);  opacity: 0;   }
+  }
+  .bio-pw-anim-nt-diffuse {
+    animation: bio-pw-kf-nt-diffuse 1.8s ease-in-out infinite;
+    transform-origin: center;
+    transform-box: fill-box;
+    will-change: transform, opacity;
+    pointer-events: none;
+    vector-effect: non-scaling-stroke;
+  }
+  @keyframes bio-pw-kf-receptor-open {
+    0%, 100% { transform: scale(1);    filter: brightness(1); }
+    50%      { transform: scale(1.07); filter: brightness(1.18); }
+  }
+  .bio-pw-anim-receptor-open {
+    animation: bio-pw-kf-receptor-open 1.6s ease-in-out infinite;
+    transform-origin: center;
+    transform-box: fill-box;
+    will-change: transform, filter;
+    pointer-events: none;
+    vector-effect: non-scaling-stroke;
+  }
+  @keyframes bio-pw-kf-ca-influx {
+    0%   { transform: translate(0, -16px); opacity: 0; }
+    20%  { opacity: 1; }
+    100% { transform: translate(0,  18px); opacity: 0; }
+  }
+  .bio-pw-anim-ca-influx {
+    animation: bio-pw-kf-ca-influx 1.4s linear infinite;
+    transform-origin: center;
+    transform-box: fill-box;
+    will-change: transform, opacity;
+    pointer-events: none;
+    vector-effect: non-scaling-stroke;
+  }
+  @keyframes bio-pw-kf-na-influx {
+    0%   { transform: scale(0.4); opacity: 0; }
+    25%  { transform: scale(1.2); opacity: 1; }
+    60%  { transform: scale(1);   opacity: 0.9; }
+    100% { transform: scale(0.85);opacity: 0; }
+  }
+  .bio-pw-anim-na-influx {
+    animation: bio-pw-kf-na-influx 1.1s ease-out infinite;
+    transform-origin: center;
+    transform-box: fill-box;
+    will-change: transform, opacity;
+    pointer-events: none;
+    vector-effect: non-scaling-stroke;
+  }
+  @keyframes bio-pw-kf-k-efflux {
+    0%   { transform: translate(0, 14px);  opacity: 0; }
+    20%  { opacity: 1; }
+    100% { transform: translate(0, -22px); opacity: 0; }
+  }
+  .bio-pw-anim-k-efflux {
+    animation: bio-pw-kf-k-efflux 1.5s ease-in-out infinite;
+    transform-origin: center;
+    transform-box: fill-box;
+    will-change: transform, opacity;
+    pointer-events: none;
+    vector-effect: non-scaling-stroke;
+  }
+  @keyframes bio-pw-kf-cl-influx {
+    0%   { transform: translate(0, -14px); opacity: 0; }
+    25%  { opacity: 0.95; }
+    100% { transform: translate(0,  16px); opacity: 0; }
+  }
+  .bio-pw-anim-cl-influx {
+    animation: bio-pw-kf-cl-influx 1.6s linear infinite;
+    transform-origin: center;
+    transform-box: fill-box;
+    will-change: transform, opacity;
+    pointer-events: none;
+    vector-effect: non-scaling-stroke;
+  }
+  @keyframes bio-pw-kf-gprotein-spin {
+    0%   { transform: rotate(0deg)   translate(0, 0); }
+    50%  { transform: rotate(180deg) translate(3px, -2px); }
+    100% { transform: rotate(360deg) translate(0, 0); }
+  }
+  .bio-pw-anim-gprotein-spin {
+    animation: bio-pw-kf-gprotein-spin 6s linear infinite;
+    transform-origin: center;
+    transform-box: fill-box;
+    will-change: transform;
+    pointer-events: none;
+    vector-effect: non-scaling-stroke;
+  }
+  @keyframes bio-pw-kf-camp-burst {
+    0%   { transform: scale(0.4); opacity: 0; }
+    30%  { transform: scale(1.1); opacity: 0.95; }
+    70%  { transform: scale(1.6); opacity: 0.55; }
+    100% { transform: scale(2.2); opacity: 0; }
+  }
+  .bio-pw-anim-camp-burst {
+    animation: bio-pw-kf-camp-burst 2s ease-out infinite;
+    transform-origin: center;
+    transform-box: fill-box;
+    will-change: transform, opacity;
+    pointer-events: none;
+    vector-effect: non-scaling-stroke;
+  }
+  @keyframes bio-pw-kf-retrograde {
+    0%   { transform: translate(0, 12px);  opacity: 0; }
+    25%  { opacity: 0.9; }
+    100% { transform: translate(0, -28px); opacity: 0; }
+  }
+  .bio-pw-anim-retrograde {
+    animation: bio-pw-kf-retrograde 2.6s ease-in-out infinite;
+    transform-origin: center;
+    transform-box: fill-box;
+    will-change: transform, opacity;
+    pointer-events: none;
+    vector-effect: non-scaling-stroke;
+  }
+  @keyframes bio-pw-kf-membrane-potential-trace {
+    0%   { stroke-dashoffset: 600; }
+    100% { stroke-dashoffset: 0;   }
+  }
+  .bio-pw-anim-membrane-potential-trace {
+    stroke-dasharray: 600;
+    stroke-dashoffset: 600;
+    animation: bio-pw-kf-membrane-potential-trace 3.2s linear infinite;
+    will-change: stroke-dashoffset;
+    pointer-events: none;
+    vector-effect: non-scaling-stroke;
+  }
+  @keyframes bio-pw-kf-nt-pulse {
+    0%, 100% { transform: scale(1);    }
+    50%      { transform: scale(1.08); }
+  }
+  .bio-pw-anim-nt-pulse {
+    animation: bio-pw-kf-nt-pulse 2.4s ease-in-out infinite;
+    transform-origin: center;
+    transform-box: fill-box;
+    will-change: transform;
+    pointer-events: none;
+    vector-effect: non-scaling-stroke;
+  }
+  @keyframes bio-pw-kf-ltp-glow {
+    0%, 100% { filter: drop-shadow(0 0 1px rgba(74, 107, 52, 0.3)); }
+    50%      { filter: drop-shadow(0 0 6px rgba(74, 107, 52, 0.85)); }
+  }
+  .bio-pw-anim-ltp-glow {
+    animation: bio-pw-kf-ltp-glow 3s ease-in-out infinite;
+    will-change: filter;
+    pointer-events: none;
+    vector-effect: non-scaling-stroke;
+  }
+  @keyframes bio-pw-kf-vesicle-bob {
+    0%, 100% { transform: translate(0, 0); }
+    50%      { transform: translate(0, -1.5px); }
+  }
+  .bio-pw-anim-vesicle-bob {
+    animation: bio-pw-kf-vesicle-bob 3.6s ease-in-out infinite;
+    transform-origin: center;
+    transform-box: fill-box;
+    will-change: transform;
+    pointer-events: none;
+    vector-effect: non-scaling-stroke;
+  }
+  .bio-pw-anim-delay-1 { animation-delay: -0.2s; }
+  .bio-pw-anim-delay-2 { animation-delay: -0.4s; }
+  .bio-pw-anim-delay-3 { animation-delay: -0.6s; }
+  .bio-pw-anim-delay-4 { animation-delay: -0.8s; }
+  .bio-pw-anim-delay-5 { animation-delay: -1.0s; }
+  .bio-pw-anim-delay-6 { animation-delay: -1.2s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bio-pw-anim-ap-travel,
+  .bio-pw-anim-vesicle-dock,
+  .bio-pw-anim-vesicle-fuse,
+  .bio-pw-anim-nt-diffuse,
+  .bio-pw-anim-receptor-open,
+  .bio-pw-anim-ca-influx,
+  .bio-pw-anim-na-influx,
+  .bio-pw-anim-k-efflux,
+  .bio-pw-anim-cl-influx,
+  .bio-pw-anim-gprotein-spin,
+  .bio-pw-anim-camp-burst,
+  .bio-pw-anim-retrograde,
+  .bio-pw-anim-membrane-potential-trace,
+  .bio-pw-anim-nt-pulse,
+  .bio-pw-anim-ltp-glow,
+  .bio-pw-anim-vesicle-bob {
+    animation: none !important;
+  }
+}
